@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install Aura on iPhone | Aura</title>
+<meta name="description" content="How to install Aura on your iPhone with SideStore, AltStore or Sideloadly, step by step. Free, with your own Apple ID.">
+<link rel="canonical" href="https://gdorgian.github.io/aura/install.html">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#07090f; --bg2:#0d1119; --card:#111622; --line:#1c2333;
+  --text:#eef2f8; --muted:#94a0b4; --blue:#3fb3f0; --blue2:#8fd4f7; --green:#3ddc84; --violet:#8b7cf6;
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(32px,5vw,52px);font-weight:700}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
+.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:620px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);background:rgba(7,9,15,.6);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px}
+.brand img{width:30px;height:30px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(180deg,#58c3f5,#1e9be0);color:#03121c;box-shadow:0 8px 30px -8px rgba(63,179,240,.7)}
+.btn-primary:hover{box-shadow:0 12px 40px -8px rgba(63,179,240,.9);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+nav .btn{padding:8px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff4,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff5,transparent);opacity:.6;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.orb-stage{position:relative;width:min(340px,70vw);aspect-ratio:1;margin:0 auto 34px}
+.halo{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(63,179,240,.35),rgba(139,124,246,.12) 45%,transparent 68%);filter:blur(10px);animation:breathe 7s var(--ease) infinite}
+.orb{position:absolute;inset:0;background:radial-gradient(circle at 38% 32%,#bfe9ff 0%,#5cc4f6 28%,#1d8fd6 62%,#0b4f86 100%);box-shadow:inset -18px -26px 60px rgba(4,30,60,.55),inset 14px 14px 40px rgba(255,255,255,.25),0 0 80px rgba(63,179,240,.55);animation:morph 12s ease-in-out infinite,breathe 7s var(--ease) infinite;will-change:border-radius,transform}
+.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 0deg,transparent,rgba(139,124,246,.35),transparent 40%,rgba(61,220,132,.25),transparent 75%);mix-blend-mode:screen;animation:spin 14s linear infinite}
+.ring{position:absolute;inset:-14%;border-radius:50%;border:1px dashed rgba(143,212,247,.18);animation:spin 60s linear infinite}
+.ring.two{inset:-26%;border-style:solid;border-color:rgba(143,212,247,.06);animation-duration:90s;animation-direction:reverse}
+@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}25%{border-radius:58% 42% 54% 46%/46% 56% 44% 54%}50%{border-radius:46% 54% 42% 58%/56% 44% 58% 42%}75%{border-radius:53% 47% 57% 43%/43% 53% 47% 57%}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800}
+.grad{background:linear-gradient(90deg,var(--blue2),var(--blue) 40%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:20px auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.chip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.02)}
+
+/* sections */
+section{padding:110px 0}
+.head{text-align:center;margin-bottom:56px}
+.head .lead{margin:16px auto 0}
+
+/* gallery */
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 30px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gallery::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:min(260px,70vw);scroll-snap-align:center;text-align:center}
+.shot img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
+.shot:hover img{transform:translateY(-6px) scale(1.015)}
+.shot p{margin-top:14px;font-size:15px;color:var(--muted)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
+.card:hover{border-color:#2a3550;transform:translateY(-3px)}
+.card::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(63,179,240,.18)),transparent 70%)}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.ic svg{width:22px;height:22px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:16px}
+
+.all{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card.list p{margin-bottom:14px}
+.card.list ul{list-style:none;display:grid;gap:9px}
+.card.list li{position:relative;padding-left:18px;font-size:15px;color:var(--text)}
+.card.list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue2)}
+.all{grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))}
+.card.list{display:grid;grid-template-columns:148px 1fr;gap:24px;align-items:start}
+.pic{position:relative;z-index:1}
+.pic img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 44px -26px rgba(0,0,0,.9);transition:transform .5s var(--ease)}
+.card.list:hover .pic img{transform:translateY(-4px) rotate(-1deg)}
+@media (max-width:560px){
+  .card.list{grid-template-columns:1fr;gap:20px}
+  .pic{height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .pic img{width:64%;margin:0 auto}
+}
+
+/* devices */
+.devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.dev{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg2)}
+.dev b{display:block;font-size:19px;margin-bottom:6px}
+.dev span{color:var(--muted);font-size:15px}
+
+/* privacy band */
+.band{border:1px solid var(--line);border-radius:32px;padding:clamp(32px,6vw,72px);background:radial-gradient(120% 140% at 0% 0%,rgba(63,179,240,.14),transparent 50%),radial-gradient(120% 140% at 100% 100%,rgba(61,220,132,.10),transparent 50%),var(--bg2);display:grid;gap:28px;grid-template-columns:1.2fr 1fr;align-items:center}
+.band ul{list-style:none;display:grid;gap:14px}
+.band li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
+.band li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 4px}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue2);font-size:24px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px}
+
+/* final */
+.final{text-align:center}
+.final .orb-stage{width:140px;margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grid .reveal:nth-child(2),.devices .reveal:nth-child(2){transition-delay:.08s}
+.grid .reveal:nth-child(3),.devices .reveal:nth-child(3){transition-delay:.16s}
+.grid .reveal:nth-child(4){transition-delay:.06s}
+.grid .reveal:nth-child(5){transition-delay:.14s}
+.grid .reveal:nth-child(6){transition-delay:.22s}
+
+@media (max-width:760px){
+  .band{grid-template-columns:1fr}
+  section{padding:80px 0}
+  nav .hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style>
+.page{padding:120px 0 80px}
+.page h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin-bottom:14px}
+.glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:var(--r);padding:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0 56px}
+.tools h3{font-size:20px;margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.best{background:rgba(61,220,132,.15);color:var(--green)}
+.tag.ok{background:rgba(63,179,240,.15);color:var(--blue2)}
+.tag.warn{background:rgba(255,180,84,.15);color:#ffc46b}
+.tools p,.steps li,.faqs p{color:var(--muted)}
+h2.small{font-size:clamp(26px,4vw,36px);margin:56px 0 18px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:18px 20px 18px 62px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#03121c;background:linear-gradient(180deg,#58c3f5,#1e9be0)}
+.steps b,.faqs b{color:var(--text)}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.07);padding:2px 7px;border-radius:7px;word-break:break-all}
+.faqs{display:grid;gap:12px}
+.backlink{display:inline-block;margin-top:40px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="30" height="30">Aura</a>
+    <div>
+      <a class="btn btn-primary" href="https://github.com/gdorgian/aura/releases/latest">Download</a>
+    </div>
+  </div>
+</nav>
+<main class="page">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h1>Put Aura on your iPhone</h1>
+    <p class="lead">Aura isn't on the App Store, so you install it yourself with a free tool and your own Apple ID. It takes about ten minutes the first time. After that, updates arrive inside the app.</p>
+
+    <h2 class="small">What you need</h2>
+    <div class="glass">
+      <p>An iPhone on iOS 17 or later, your Apple ID (a free one works), and for the first setup a Mac or Windows computer with a cable.</p>
+    </div>
+
+    <h2 class="small">Pick a tool</h2>
+    <div class="tools">
+      <div class="glass"><span class="tag best">Easiest</span><h3>SideStore</h3><p>Set up once with a computer; after that it refreshes Aura on the phone by itself. Add Aura's source and updates show up there too.</p></div>
+      <div class="glass"><span class="tag ok">Works well</span><h3>AltStore</h3><p>Refreshes Aura while your computer runs AltServer on the same Wi-Fi. Aura's source works here as well.</p></div>
+      <div class="glass"><span class="tag ok">Works well</span><h3>Sideloadly</h3><p>Install from a computer. Sign in with your Apple ID and leave app extensions in, so widgets and the Lock Screen heart rate work.</p></div>
+      <div class="glass"><span class="tag ok">On the phone</span><h3>Feather</h3><p>Signs and installs on the iPhone itself, no computer, with a certificate you import. Aura opens either way; widgets and the Lock Screen heart rate need a certificate whose profile allows App Groups.</p></div>
+      <div class="glass"><span class="tag warn">May lose widgets</span><h3>Signing services</h3><p>KravaSign, ESign and similar sign with their own certificate. Aura opens, but widgets and the Lock Screen heart rate may stay empty. If the tool offers "App Groups" or "keep extensions", turn it on.</p></div>
+    </div>
+
+    <h2 class="small">With SideStore or AltStore</h2>
+    <ol class="steps">
+      <li class="glass"><b>Install SideStore or AltStore</b> by following its own setup guide on its website.</li>
+      <li class="glass"><b>Add Aura's source.</b> In the app, open Sources, tap +, and paste <code>https://raw.githubusercontent.com/gdorgian/aura/main/sidestore-source.json</code></li>
+      <li class="glass"><b>Install Aura</b> from that source.</li>
+      <li class="glass"><b>Turn on Developer Mode</b> if your iPhone asks: Settings › Privacy &amp; Security › Developer Mode, then restart.</li>
+      <li class="glass"><b>Open Aura</b> and follow the setup. Keep the strap close while it pairs.</li>
+    </ol>
+
+    <h2 class="small">With Sideloadly</h2>
+    <ol class="steps">
+      <li class="glass"><b>Download Aura's IPA</b> from the <a href="https://github.com/gdorgian/aura/releases/latest">latest release</a>.</li>
+      <li class="glass"><b>Connect your iPhone</b> to your computer and open Sideloadly.</li>
+      <li class="glass"><b>Drag the IPA in, enter your Apple ID</b>, leave app extensions in, and press Start.</li>
+      <li class="glass"><b>Trust yourself on the iPhone:</b> Settings › General › VPN &amp; Device Management, tap your Apple ID, then Trust.</li>
+      <li class="glass"><b>Turn on Developer Mode</b> if asked (Settings › Privacy &amp; Security), restart, and open Aura.</li>
+    </ol>
+
+    <h2 class="small">With Feather</h2>
+    <ol class="steps">
+      <li class="glass"><b>Install Feather</b> by following its own guide.</li>
+      <li class="glass"><b>Import your certificate</b> in Feather: the .p12 file, its password and the .mobileprovision profile.</li>
+      <li class="glass"><b>Add Aura's IPA:</b> download it from the <a href="https://github.com/gdorgian/aura/releases/latest">latest release</a> and open it in Feather.</li>
+      <li class="glass"><b>Sign and install.</b> If Feather offers to keep app extensions or App Groups, turn it on, so widgets work.</li>
+      <li class="glass"><b>Open Aura</b> and follow the setup.</li>
+    </ol>
+
+    <h2 class="small">Good to know</h2>
+    <div class="faqs">
+      <div class="glass"><p><b>It stops opening after a week.</b> Apps signed with a free Apple ID last 7 days. SideStore and AltStore refresh them for you; with Sideloadly, install again. Your data stays.</p></div>
+      <div class="glass"><p><b>How many apps?</b> A free Apple ID can have 3 sideloaded apps at once.</p></div>
+      <div class="glass"><p><b>"Untrusted Developer".</b> Trust your Apple ID in Settings › General › VPN &amp; Device Management.</p></div>
+      <div class="glass"><p><b>Widgets are empty.</b> Your tool dropped the storage widgets share with the app. Reinstall with SideStore, AltStore or Sideloadly signed in with your Apple ID, or with a Feather certificate whose profile allows App Groups.</p></div>
+      <div class="glass"><p><b>Updates.</b> Aura tells you inside the app when a new version is out. With SideStore or AltStore, updates also show in Aura's source.</p></div>
+      <div class="glass"><p><b>Still stuck?</b> Ask in <a href="https://github.com/gdorgian/aura/issues">Issues</a>, or shake your phone in Aura to send a report.</p></div>
+    </div>
+    <a class="btn btn-ghost backlink" href="./">← Back to Aura</a>
+  </div>
+</main>
+</body>
+</html>
