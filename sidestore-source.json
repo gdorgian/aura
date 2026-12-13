@@ -34,19 +34,29 @@
         ],
         "privacy": {
           "NSAlarmKitUsageDescription": "Aura rings your wake alarm on the phone after the strap buzz, and the streak alarm if you turn it on, even on silent.",
-          "NSBluetoothAlwaysUsageDescription": "Noop connects directly to your WHOOP strap to read heart rate, R-R intervals, battery and sensor data on your iPhone. Sharing occurs only through an export, backup, Apple Health write or Svea provider you explicitly enable.",
+          "NSBluetoothAlwaysUsageDescription": "Aura connects directly to your WHOOP strap to read heart rate, R-R intervals, battery and sensor data on your iPhone. Sharing occurs only through an export, backup, Apple Health write or Svea provider you explicitly enable.",
+          "NSCalendarsFullAccessUsageDescription": "Aura lets Svea read your events' times and titles, and add a block such as a recovery walk when you tap Add. Only when you turn on Calendar in Svea's data settings.",
           "NSCameraUsageDescription": "Aura opens the camera only when you choose to: to scan a food's barcode or label, or to put today's numbers on a photo. Pictures stay on your iPhone unless you share them.",
-          "NSHealthClinicalHealthRecordsShareUsageDescription": "Noop does not read clinical health records. This appears only because the certificate used to sign Noop grants that capability.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "Aura does not read clinical health records. This appears only because the certificate used to sign Aura grants that capability.",
           "NSHealthShareUsageDescription": "Aura reads the Apple Health data types you approve to compute recovery, effort and sleep. They stay local unless you explicitly export, back up or consent to share a category with a configured Svea provider.",
           "NSHealthUpdateUsageDescription": "Aura writes the metrics it computes from your strap, your weigh-ins and the drinks you log back into Apple Health, on-device and only when you allow it.",
-          "NSLocationWhenInUseUsageDescription": "Noop records your route during an outdoor workout to show distance, pace and a map, including while the screen is off. The route is stored locally unless you export or back up the activity.",
-          "NSMicrophoneUsageDescription": "Noop uses the microphone only when you ask Svea a question by voice. Audio is transcribed on your iPhone; only the resulting text can be sent to the provider you configured.",
-          "NSMotionUsageDescription": "Noop reads your iPhone's step count and barometer during a workout, for its steps and the height climbed, and shows them in the activity summary. It stays local unless you export or back up the activity.",
+          "NSLocationWhenInUseUsageDescription": "Aura records your route during an outdoor workout to show distance, pace and a map, including while the screen is off. The route is stored locally unless you export or back up the activity.",
+          "NSMicrophoneUsageDescription": "Aura uses the microphone only when you ask Svea a question by voice. Audio is transcribed on your iPhone; only the resulting text can be sent to the provider you configured.",
+          "NSMotionUsageDescription": "Aura reads your iPhone's step count and barometer during a workout, for its steps and the height climbed, and shows them in the activity summary. It stays local unless you export or back up the activity.",
           "NSPhotoLibraryAddUsageDescription": "Aura saves the share cards you make to your photo library when you tap Save.",
-          "NSSpeechRecognitionUsageDescription": "Noop transcribes your spoken question on your iPhone so you can ask Svea without typing. Audio is not sent to the configured AI provider."
+          "NSSpeechRecognitionUsageDescription": "Aura transcribes your spoken question on your iPhone so you can ask Svea without typing. Audio is not sent to the configured AI provider."
         }
       },
       "versions": [
+        {
+          "version": "12.2.4",
+          "buildVersion": "1251",
+          "date": "2026-12-13",
+          "localizedDescription": "Aura 12.2.4. The release notes say what is new.",
+          "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.2.4/Noop-Aura-iOS-unsigned-v12.2.4-aura.1251.ipa",
+          "size": 829668971,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "12.2.3",
           "buildVersion": "1250",
@@ -138,11 +148,11 @@
           "minOSVersion": "17.0"
         }
       ],
-      "version": "12.2.3",
-      "versionDate": "2026-12-07",
-      "versionDescription": "Aura 12.2.3. The release notes say what is new.",
-      "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.2.3/Noop-Aura-iOS-unsigned-v12.2.3-aura.1250.ipa",
-      "size": 851846470
+      "version": "12.2.4",
+      "versionDate": "2026-12-13",
+      "versionDescription": "Aura 12.2.4. The release notes say what is new.",
+      "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.2.4/Noop-Aura-iOS-unsigned-v12.2.4-aura.1251.ipa",
+      "size": 829668971
     }
   ],
   "news": []
