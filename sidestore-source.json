@@ -34,20 +34,31 @@
         ],
         "privacy": {
           "NSAlarmKitUsageDescription": "Aura rings your wake alarm on the phone after the strap buzz, and the streak alarm if you turn it on, even on silent.",
-          "NSBluetoothAlwaysUsageDescription": "Aura connects directly to your WHOOP strap to read heart rate, R-R intervals, battery and sensor data on your iPhone. Sharing occurs only through an export, backup, Apple Health write or Svea provider you explicitly enable.",
+          "NSBluetoothAlwaysUsageDescription": "Aura uses Bluetooth to read your WHOOP strap, Fitbit Air, heart rate strap or smart scale, and shares nothing unless you turn it on.",
           "NSCalendarsFullAccessUsageDescription": "Aura lets Svea read your events' times and titles, and add a block such as a recovery walk when you tap Add. Only when you turn on Calendar in Svea's data settings.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "Aura adds today's energy peaks and dip to your calendar when you tap Add to calendar. It cannot read your calendar.",
           "NSCameraUsageDescription": "Aura opens the camera only when you choose to: to scan a food's barcode or label, or to put today's numbers on a photo. Pictures stay on your iPhone unless you share them.",
+          "NSFaceIDUsageDescription": "Aura uses Face ID to open Sober when you lock it.",
           "NSHealthClinicalHealthRecordsShareUsageDescription": "Aura does not read clinical health records. This appears only because the certificate used to sign Aura grants that capability.",
           "NSHealthShareUsageDescription": "Aura reads the Apple Health data types you approve to compute recovery, effort and sleep. They stay local unless you explicitly export, back up or consent to share a category with a configured Svea provider.",
-          "NSHealthUpdateUsageDescription": "Aura writes the metrics it computes from your strap, your weigh-ins and the drinks you log back into Apple Health, on-device and only when you allow it.",
+          "NSHealthUpdateUsageDescription": "Aura writes the metrics it computes from your strap, your weigh-ins and the food and drinks you log back into Apple Health, on-device and only when you allow it.",
           "NSLocationWhenInUseUsageDescription": "Aura records your route during an outdoor workout to show distance, pace and a map, including while the screen is off. The route is stored locally unless you export or back up the activity.",
-          "NSMicrophoneUsageDescription": "Aura uses the microphone only when you ask Svea a question by voice. Audio is transcribed on your iPhone; only the resulting text can be sent to the provider you configured.",
+          "NSMicrophoneUsageDescription": "Aura uses the microphone only when you ask Svea a question by voice or tap the mic to say a set. Audio is transcribed on your iPhone; only the text of a question to Svea can be sent to the provider you configured.",
           "NSMotionUsageDescription": "Aura reads your iPhone's step count and barometer during a workout, for its steps and the height climbed, and shows them in the activity summary. It stays local unless you export or back up the activity.",
           "NSPhotoLibraryAddUsageDescription": "Aura saves the share cards you make to your photo library when you tap Save.",
-          "NSSpeechRecognitionUsageDescription": "Aura transcribes your spoken question on your iPhone so you can ask Svea without typing. Audio is not sent to the configured AI provider."
+          "NSSpeechRecognitionUsageDescription": "Aura turns your spoken question to Svea, or a set you say during a lift, into text on your iPhone. Audio never leaves it."
         }
       },
       "versions": [
+        {
+          "version": "12.4.0",
+          "buildVersion": "1254",
+          "date": "2026-12-25",
+          "localizedDescription": "Aura 12.4.0. The release notes say what is new.",
+          "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.4.0/Noop-Aura-iOS-unsigned-v12.4.0-aura.1254.ipa",
+          "size": 197842993,
+          "minOSVersion": "17.0"
+        },
         {
           "version": "12.3.0",
           "buildVersion": "1253",
@@ -166,11 +177,11 @@
           "minOSVersion": "17.0"
         }
       ],
-      "version": "12.3.0",
-      "versionDate": "2026-12-20",
-      "versionDescription": "Aura 12.3.0. The release notes say what is new.",
-      "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.3.0/Noop-Aura-iOS-unsigned-v12.3.0-aura.1253.ipa",
-      "size": 168663007
+      "version": "12.4.0",
+      "versionDate": "2026-12-25",
+      "versionDescription": "Aura 12.4.0. The release notes say what is new.",
+      "downloadURL": "https://github.com/gdorgian/aura/releases/download/v12.4.0/Noop-Aura-iOS-unsigned-v12.4.0-aura.1254.ipa",
+      "size": 197842993
     }
   ],
   "news": []
