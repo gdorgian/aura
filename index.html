@@ -3,369 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aura: Private Health App for iPhone | Sleep, Recovery, HRV, Works with WHOOP</title>
-<meta name="description" content="Aura is a free, private health app for iPhone. Track sleep, recovery, HRV, strain and body age. Works with WHOOP 4.0, 5.0 and MG straps without a subscription, smart scales and Apple Health.">
+<title>Aura: Private Health App for iPhone and iPad | Sleep, Recovery, HRV, Works with WHOOP</title>
+<meta name="description" content="Aura turns your WHOOP strap, Fitbit Air, smart scale and Apple Health into one clear picture of sleep, recovery and strain. Free, no subscription, and your data stays on your iPhone.">
 <link rel="canonical" href="https://gdorgian.github.io/aura/">
-<meta name="theme-color" content="#07090f">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a0c0b">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aura: your health, understood. Privately.">
-<meta property="og:description" content="Free iPhone health app. Sleep, recovery, HRV, strain and body age. Works with WHOOP straps without a subscription.">
+<meta property="og:description" content="Sleep, recovery, strain, food and habits on your iPhone. Free, no subscription, no account.">
 <meta property="og:url" content="https://gdorgian.github.io/aura/">
-<meta property="og:image" content="https://gdorgian.github.io/aura/images/p-1222-01.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@Busy__K">
+<meta property="og:image" content="https://gdorgian.github.io/aura/icon.png">
+<link rel="icon" href="apple-touch-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?f17f4ca0">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Aura","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"Free, private health app for iPhone: sleep, recovery, HRV, strain, training and body age. Works with WHOOP 4.0, 5.0 and MG straps without a subscription, Bluetooth smart scales and Apple Health.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/gdorgian/aura/releases/latest","image":"https://gdorgian.github.io/aura/icon.png","screenshot":"https://gdorgian.github.io/aura/images/f-today.jpg","url":"https://gdorgian.github.io/aura/"}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Aura","operatingSystem":"iOS","applicationCategory":"HealthApplication","url":"https://gdorgian.github.io/aura/","downloadUrl":"https://github.com/gdorgian/aura/releases/latest","description":"A private health app for iPhone and iPad: sleep, recovery, strain, food and habits. Works with WHOOP straps, Fitbit Air, smart scales and Apple Health. No subscription, no account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can I use my WHOOP strap without a membership?","acceptedAnswer":{"@type":"Answer","text":"Yes. Aura reads WHOOP 4.0, 5.0 and MG straps directly over Bluetooth on your iPhone, with no WHOOP membership or subscription. It never logs in to a WHOOP account or a WHOOP server."}},
-{"@type":"Question","name":"Which devices work with Aura?","acceptedAnswer":{"@type":"Answer","text":"WHOOP 4.0, 5.0 and MG straps, Fitbit Air (early), 38 Bluetooth smart scales and Apple Health. Aura also brings in your history from Strava, Hevy and other apps."}},
-{"@type":"Question","name":"What does Aura track?","acceptedAnswer":{"@type":"Answer","text":"Sleep stages and sleep score, recovery, HRV, resting heart rate, strain, workouts, SpO2, skin temperature, body age, weight, bloodwork, food and water."}},
-{"@type":"Question","name":"Is Aura free? Is it on the App Store?","acceptedAnswer":{"@type":"Answer","text":"Aura is free, with no ads and no account. It is not on the App Store: you install the IPA with SideStore, AltStore or Sideloadly. Updates arrive inside the app. Use SideStore or AltStore? Add the Aura source and updates show up there too."}},
-{"@type":"Question","name":"Does my health data leave my phone?","acceptedAnswer":{"@type":"Answer","text":"Your health data is worked out and kept on your iPhone. Apple Health, Strava, Hevy and the optional Svea AI get data only if you turn them on. If you turn on AI food estimates, your photo goes to the AI provider you chose."}},
-{"@type":"Question","name":"Which languages does Aura speak?","acceptedAnswer":{"@type":"Answer","text":"English, Georgian, German and Russian."}}
-]}
-</script>
-<style>
-:root{
-  --bg:#07090f; --bg2:#0d1119; --card:#111622; --line:#1c2333;
-  --text:#eef2f8; --muted:#94a0b4; --blue:#3fb3f0; --blue2:#8fd4f7; --green:#3ddc84; --violet:#8b7cf6;
-  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.08}
-h2{font-size:clamp(32px,5vw,52px);font-weight:700}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2)}
-.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:620px}
-
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:10;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);background:rgba(7,9,15,.6);border-bottom:1px solid rgba(255,255,255,.05)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px}
-.brand img{width:30px;height:30px;border-radius:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:linear-gradient(180deg,#58c3f5,#1e9be0);color:#03121c;box-shadow:0 8px 30px -8px rgba(63,179,240,.7)}
-.btn-primary:hover{box-shadow:0 12px 40px -8px rgba(63,179,240,.9);transform:translateY(-1px)}
-.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.btn-ghost:hover{background:rgba(255,255,255,.07)}
-nav .btn{padding:8px 16px;font-size:14px}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
-.hero .wrap{position:relative;z-index:1}
-.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff4,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff5,transparent);opacity:.6;animation:twinkle 6s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.25}}
-.orb-stage{position:relative;width:min(340px,70vw);aspect-ratio:1;margin:0 auto 34px}
-.halo{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,rgba(63,179,240,.35),rgba(139,124,246,.12) 45%,transparent 68%);filter:blur(10px);animation:breathe 7s var(--ease) infinite}
-.orb{position:absolute;inset:0;background:radial-gradient(circle at 38% 32%,#bfe9ff 0%,#5cc4f6 28%,#1d8fd6 62%,#0b4f86 100%);box-shadow:inset -18px -26px 60px rgba(4,30,60,.55),inset 14px 14px 40px rgba(255,255,255,.25),0 0 80px rgba(63,179,240,.55);animation:morph 12s ease-in-out infinite,breathe 7s var(--ease) infinite;will-change:border-radius,transform}
-.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 0deg,transparent,rgba(139,124,246,.35),transparent 40%,rgba(61,220,132,.25),transparent 75%);mix-blend-mode:screen;animation:spin 14s linear infinite}
-.ring{position:absolute;inset:-14%;border-radius:50%;border:1px dashed rgba(143,212,247,.18);animation:spin 60s linear infinite}
-.ring.two{inset:-26%;border-style:solid;border-color:rgba(143,212,247,.06);animation-duration:90s;animation-direction:reverse}
-@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}25%{border-radius:58% 42% 54% 46%/46% 56% 44% 54%}50%{border-radius:46% 54% 42% 58%/56% 44% 58% 42%}75%{border-radius:53% 47% 57% 43%/43% 53% 47% 57%}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800}
-.grad{background:linear-gradient(90deg,var(--blue2),var(--blue) 40%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{margin:20px auto 32px}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.chip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.02)}
-
-/* sections */
-section{padding:110px 0}
-.head{text-align:center;margin-bottom:56px}
-.head .lead{margin:16px auto 0}
-
-/* gallery */
-.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 30px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.gallery::-webkit-scrollbar{display:none}
-.shot{flex:0 0 auto;width:min(260px,70vw);scroll-snap-align:center;text-align:center}
-.shot img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
-.shot:hover img{transform:translateY(-6px) scale(1.015)}
-.shot p{margin-top:14px;font-size:15px;color:var(--muted)}
-
-/* features */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:border-color .3s,transform .4s var(--ease)}
-.card:hover{border-color:#2a3550;transform:translateY(-3px)}
-.card::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(63,179,240,.18)),transparent 70%)}
-.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.ic svg{width:22px;height:22px}
-.card h3{font-size:21px;margin-bottom:8px}
-.card p{color:var(--muted);font-size:16px}
-
-.all{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card.list p{margin-bottom:14px}
-.card.list ul{list-style:none;display:grid;gap:9px}
-.card.list li{position:relative;padding-left:18px;font-size:15px;color:var(--text)}
-.card.list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue2)}
-.all{grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr))}
-.card.list{display:grid;grid-template-columns:148px 1fr;gap:24px;align-items:start}
-.pic{position:relative;z-index:1}
-.pic img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 44px -26px rgba(0,0,0,.9);transition:transform .5s var(--ease)}
-.card.list:hover .pic img{transform:translateY(-4px) rotate(-1deg)}
-@media (max-width:560px){
-  .card.list{grid-template-columns:1fr;gap:20px}
-  .pic{height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-  .pic img{width:64%;margin:0 auto}
-}
-
-/* devices */
-.devices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.dev{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg2)}
-.dev b{display:block;font-size:19px;margin-bottom:6px}
-.dev span{color:var(--muted);font-size:15px}
-
-/* privacy band */
-.band{border:1px solid var(--line);border-radius:32px;padding:clamp(32px,6vw,72px);background:radial-gradient(120% 140% at 0% 0%,rgba(63,179,240,.14),transparent 50%),radial-gradient(120% 140% at 100% 100%,rgba(61,220,132,.10),transparent 50%),var(--bg2);display:grid;gap:28px;grid-template-columns:1.2fr 1fr;align-items:center}
-.band ul{list-style:none;display:grid;gap:14px}
-.band li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
-.band li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-
-/* faq */
-.faq{max-width:780px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:22px 4px}
-summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--blue2);font-size:24px;line-height:1;transition:transform .3s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin-top:12px}
-
-/* final */
-.final{text-align:center}
-.final .orb-stage{width:140px;margin-bottom:28px}
-footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{text-decoration:none}
-footer a:hover{color:var(--text)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.grid .reveal:nth-child(2),.devices .reveal:nth-child(2){transition-delay:.08s}
-.grid .reveal:nth-child(3),.devices .reveal:nth-child(3){transition-delay:.16s}
-.grid .reveal:nth-child(4){transition-delay:.06s}
-.grid .reveal:nth-child(5){transition-delay:.14s}
-.grid .reveal:nth-child(6){transition-delay:.22s}
-
-@media (max-width:760px){
-  .band{grid-template-columns:1fr}
-  section{padding:80px 0}
-  nav .hide-sm{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-</style>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="icon.png" alt="" width="30" height="30">Aura</a>
-    <div style="display:flex;gap:10px;align-items:center">
-      <a class="btn btn-ghost hide-sm" href="install.html">Install</a>
-      <a class="btn btn-ghost hide-sm" href="#faq">FAQ</a>
-      <a class="btn btn-primary" href="https://github.com/gdorgian/aura/releases/latest">Download</a>
-    </div>
-  </div>
+<a class="skip" href="#what">Skip the demo phone</a>
+<div class="air" aria-hidden="true"><i></i></div>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><img src="apple-touch-icon.png" alt="" width="30" height="30">Aura</a>
+  <span><a href="#everything">Features</a><a href="#medals">Medals</a><a href="#works">Works with</a><a href="#privacy">Privacy</a></span>
+  <a class="get" href="https://github.com/gdorgian/aura/releases/latest">Get Aura</a>
 </nav>
 
-<header class="hero" id="top">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="orb-stage" aria-hidden="true">
-      <div class="halo"></div><div class="ring two"></div><div class="ring"></div><div class="orb"></div>
-    </div>
-    <h1>Your health,<br><span class="grad">understood.</span></h1>
-    <p class="lead">Aura is a free, private health app for iPhone. Sleep better, recover smarter, train with purpose and see how you're aging, one day at a time.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="https://github.com/gdorgian/aura/releases/latest">Download Aura for iPhone</a>
-      <a class="btn btn-ghost" href="#everything">See every feature</a>
-    </div>
-    <div class="chips">
-      <span class="chip">Free</span><span class="chip">No account</span><span class="chip">Works with WHOOP</span><span class="chip">Smart scales</span><span class="chip">Apple Health</span>
-    </div>
-  </div>
-</header>
-
-<main>
-<section id="screens">
-  <div class="wrap head reveal">
-    <p class="eyebrow">Inside Aura</p>
-    <h2>Calm on the surface.<br>Deep when you want it.</h2>
-  </div>
-  <div class="gallery">
-    <figure class="shot reveal"><img src="images/p-1222-01.jpg" alt="Aura: Today with Svea's note on top of the card stack" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-02.jpg" alt="Aura: The new Svea chat" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-03.jpg" alt="Aura: Body age projected 20 years ahead" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-04.jpg" alt="Aura: A blood test report with out-of-range results first" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-05.jpg" alt="Aura: Exercise guide from a library of over 4,000 exercises" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-06.jpg" alt="Aura: Your Fitbit page" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-07.jpg" alt="Aura: Sources: one device per measure" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-08.jpg" alt="Aura: A year of your history at a glance" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-10.jpg" alt="Aura: Your supplements on a shelf" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-11.jpg" alt="Aura: A smart alarm in your wake window" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-02.jpg" alt="Aura: Three ring styles for Today" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-09.jpg" alt="Aura: A new face for Today" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-10.jpg" alt="Aura: Six headers to pick from" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1221-04.jpg" alt="Aura: Choose your fourth tab" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-01.jpg" alt="Aura: Edit Today your way" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1221-01.jpg" alt="Aura: Get younger with a weekly plan" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1221-03.jpg" alt="Aura: Stress across the day" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-08.jpg" alt="Aura: Your night under the stars" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-08.jpg" alt="Aura: Morning sleep check-in" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1222-09.jpg" alt="Aura: Test one change on your sleep" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-04.jpg" alt="Aura: Fitness with your week and streak" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-07.jpg" alt="Aura: Every session in depth" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-06.jpg" alt="Aura: Every route on one map" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-1221-02.jpg" alt="Aura: Tally every push-up" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-01.jpg" alt="Aura: Everything you eat in one place" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-02.jpg" alt="Aura: Food pictures in 3D" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-03.jpg" alt="Aura: Every drink counts" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-04.jpg" alt="Aura: Recipes worked out" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-122-05.jpg" alt="Aura: A weight goal with a date" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-n04.jpg" alt="Aura: Smart scale weigh-ins" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-n07.jpg" alt="Aura: Your day in order on the Timeline" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-03.jpg" alt="Aura: Home Screen widgets" width="506" height="1100" loading="lazy"></figure>
-    <figure class="shot reveal"><img src="images/p-121-n08.jpg" alt="Aura: Share cards for your day" width="506" height="1100" loading="lazy"></figure>
-  </div>
-</section>
-
-<section id="features">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Everything in one place</p>
-      <h2>One app for how you<br>sleep, recover, eat and train.</h2>
-    </div>
-    <div class="grid">
-      <article class="card reveal" style="--glow:rgba(139,124,246,.22)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#b3a8ff" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3>Sleep and recovery</h3><p>Sleep stages, sleep score, HRV and resting heart rate. How well you rested, and what it means for today.</p></article>
-      <article class="card reveal" style="--glow:rgba(61,220,132,.2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3ddc84" stroke-width="2" stroke-linecap="round"><path d="M12 21C7 17 3 13.5 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4.5-4 8-9 12z"/></svg></div><h3>Your body age</h3><p>What adds years, and what takes them off. Watch it move as your habits change.</p></article>
-      <article class="card reveal" style="--glow:rgba(255,160,70,.18)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb067" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Strain and training</h3><p>Sessions, routines, routes and your progress. Export FIT, TCX or GPX, with Strava and Hevy built in.</p></article>
-      <article class="card reveal" style="--glow:rgba(60,215,201,.2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3cd7c9" stroke-width="2" stroke-linecap="round"><path d="M12 3c3.5 4.2 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.2 12 3z"/></svg></div><h3>Food and water</h3><p>Search a food, scan a barcode or show Svea a photo. A water goal from your body and the weather.</p></article>
-      <article class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd4f7" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M6 16l4-4 3 3 5-6"/></svg></div><h3>Your journey</h3><p>Goals, streaks, bloodwork, weight and a daily journal. See the long story, not just today.</p></article>
-      <article class="card reveal" style="--glow:rgba(63,179,240,.2)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8fd4f7" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><h3>Log anything</h3><p>Type it the way you'd say it: coffee, sauna, a late meal. Aura sorts it out on your phone.</p></article>
-      <article class="card reveal" style="--glow:rgba(255,120,170,.18)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9cc4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 15a4.5 4.5 0 0 0 7 0"/></svg></div><h3>Svea</h3><p>An optional AI companion that reads your own data and talks it through, like texting a friend.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="everything">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Everything in Aura</p>
-      <h2>Every feature,<br>free.</h2>
-      <p class="lead">No tiers and nothing locked. This is all of it, on your iPhone today.</p>
-    </div>
-    <div class="grid all">
-      <article class="card list reveal"><figure class="pic"><img src="images/f-today.jpg" alt="Aura Today screen" width="506" height="1100" loading="lazy"></figure><div><h3>Today</h3><p>Your morning, in one look.</p><ul><li>Your orb, your night and your day. Everything else is one tap away.</li><li>Today's one-off cards stack, with Svea's note on top. A chevron fans them out.</li><li>One sheet for every measure, the same from everywhere.</li><li>Pull down to sync, with a soft dial click as you pull.</li><li>Your next alarm and your supplements, right on Today.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-sleep.jpg" alt="Aura Sleep page" width="506" height="1100" loading="lazy"></figure><div><h3>Sleep</h3><p>Nights that make sense.</p><ul><li>Sleep stages, sleep score, need and debt, from your real need and regularity.</li><li>Your sleep need is learned night by night. Naps count from 10 minutes.</li><li>A one-tap morning check-in, with last night's late meal or drink already filled in.</li><li>Experiments: test one change, like magnesium or an earlier dinner. Stop any time and see the verdict.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-alarm.jpg" alt="Aura smart alarm page" width="506" height="1100" loading="lazy"></figure><div><h3>Smart alarm</h3><p>A gentle wake, in your window.</p><ul><li>Your strap buzzes softly in your wake window.</li><li>Your phone rings too if you need it.</li><li>More than one alarm schedule, skip the next one, and your own snooze length.</li><li>Timers for a nap or the eggs, with +1 min and Stop.</li><li>No strap on? The alarm buzzes your Fitbit.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-stress.jpg" alt="Aura Stress page across the day" width="506" height="1100" loading="lazy"></figure><div><h3>Recovery and stress</h3><p>Know what today can take.</p><ul><li>Recovery, HRV, resting heart rate, breathing rate, SpO₂ and skin temperature.</li><li>One stress page, with a week to swipe and a reason for every gap.</li><li>Stress awake and asleep, from 30 days to a year, on one Low, Medium, High scale.</li><li>What moves your numbers: your habits, checked against your own data.</li><li>Compare two signals on one chart and get a plain answer.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-ages.jpg" alt="Aura Your ages screen with body age and pace of aging" width="506" height="1100" loading="lazy"></figure><div><h3>Body age</h3><p>See how you're aging, and change it.</p><ul><li>A short setup, then drag to reveal your body age.</li><li>It counts exercise, strength, food, alcohol, smoking and your blood test.</li><li>A 20-year projection, and each group's change since last week.</li><li>Pace of aging: how many days your body ages each year.</li><li>Drag a what-if on any factor and watch your age move.</li><li>Get younger: pick a pace, and Aura builds your weekly plan.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-training.jpg" alt="Aura session details" width="506" height="1100" loading="lazy"></figure><div><h3>Training</h3><p>Every session, in depth.</p><ul><li>Heart rate, zones, pace, elevation, muscles and training load for each session.</li><li>Lifting with set tables, warm-ups, supersets, rest timers, plate maths and records.</li><li>Timed sets count down, and the strap buzzes when time is up.</li><li>Strength balance shows the lift to bring up.</li><li>Routines that rotate, and programs built for your goal and your equipment.</li><li>Activities Aura spots on its own, for you to confirm in one tap.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-library.jpg" alt="Aura exercise guide for the barbell bench press" width="506" height="1100" loading="lazy"></figure><div><h3>Exercise library</h3><p>Over 4,000 exercises. Yes, really.</p><ul><li>Pictures and HD videos for every move, all on your phone.</li><li>Search finds everyday names, and your typos too.</li><li>Add a backup to any exercise. Machine taken? Swap it in with one tap.</li><li>Notes on each exercise, and a short reflection after each workout.</li><li>The next exercise comes up as soon as your rest ends.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-routes.jpg" alt="Aura map with every route" width="506" height="1100" loading="lazy"></figure><div><h3>Runs and rides</h3><p>Go further, and find your way back.</p><ul><li>Plan a loop or an out-and-back of the length you want.</li><li>Off the route? A voice, a tap and a strap buzz show you the way back.</li><li>Personal segments with times and medals, and race predictions from 5K to marathon.</li><li>Voice cues, auto-pause and the weather on every session.</li><li>Every route on one map, with route privacy for anything you share.</li><li>Export FIT, TCX or GPX, or send to Strava and Intervals.icu.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-tally.jpg" alt="Aura Tally page for push-ups" width="506" height="1100" loading="lazy"></figure><div><h3>Tally</h3><p>Count the reps between everything.</p><ul><li>Type "30 push-ups 20 squats", or tap a tile to add your usual set.</li><li>Nine moves, each with its own 3D picture.</li><li>Lifetime counts, streaks, records and milestones for each move.</li><li>Reps from your lifting sessions count too, and Tally sets go to Apple Health.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-stacks.jpg" alt="Aura Stacks shelf on Today" width="506" height="1100" loading="lazy"></figure><div><h3>Stacks</h3><p>Your supplements, on a shelf.</p><ul><li>Each one stands as a capsule on Today. Tap it to take it, or Take all.</li><li>Morning, midday and evening, each at its own time.</li><li>The rest wait in a cabinet, a tap away.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-food.jpg" alt="Aura Nutrition tab" width="506" height="1100" loading="lazy"></figure><div><h3>Food</h3><p>Eat well without the busywork.</p><ul><li>Its own Nutrition tab: everything you eat and drink, against what you burn.</li><li>Find a food by name or barcode, or scan the label.</li><li>Type "2 eggs and toast" and it splits into foods, on your phone.</li><li>Show Svea a photo, and it estimates every food on the plate.</li><li>Aura learns your usual meals. Say "Log a meal in Aura", then "the usual".</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-water.jpg" alt="Aura water glass" width="506" height="1100" loading="lazy"></figure><div><h3>Water</h3><p>A goal that knows the weather.</p><ul><li>A glass, a pace dial and your usual drinks, all on one screen.</li><li>Your goal comes from your body, and hot days raise it.</li><li>A nudge when you fall a glass behind, and a water Live Activity.</li><li>Log a glass in one tap from a widget, Control Center or Siri.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-weight.jpg" alt="Aura Body page with weight" width="506" height="1100" loading="lazy"></figure><div><h3>Weight and body</h3><p>The long story, not just today.</p><ul><li>Set a goal weight and a pace, and see when you get there.</li><li>A way of eating or a fasting window, diet breaks and weekly check-ins.</li><li>Weight, body fat and tape measurements, with progress photos side by side.</li><li>Smart-scale weigh-ins with BMI, body fat and lean mass.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-labs.jpg" alt="Aura lab report with out-of-range results first" width="506" height="1100" loading="lazy"></figure><div><h3>Labs</h3><p>Your blood test, read as one.</p><ul><li>Add a whole report from photos or a PDF.</li><li>Out-of-range results come first.</li><li>Each one says what usually moves it.</li><li>Blood age, worked out from nine markers.</li><li>Edit, re-date or delete any report.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-log.jpg" alt="Aura Timeline" width="506" height="1100" loading="lazy"></figure><div><h3>Log and Journal</h3><p>Type it the way you'd say it.</p><ul><li>One Add sheet for anything, read by a model on your phone.</li><li>Log 17 common symptoms, like a headache or a sore throat.</li><li>A Timeline where entries can last, like a sauna from 7 to 7:30.</li><li>Plan ahead with a time, a reminder and a repeat, then tick it off.</li><li>A Journal that asks the questions you choose.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-svea.jpg" alt="Svea chat" width="506" height="1100" loading="lazy"></figure><div><h3>Svea</h3><p>Like texting a friend who knows your data.</p><ul><li>Short bubbles, with a light tap as each one arrives.</li><li>Notes on Today, Sleep, Recovery, Stress, Fitness and Body age. Tap one to talk about it.</li><li>She remembers what matters, and every memory has Undo.</li><li>Ask for a routine or a Get younger plan. She saves it only after your yes.</li><li>Pick her personality and how much she says.</li><li>Your own key, or Apple's model on your phone. Off until you turn it on.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-goals.jpg" alt="Aura streak flame" width="506" height="1100" loading="lazy"></figure><div><h3>Goals and Biscuit</h3><p>A little company on the way.</p><ul><li>A streak that counts rest days, and weekly quests built from your own weeks.</li><li>Week, month and year goals.</li><li>Rewards you earn and never buy: flames, orb colours, icons and outfits.</li><li>Biscuit lives in your tab bar, with moods from your day.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-fitbit.jpg" alt="Aura Your Fitbit page" width="506" height="1100" loading="lazy"></figure><div><h3>Fitbit and devices</h3><p>Bring what you wear.</p><ul><li>WHOOP 4.0, 5.0 and MG straps over Bluetooth, with no membership.</li><li>Fitbit Air, early: nights with stages, heart rate, HRV and steps through Google Health.</li><li>Live heart rate and Buzz my Fitbit over Bluetooth.</li><li>ECG on the MG: every beat measured, and a PDF to keep.</li><li>Sources: pick which device each measure comes from.</li><li>38 Bluetooth smart scales and Apple Health.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-yours.jpg" alt="Editing the Today page" width="506" height="1100" loading="lazy"></figure><div><h3>Make it yours</h3><p>Your pages, your look.</p><ul><li>Edit any page: hold a section to move it, remove it or add more.</li><li>Three ring styles and six headers to pick from.</li><li>Choose your fourth tab: Nutrition, Water or Sleep.</li><li>App icons, Mono included.</li><li>Every setting, one search away.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-share.jpg" alt="Share card for a day" width="506" height="1100" loading="lazy"></figure><div><h3>Share it</h3><p>Your day, beautifully.</p><ul><li>Cards for your day, a session, a streak or your food.</li><li>Pick a look and a layout, and Aura suggests the best fit.</li><li>Sized for a story or a post.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-widgets.jpg" alt="Aura widgets" width="506" height="1100" loading="lazy"></figure><div><h3>All over your iPhone</h3><p>Aura, without opening Aura.</p><ul><li>Home and Lock Screen widgets for recovery, sleep, HRV, stress, strain, food and battery.</li><li>A Lock Screen lift banner with your sets and rest bar.</li><li>Live Activities and the Dynamic Island.</li><li>Shortcuts and Siri: sync, a morning brief, start a session, log something.</li><li>Control Center buttons, and nine double-tap actions on the strap.</li></ul></div></article>
-      <article class="card list reveal"><figure class="pic"><img src="images/f-history.jpg" alt="Aura Your history calendar" width="506" height="1100" loading="lazy"></figure><div><h3>Your data, kept safe</h3><p>Easy to keep, easy to move.</p><ul><li>Backups that survive a reinstall, with a copy to iCloud Drive.</li><li>Bring your history in from other apps, devices and smart scales.</li><li>Every import gets a report and Undo. Your history shows a year at a glance.</li><li>Open files and backups in Aura from Files or Mail.</li><li>Updates arrive inside the app. English, Georgian, German and Russian.</li></ul></div></article>
-    </div>
-  </div>
-</section>
-
-<section id="devices">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Works with</p>
-      <h2>Bring the devices<br>you already own.</h2>
-    </div>
-    <div class="devices">
-      <div class="dev reveal"><b>WHOOP 4.0, 5.0 and MG</b><span>Read directly over Bluetooth. No WHOOP membership or subscription.</span></div>
-      <div class="dev reveal"><b>Fitbit Air, early</b><span>Nights, heart rate, HRV and steps, plus live heart rate over Bluetooth.</span></div>
-      <div class="dev reveal"><b>38 smart scales</b><span>Weight and body composition, straight into your Trends.</span></div>
-      <div class="dev reveal"><b>Apple Health</b><span>Read and write every type Apple offers.</span></div>
-      <div class="dev reveal"><b>Strava, Hevy and more</b><span>Bring your history in. Send sessions out with heart rate.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="privacy">
-  <div class="wrap">
-    <div class="band reveal">
-      <div>
-        <p class="eyebrow">Private by design</p>
-        <h2 style="margin:12px 0 16px">Your data lives<br>on your phone.</h2>
-        <p class="lead">Aura works everything out on your iPhone. Nothing goes anywhere unless you turn it on.</p>
+<main id="top">
+  <div class="stagewrap">
+    <section class="hero">
+      <h1>Your health, understood. Privately.</h1>
+      <p class="lede">Sleep, recovery, strain, food and habits in one app for iPhone and iPad. It is free, needs no account, and keeps your data on your device.</p>
+      <div class="picker" role="group" aria-label="Choose a theme">
+        <p><b class="tname">Aura</b><span id="say"></span></p>
+        <div id="pick"></div>
       </div>
-      <ul>
-        <li>No account and no sign-in</li>
-        <li>No subscription and no ads</li>
-        <li>No cloud: your health data stays on your iPhone</li>
-        <li>Apple Health, Strava, Hevy and Svea only when you turn them on</li>
-      </ul>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2></div>
-    <div class="faq">
-      <details class="reveal"><summary>Can I use my WHOOP strap without a membership?</summary><p>Yes. Aura reads WHOOP 4.0, 5.0 and MG straps directly over Bluetooth on your iPhone, with no WHOOP membership or subscription. It never logs in to a WHOOP account or a WHOOP server.</p></details>
-      <details class="reveal"><summary>Which devices work with Aura?</summary><p>WHOOP 4.0, 5.0 and MG straps, Fitbit Air (early), 38 Bluetooth smart scales and Apple Health. Aura also brings in your history from Strava, Hevy and other apps.</p></details>
-      <details class="reveal"><summary>What does Aura track?</summary><p>Sleep stages and sleep score, recovery, HRV, resting heart rate, strain, workouts, SpO₂, skin temperature, body age, weight, bloodwork, food and water.</p></details>
-      <details class="reveal"><summary>Is Aura free? Is it on the App Store?</summary><p>Aura is free, with no ads and no account. It isn't on the App Store: you install the IPA with SideStore, AltStore or Sideloadly. Updates arrive inside the app. Use SideStore or AltStore? Add the Aura source and updates show up there too.</p></details>
-      <details class="reveal"><summary>Does my health data leave my phone?</summary><p>Your health data is worked out and kept on your iPhone. Apple Health, Strava, Hevy and the optional Svea AI get data only if you turn them on. If you turn on AI food estimates, your photo goes to the AI provider you chose.</p></details>
-      <details class="reveal"><summary>Which languages does Aura speak?</summary><p>English, Georgian, German and Russian.</p></details>
+    <div class="phonecol">
+      <div class="phone" id="phone" role="region" aria-label="Aura on a phone, with made-up demo data">
+        <div class="glass">
+          <div id="screen">
+            <div id="views"></div>
+            <div class="status" aria-hidden="true"><span>21:41</span><i></i><span><svg viewBox="0 0 78 14" width="74" height="13"><g fill="#fff"><rect x="0" y="9" width="3.200" height="4.500" rx="1"/><rect x="5" y="6.500" width="3.200" height="7" rx="1"/><rect x="10" y="3.500" width="3.200" height="10" rx="1"/><rect x="15" y=".5" width="3.200" height="13" rx="1"/><path d="M33 2.200c2.800 0 5.300 1.100 7.200 2.900l1.200-1.300A12.200 12.200 0 0033 .4c-3.300 0-6.200 1.300-8.400 3.400l1.200 1.300C27.700 3.300 30.200 2.200 33 2.200zm0 4c1.700 0 3.300.7 4.500 1.800l1.200-1.300A8.200 8.200 0 0033 4.400c-2.200 0-4.200.9-5.700 2.300L28.500 8A6.500 6.500 0 0133 6.200zm2.900 3.500L33 12.800l-2.900-3.100a4.200 4.200 0 015.800 0z"/><rect x="50.500" y="1" width="22" height="11.500" rx="3.600" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="52.300" y="2.800" width="18.400" height="7.900" rx="2.100"/><path d="M74 4.800v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></g></svg></span></div>
+            <div id="tabs" role="group" aria-label="Pages in the demo"></div>
+            <div id="toast" role="status"></div>
+            <div id="add" inert>
+              <div class="addbox"><h3>Add</h3><div>
+                <button type="button" data-add="250" data-say="Water">Water<small>250 ml</small></button>
+                <button type="button" data-add="500" data-say="Water">Bottle<small>500 ml</small></button>
+                <button type="button" data-add="coffee" data-say="Coffee">Coffee<small>Flat white</small></button>
+                <button type="button" data-add="mood" data-say="Mood">Mood<small>Feeling good</small></button>
+              </div><button type="button" class="close">Close</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">A demo you can touch. All numbers are made up.</p>
     </div>
-  </div>
-</section>
 
-<section class="final">
-  <div class="wrap reveal">
-    <div class="orb-stage" aria-hidden="true"><div class="halo"></div><div class="orb"></div></div>
-    <h2>Meet your Aura.</h2>
-    <p class="lead" style="margin:16px auto 30px">Free for iPhone. Install it once, and updates arrive inside the app.</p>
-    <a class="btn btn-primary" href="https://github.com/gdorgian/aura/releases/latest">Download Aura</a>
+    <section class="tell" id="what" aria-label="What Aura does">
+      <article><h2>Know how you slept</h2><p>Every night with its stages, what you needed, and when to go to bed tonight.</p><button type="button" data-open="sleep">Open Sleep</button></article>
+      <article><h2>Know what today can take</h2><p>Recovery reads your heart overnight and sets a strain target you can follow through the day.</p><button type="button" data-open="recovery">Open Recovery</button><button type="button" data-open="strain">Open Strain</button></article>
+      <article><h2>Train, and see it add up</h2><p>Plan, log and look back on over 4,000 exercises. Count every pull-up with one tap.</p><button type="button" data-open="fitness">Open Fitness</button></article>
+      <article><h2>Quit something, one day at a time</h2><p>Sober counts your days, helps when an urge comes, and gives you a coin for every milestone.</p><button type="button" data-open="sober">Open Sober</button></article>
+      <article><h2>See where you are heading</h2><p>Body Age, weight, heart and fitness over weeks and months, each against your own normal.</p><button type="button" data-open="trends">Open Trends</button></article>
+    </section>
   </div>
-</section>
+
+  <section class="medals" id="medals">
+    <h2>Pick one up</h2>
+    <p class="sub">Trophies and Sober coins are 3D objects in Aura. Drag to turn, tap to flip.</p>
+    <div class="two">
+      <figure><canvas id="bigmedal" class="stage"></canvas><div id="medalpick" class="mp" role="group" aria-label="Choose a medal"></div><figcaption class="mname"></figcaption></figure>
+      <figure><canvas id="bigcoin" class="stage"></canvas><div id="coinpick" class="mp" role="group" aria-label="Choose a Sober coin"></div><figcaption class="mname"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="look" id="screens">
+    <div class="lookhead">
+      <div><h2>Calm on the surface. Deep when you want it.</h2><p class="sub">Swipe through 43 screens from the app.</p></div>
+      <p class="arrows"><button type="button" data-by="-1" aria-label="Earlier screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-by="1" aria-label="More screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></p>
+    </div>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Screens from Aura">
+      <img src="images/p-124-01.jpg" alt="Fourteen looks for the whole app" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-02.jpg" alt="You: devices, streak, trophies and highlights on one page" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-03.jpg" alt="Sober: every line on the dial is a day" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-04.jpg" alt="A medal for every sport" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-05.jpg" alt="Reward chests with new backgrounds" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-06.jpg" alt="Biscuit on the tab bar" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-07.jpg" alt="Today, arranged your way" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-08.jpg" alt="A meal plan for the rest of today" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-09.jpg" alt="Where you are in your cycle" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-124-10.jpg" alt="Weigh in on a smart scale" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-01.jpg" alt="Today with Svea's note on top of the card stack" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-02.jpg" alt="The new Svea chat" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-03.jpg" alt="Body age projected 20 years ahead" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-04.jpg" alt="A blood test report with out-of-range results first" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-05.jpg" alt="Exercise guide from a library of over 4,000 exercises" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-06.jpg" alt="Your Fitbit page" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-07.jpg" alt="Sources: one device per measure" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-08.jpg" alt="A year of your history at a glance" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-10.jpg" alt="Your supplements on a shelf" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-11.jpg" alt="A smart alarm in your wake window" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-02.jpg" alt="Three ring styles for Today" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-09.jpg" alt="A new face for Today" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-10.jpg" alt="Six headers to pick from" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1221-04.jpg" alt="Choose your fourth tab" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-01.jpg" alt="Edit Today your way" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1221-01.jpg" alt="Get younger with a weekly plan" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1221-03.jpg" alt="Stress across the day" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-08.jpg" alt="Your night under the stars" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-08.jpg" alt="Morning sleep check-in" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1222-09.jpg" alt="Test one change on your sleep" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-04.jpg" alt="Fitness with your week and streak" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-07.jpg" alt="Every session in depth" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-06.jpg" alt="Every route on one map" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-1221-02.jpg" alt="Tally every push-up" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-01.jpg" alt="Everything you eat in one place" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-02.jpg" alt="Food pictures in 3D" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-03.jpg" alt="Every drink counts" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-04.jpg" alt="Recipes worked out" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-122-05.jpg" alt="A weight goal with a date" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-n04.jpg" alt="Smart scale weigh-ins" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-n07.jpg" alt="Your day in order on the Timeline" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-03.jpg" alt="Home Screen widgets" width="506" height="1100" loading="lazy" decoding="async">
+      <img src="images/p-121-n08.jpg" alt="Share cards for your day" width="506" height="1100" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="all" id="everything">
+    <h2>Every feature, free</h2>
+    <p class="sub">There is no paid plan and nothing to buy. This is all of it.</p>
+    <nav class="jump" aria-label="Features"><a href="#f-today">Today</a><a href="#f-sleep">Sleep</a><a href="#f-smart-alarm">Smart alarm</a><a href="#f-recovery-and-stress">Recovery and stress</a><a href="#f-body-age">Body age</a><a href="#f-training">Training</a><a href="#f-exercise-library">Exercise library</a><a href="#f-runs-and-rides">Runs and rides</a><a href="#f-tally">Tally</a><a href="#f-stacks">Stacks</a><a href="#f-food">Food</a><a href="#f-water">Water</a><a href="#f-weight-and-body">Weight and body</a><a href="#f-labs">Labs</a><a href="#f-log-and-journal">Log and Journal</a><a href="#f-svea">Svea</a><a href="#f-goals-and-biscuit">Goals and Biscuit</a><a href="#f-fitbit-and-devices">Fitbit and devices</a><a href="#f-make-it-yours">Make it yours</a><a href="#f-share-it">Share it</a><a href="#f-all-over-your-iphone">All over your iPhone</a><a href="#f-your-data-kept-safe">Your data, kept safe</a></nav>
+    <div class="allgrid">
+      <div class="allcol">
+      <article id="f-today"><figure><span class="fr"><img src="images/f-today.jpg" alt="Aura Today screen" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Today</h3><p>Your morning, in one look.</p><ul><li>Your orb, your night and your day. Everything else is one tap away.</li><li>Today’s one-off cards stack, with Svea’s note on top. A chevron fans them out.</li><li>One sheet for every measure, the same from everywhere.</li><li>Pull down to sync, with a soft dial click as you pull.</li><li>Your next alarm and your supplements, right on Today.</li></ul></div></article>
+      <article id="f-sleep"><figure><span class="fr"><img src="images/f-sleep.jpg" alt="Aura Sleep page" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Sleep</h3><p>Nights that make sense.</p><ul><li>Sleep stages, sleep score, need and debt, from your real need and regularity.</li><li>Your sleep need is learned night by night. Naps count from 10 minutes.</li><li>A one-tap morning check-in, with last night’s late meal or drink already filled in.</li><li>Experiments: test one change, like magnesium or an earlier dinner. Stop any time and see the verdict.</li></ul></div></article>
+      <article id="f-smart-alarm"><figure><span class="fr"><img src="images/f-alarm.jpg" alt="Aura smart alarm page" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Smart alarm</h3><p>A gentle wake, in your window.</p><ul><li>Your strap buzzes softly in your wake window.</li><li>Your phone rings too if you need it.</li><li>More than one alarm schedule, skip the next one, and your own snooze length.</li><li>Timers for a nap or the eggs, with +1 min and Stop.</li><li>No strap on? The alarm buzzes your Fitbit.</li></ul></div></article>
+      <article id="f-recovery-and-stress"><figure><span class="fr"><img src="images/f-stress.jpg" alt="Aura Stress page across the day" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Recovery and stress</h3><p>Know what today can take.</p><ul><li>Recovery, HRV, resting heart rate, breathing rate, SpO₂ and skin temperature.</li><li>One stress page, with a week to swipe and a reason for every gap.</li><li>Stress awake and asleep, from 30 days to a year, on one Low, Medium, High scale.</li><li>What moves your numbers: your habits, checked against your own data.</li><li>Compare two signals on one chart and get a plain answer.</li></ul></div></article>
+      <article id="f-body-age"><figure><span class="fr"><img src="images/f-ages.jpg" alt="Aura Your ages screen with body age and pace of aging" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Body age</h3><p>See how you’re aging, and change it.</p><ul><li>A short setup, then drag to reveal your body age.</li><li>It counts exercise, strength, food, alcohol, smoking and your blood test.</li><li>A 20-year projection, and each group’s change since last week.</li><li>Pace of aging: how many days your body ages each year.</li><li>Drag a what-if on any factor and watch your age move.</li><li>Get younger: pick a pace, and Aura builds your weekly plan.</li></ul></div></article>
+      <article id="f-training"><figure><span class="fr"><img src="images/f-training.jpg" alt="Aura session details" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Training</h3><p>Every session, in depth.</p><ul><li>Heart rate, zones, pace, elevation, muscles and training load for each session.</li><li>Lifting with set tables, warm-ups, supersets, rest timers, plate maths and records.</li><li>Timed sets count down, and the strap buzzes when time is up.</li><li>Strength balance shows the lift to bring up.</li><li>Routines that rotate, and programs built for your goal and your equipment.</li><li>Activities Aura spots on its own, for you to confirm in one tap.</li></ul></div></article>
+      <article id="f-exercise-library"><figure><span class="fr"><img src="images/f-library.jpg" alt="Aura exercise guide for the barbell bench press" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Exercise library</h3><p>Over 4,000 exercises. Yes, really.</p><ul><li>Pictures and HD videos for every move, all on your phone.</li><li>Search finds everyday names, and your typos too.</li><li>Add a backup to any exercise. Machine taken? Swap it in with one tap.</li><li>Notes on each exercise, and a short reflection after each workout.</li><li>The next exercise comes up as soon as your rest ends.</li></ul></div></article>
+      <article id="f-runs-and-rides"><figure><span class="fr"><img src="images/f-routes.jpg" alt="Aura map with every route" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Runs and rides</h3><p>Go further, and find your way back.</p><ul><li>Plan a loop or an out-and-back of the length you want.</li><li>Off the route? A voice, a tap and a strap buzz show you the way back.</li><li>Personal segments with times and medals, and race predictions from 5K to marathon.</li><li>Voice cues, auto-pause and the weather on every session.</li><li>Every route on one map, with route privacy for anything you share.</li><li>Export FIT, TCX or GPX, or send to Strava and Intervals.icu.</li></ul></div></article>
+      <article id="f-tally"><figure><span class="fr"><img src="images/f-tally.jpg" alt="Aura Tally page for push-ups" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Tally</h3><p>Count the reps between everything.</p><ul><li>Type "30 push-ups 20 squats", or tap a tile to add your usual set.</li><li>Nine moves, each with its own 3D picture.</li><li>Lifetime counts, streaks, records and milestones for each move.</li><li>Reps from your lifting sessions count too, and Tally sets go to Apple Health.</li></ul></div></article>
+      <article id="f-stacks"><figure><span class="fr"><img src="images/f-stacks.jpg" alt="Aura Stacks shelf on Today" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Stacks</h3><p>Your supplements, on a shelf.</p><ul><li>Each one stands as a capsule on Today. Tap it to take it, or Take all.</li><li>Morning, midday and evening, each at its own time.</li><li>The rest wait in a cabinet, a tap away.</li></ul></div></article>
+      <article id="f-food"><figure><span class="fr"><img src="images/f-food.jpg" alt="Aura Nutrition tab" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Food</h3><p>Eat well without the busywork.</p><ul><li>Its own Nutrition tab: everything you eat and drink, against what you burn.</li><li>Find a food by name or barcode, or scan the label.</li><li>Type "2 eggs and toast" and it splits into foods, on your phone.</li><li>Show Svea a photo, and it estimates every food on the plate.</li><li>Aura learns your usual meals. Say "Log a meal in Aura", then "the usual".</li></ul></div></article>
+      <article id="f-water"><figure><span class="fr"><img src="images/f-water.jpg" alt="Aura water glass" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Water</h3><p>A goal that knows the weather.</p><ul><li>A glass, a pace dial and your usual drinks, all on one screen.</li><li>Your goal comes from your body, and hot days raise it.</li><li>A nudge when you fall a glass behind, and a water Live Activity.</li><li>Log a glass in one tap from a widget, Control Center or Siri.</li></ul></div></article>
+      <article id="f-weight-and-body"><figure><span class="fr"><img src="images/f-weight.jpg" alt="Aura Body page with weight" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Weight and body</h3><p>The long story, not just today.</p><ul><li>Set a goal weight and a pace, and see when you get there.</li><li>A way of eating or a fasting window, diet breaks and weekly check-ins.</li><li>Weight, body fat and tape measurements, with progress photos side by side.</li><li>Smart-scale weigh-ins with BMI, body fat and lean mass.</li></ul></div></article>
+      <article id="f-labs"><figure><span class="fr"><img src="images/f-labs.jpg" alt="Aura lab report with out-of-range results first" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Labs</h3><p>Your blood test, read as one.</p><ul><li>Add a whole report from photos or a PDF.</li><li>Out-of-range results come first.</li><li>Each one says what usually moves it.</li><li>Blood age, worked out from nine markers.</li><li>Edit, re-date or delete any report.</li></ul></div></article>
+      <article id="f-log-and-journal"><figure><span class="fr"><img src="images/f-log.jpg" alt="Aura Timeline" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Log and Journal</h3><p>Type it the way you’d say it.</p><ul><li>One Add sheet for anything, read by a model on your phone.</li><li>Log 17 common symptoms, like a headache or a sore throat.</li><li>A Timeline where entries can last, like a sauna from 7 to 7:30.</li><li>Plan ahead with a time, a reminder and a repeat, then tick it off.</li><li>A Journal that asks the questions you choose.</li></ul></div></article>
+      <article id="f-svea"><figure><span class="fr"><img src="images/f-svea.jpg" alt="Svea chat" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Svea</h3><p>Like texting a friend who knows your data.</p><ul><li>Short bubbles, with a light tap as each one arrives.</li><li>Notes on Today, Sleep, Recovery, Stress, Fitness and Body age. Tap one to talk about it.</li><li>She remembers what matters, and every memory has Undo.</li><li>Ask for a routine or a Get younger plan. She saves it only after your yes.</li><li>Pick her personality and how much she says.</li><li>Your own key, or Apple’s model on your phone. Off until you turn it on.</li></ul></div></article>
+      <article id="f-goals-and-biscuit"><figure><span class="fr"><img src="images/f-goals.jpg" alt="Aura streak flame" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Goals and Biscuit</h3><p>A little company on the way.</p><ul><li>A streak that counts rest days, and weekly quests built from your own weeks.</li><li>Week, month and year goals.</li><li>Rewards you earn and never buy: medals, flames, looks, icons and outfits.</li><li>Biscuit lives in your tab bar, with moods from your day.</li></ul></div></article>
+      <article id="f-fitbit-and-devices"><figure><span class="fr"><img src="images/f-fitbit.jpg" alt="Aura Your Fitbit page" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Fitbit and devices</h3><p>Bring what you wear.</p><ul><li>WHOOP 4.0, 5.0 and MG straps over Bluetooth, with no membership.</li><li>Fitbit Air, early: nights with stages, heart rate, HRV and steps through Google Health.</li><li>Live heart rate and Buzz my Fitbit over Bluetooth.</li><li>ECG on the MG: every beat measured, and a PDF to keep.</li><li>Sources: pick which device each measure comes from.</li><li>38 Bluetooth smart scales and Apple Health.</li></ul></div></article>
+      <article id="f-make-it-yours"><figure><span class="fr"><img src="images/f-yours.jpg" alt="Editing the Today page" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Make it yours</h3><p>Your pages, your look.</p><ul><li>Edit any page: hold a section to move it, remove it or add more.</li><li>14 themes, and headers, rings and orbs to pick from.</li><li>Choose your fourth tab: Nutrition, Water or Sleep.</li><li>App icons, Mono included.</li><li>Every setting, one search away.</li></ul></div></article>
+      <article id="f-share-it"><figure><span class="fr"><img src="images/f-share.jpg" alt="Share card for a day" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Share it</h3><p>Your day, beautifully.</p><ul><li>Cards for your day, a session, a streak or your food.</li><li>Pick a look and a layout, and Aura suggests the best fit.</li><li>Sized for a story or a post.</li></ul></div></article>
+      <article id="f-all-over-your-iphone"><figure><span class="fr"><img src="images/f-widgets.jpg" alt="Aura widgets" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>All over your iPhone</h3><p>Aura, without opening Aura.</p><ul><li>Home and Lock Screen widgets for recovery, sleep, HRV, stress, strain, food and battery.</li><li>A Lock Screen lift banner with your sets and rest bar.</li><li>Live Activities and the Dynamic Island.</li><li>Shortcuts and Siri: sync, a morning brief, start a session, log something.</li><li>Control Center buttons, and nine double-tap actions on the strap.</li></ul></div></article>
+      <article id="f-your-data-kept-safe"><figure><span class="fr"><img src="images/f-history.jpg" alt="Aura Your history calendar" width="506" height="1100" loading="lazy" decoding="async"></span></figure><div><h3>Your data, kept safe</h3><p>Easy to keep, easy to move.</p><ul><li>Backups that survive a reinstall, with a copy to iCloud Drive.</li><li>Bring your history in from other apps, devices and smart scales.</li><li>Every import gets a report and Undo. Your history shows a year at a glance.</li><li>Open files and backups in Aura from Files or Mail.</li><li>Updates arrive inside the app. English, Spanish, German, Russian and Georgian.</li></ul></div></article>
+      </div>
+      <div class="allpic" aria-hidden="true"><span class="fr"><img alt="" width="506" height="1100"><img alt="" width="506" height="1100"></span></div>
+    </div>
+  </section>
+
+  <section class="works" id="works">
+    <h2>Works with what you wear</h2>
+    <dl>
+      <div><dt>WHOOP 4.0, 5.0 and MG</dt><dd>Straight from the strap over Bluetooth, without a WHOOP membership. Aura never logs in to WHOOP.</dd></div>
+      <div><dt>Fitbit Air <em>early</em></dt><dd>Nights with stages, heart rate, HRV and steps through Google Health. Live heart rate over Bluetooth.</dd></div>
+      <div><dt>38 smart scales</dt><dd>Weight and body composition go straight into Aura. No scale app needed.</dd></div>
+      <div><dt>Apple Health</dt><dd>Aura reads what your other apps and devices already saved there, and can write back what it measured.</dd></div>
+      <div><dt>Strava, Hevy and more</dt><dd>Bring your history in, also from WHOOP. Send sessions out with heart rate.</dd></div>
+    </dl>
+  </section>
+
+  <section class="make" id="themes">
+    <div>
+      <h2>14 themes. The next one can be yours.</h2>
+      <p>A theme is a short list of values: colours, corners, rings and figures. Change the list and the whole app follows. A theme holds values only, so it cannot read your health data or go online.</p>
+      <p><a href="https://github.com/gdorgian/aura">See the public source</a></p>
+    </div>
+    <div class="rec"><h3><span class="tname">Aura</span>, as a list</h3><ul id="recipe"></ul></div>
+  </section>
+
+  <section class="priv" id="privacy">
+    <h2>It stays on your iPhone</h2>
+    <ul>
+      <li><b>No account</b>There is nothing to sign up for.</li>
+      <li><b>No cloud</b>Your data is stored and worked out on your phone. Apple Health, Strava and Hevy join only when you turn them on.</li>
+      <li><b>No ads, no subscription</b>Aura is free.</li>
+      <li><b>AI is your choice</b>Svea, the companion, is off until you turn it on. Use Apple’s on-device model, or your own key. With your own key, what you ask goes to the provider you chose.</li>
+    </ul>
+  </section>
+
+  <section class="getit" id="get">
+    <div><h2>Get Aura</h2>
+    <p class="sub">Aura is not on the App Store. You install it once with a helper app, and later updates arrive inside Aura.</p>
+    <ol>
+      <li>Install SideStore, AltStore or Sideloadly.</li>
+      <li>Download the latest Aura file from GitHub, or add the SideStore source.</li>
+      <li>Open it, pair your strap, and wear it to bed.</li>
+    </ol>
+    <p class="acts"><a class="cta main" href="https://github.com/gdorgian/aura/releases/latest">Download Aura</a><a href="install.html">Install guide, step by step</a><a href="https://raw.githubusercontent.com/gdorgian/aura/main/sidestore-source.json">SideStore source</a></p></div>
+    <div class="faq" id="faq">
+      <details><summary>Do I need a WHOOP membership?</summary><p>No. Aura talks to the strap itself. You only need the strap.</p></details>
+      <details><summary>Can I use it without a strap?</summary><p>Yes. Apple Health, Fitbit Air, a smart scale, food, water, training and Sober all work without one. Recovery and strain need a device that measures your heart.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. There is no paid plan.</p></details>
+      <details><summary>What does Aura track?</summary><p>Sleep stages and sleep score, recovery, HRV, resting heart rate, strain, workouts, SpO₂, skin temperature, body age, weight, bloodwork, food and water.</p></details>
+      <details><summary>Does my health data leave my phone?</summary><p>Not unless you turn something on. Apple Health, Strava, Hevy and Svea get data only when you switch them on. If you use AI food estimates, your photo goes to the AI provider you chose.</p></details>
+      <details><summary>Is it on the App Store?</summary><p>No. You install it with SideStore, AltStore or Sideloadly. The <a href="install.html">install guide</a> shows each step, and later updates arrive inside Aura.</p></details>
+      <details><summary>Which languages does Aura speak?</summary><p>English, Spanish, German, Russian and Georgian.</p></details>
+      <details><summary>Where can I ask or report something?</summary><p>On <a href="https://github.com/gdorgian/aura/issues">GitHub</a>, or write to <a href="https://x.com/Busy__K">@Busy__K on X</a>.</p></details>
+    </div>
+  </section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <span>Aura is not a medical device. Unofficial: not made by or affiliated with WHOOP, Inc.</span>
-    <span><a href="https://github.com/gdorgian/aura">GitHub</a> · <a href="https://github.com/gdorgian/aura/issues">Report a bug</a> · <a href="https://x.com/Busy__K">𝕏</a></span>
-  </div>
+  <p>Aura is not a medical device. It does not diagnose, treat or prevent any condition.</p>
+  <p>Unofficial: not made by or affiliated with WHOOP, Inc., Google or Apple. Names belong to their owners.</p>
+  <p><a href="https://github.com/gdorgian/aura">GitHub</a><a href="https://x.com/Busy__K">X</a><a href="https://github.com/gdorgian/aura/issues">Report a problem</a></p>
 </footer>
-
-<script>
-(() => {
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(e => io.observe(e));
-})();
-</script>
+<script src="themes.js?f17f4ca0" defer></script>
+<script src="medal.js?97633151" defer></script>
+<script src="art.js?f17f4ca0" defer></script>
+<script src="app.js?f17f4ca0" defer></script>
 </body>
 </html>

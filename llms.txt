@@ -1,13 +1,13 @@
 # Aura
 
-> Aura is a free, private health app for iPhone. It tracks sleep, recovery, HRV, strain, training, body age, food and water. It works with WHOOP 4.0, 5.0 and MG straps without a WHOOP subscription, Fitbit Air (early), 38 Bluetooth smart scales and Apple Health. Optional AI companion: Svea. No account, no ads, no cloud. Not a medical device. Unofficial: not affiliated with WHOOP, Inc.
+> Aura is a free, private health app for iPhone and iPad. It shows sleep, recovery, HRV, strain, training, body age, food, water and habits. It works with WHOOP 4.0, 5.0 and MG straps without a WHOOP subscription, Fitbit Air (early), 38 Bluetooth smart scales and Apple Health. 14 themes change the whole app. Optional AI companion: Svea. No account, no ads, no cloud. Not a medical device. Unofficial: not affiliated with WHOOP, Inc.
 
+- [Try it in the browser](https://gdorgian.github.io/aura/): a phone with demo data and all 14 themes
 - [Download (latest release)](https://github.com/gdorgian/aura/releases/latest): IPA, installed with SideStore, AltStore or Sideloadly
-- [GitHub](https://github.com/gdorgian/aura): README, FAQ and issues
+- [GitHub](https://github.com/gdorgian/aura): README, FAQ, issues and public source
 
 ## FAQ
-- Use a WHOOP strap without a membership? Yes, Aura reads the strap over Bluetooth and never contacts WHOOP servers.
-- Devices: WHOOP 4.0, 5.0, MG; Fitbit Air (early); 38 smart scales; Apple Health; imports from Strava, Hevy and other apps.
-- Tracks: sleep stages and score, recovery, HRV, resting heart rate, strain, workouts, SpO2, skin temperature, body age, weight, bloodwork, food, water, lab reports and blood age, an exercise library of over 4,000 exercises.
+- Use a WHOOP strap without a membership? Yes. Aura reads the strap over Bluetooth and never contacts WHOOP servers.
+- Themes: Aura, Dials, Donuts, Glance, Glow, Outline, Neon, Volt, Clay, Summit, Halo, Forest, Flare, Grain.
 - Price: free. Not on the App Store. SideStore/AltStore source: https://raw.githubusercontent.com/gdorgian/aura/main/sidestore-source.json
-- Languages: English, Georgian, German, Russian.
+- Languages: English, Spanish, German, Russian, Georgian.
