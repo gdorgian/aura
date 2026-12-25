@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "oat-milk.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

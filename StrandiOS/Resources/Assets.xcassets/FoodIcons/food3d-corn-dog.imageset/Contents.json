@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "corn-dog.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

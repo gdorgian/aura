@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "tally-chinups.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

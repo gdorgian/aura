@@ -1,0 +1,338 @@
+import Foundation
+import WhoopProtocol
+#if os(iOS)
+import UserNotifications
+#endif
+
+/// When may NOOP look for a newer release on its own, and when is that worth telling the user about?
+///
+/// The manual "Check for updates" button has always been deliberately user-initiated (see `UpdateChecker`).
+/// This adds the automatic half, for the reason #1659 asks for it: on iOS there is NO auto-update to fall
+/// back on. A sideloaded app cannot install or re-sign an `.ipa` — only AltStore/SideStore can, and only
+/// for people who added the source. Everyone else has no way to learn a release happened without going
+/// looking, which is exactly the state the issue describes.
+///
+/// So the most the app can honestly do is NOTICE and SAY SO. It posts into the Updates inbox the app
+/// already has, which means no new surface and no interruption: the bell picks up an unread row, the same
+/// way What's New does after an update.
+///
+/// Kotlin twin: `com.noop.update.UpdateAvailability`.
+enum UpdateAvailability {
+
+    /// ON by default (maintainer's call, #1659).
+    ///
+    /// It shipped off first, on the reading that "fully offline, on-device, no telemetry" made an
+    /// unasked-for launch request wrong on principle. The counter-argument won: a sideloaded app has no
+    /// store to update it, so a user who never finds this setting is a user who silently runs an old
+    /// build — which is the whole problem the issue reported. A default nobody discovers is not a
+    /// compromise, it is the feature not existing.
+    ///
+    /// What keeps it honest is what the request IS: one read of a public version number, once a day,
+    /// after onboarding and the Terms gate. Nothing about the user is sent, nothing is uploaded, and no
+    /// data leaves the device — the offline promise is about the user's HEALTH DATA, and that is
+    /// untouched. Anyone who disagrees turns it off in Settings, and it then makes no request at all.
+    static let defaultEnabled = true
+
+    /// Once a day. The thing being watched moves on the order of days-to-weeks, so anything tighter spends
+    /// requests (and a little battery) to learn nothing.
+    static let checkInterval: TimeInterval = 24 * 60 * 60
+
+    /// Aura on iOS looks every six hours (a few times a day): a release once took a day or more to reach
+    /// a wearer who did not open the app (12.1.5 reports). One read of a public list, nothing sent.
+    static let auraCheckInterval: TimeInterval = 6 * 60 * 60
+
+    /// May a background check run now?
+    ///
+    /// [lastCheckedAt] is epoch seconds, 0 meaning "never checked". A never-checked install is due
+    /// immediately, so turning the toggle on gives an answer during that session rather than tomorrow.
+    ///
+    /// A clock that has moved BACKWARDS (timezone edit, NTP correction, a restored backup) would otherwise
+    /// park the next check arbitrarily far in the future — `now < lastCheckedAt` is treated as due, which
+    /// self-heals on the next write.
+    static func shouldCheckNow(enabled: Bool,
+                               lastCheckedAt: TimeInterval,
+                               now: TimeInterval,
+                               interval: TimeInterval = checkInterval) -> Bool {
+        guard enabled else { return false }
+        if lastCheckedAt <= 0 { return true }
+        if now < lastCheckedAt { return true }          // clock went backwards — don't strand the check
+        return now - lastCheckedAt >= interval
+    }
+
+    /// Is this result worth a row in the inbox?
+    ///
+    /// ONCE PER VERSION. [lastPostedVersion] is persisted, so a user who reads the row and does nothing —
+    /// which on iOS may be entirely reasonable, since acting means AltStore or a re-sign — is not told
+    /// again tomorrow, and the day after. An app that nags about something the user cannot act on quickly
+    /// teaches people to ignore the bell, which costs more than the feature is worth.
+    static func shouldPost(latest: String, current: String, lastPostedVersion: String?) -> Bool {
+        guard VersionCheck.isNewer(latest, than: current) else { return false }
+        return latest != lastPostedVersion
+    }
+
+    /// Has the install CAUGHT UP with a version we previously announced?
+    ///
+    /// The row says "NOOP 10.7.0 is available". Once the user actually installs 10.7.0 that sentence is
+    /// false, and it sits in the inbox directly beside the What's New row for the same version — an app
+    /// telling you to get something you already have. Nothing else prunes it, because the row carries no
+    /// version field of its own; the persisted `lastPostedVersion` is what makes this answerable without
+    /// parsing the title back out.
+    ///
+    /// Must be evaluated even when the toggle is OFF: someone can post a row, switch the check off, then
+    /// update — and the stale row would otherwise outlive the feature that made it.
+    static func shouldPruneAnnouncement(lastPostedVersion: String?, current: String) -> Bool {
+        guard let posted = lastPostedVersion, !posted.isEmpty else { return false }
+        return !VersionCheck.isNewer(posted, than: current)
+    }
+
+    /// Assemble the row's body from ALREADY-LOCALIZED fragments.
+    ///
+    /// The copy itself deliberately does NOT live here any more. A first cut built these strings as a
+    /// byte-identical twin, the way the BLE diagnostic lines are — but that is the wrong half of the
+    /// parity contract. Analytics and stored data are byte-identical; user-facing copy is LOCALIZED per
+    /// platform, and the sibling What's New row on iOS already is. An unlocalized row would have sat in a
+    /// translated inbox in English, and no i18n gate would have caught it: they scan SwiftUI `Text` and
+    /// `@Composable` literals, not model-layer strings.
+    ///
+    /// What stays twinned is the ASSEMBLY — order, the single space, the blank line before notes, and the
+    /// trimming — which is real logic and is what the tests pin. The fragments are separate sentences, so
+    /// joining them cannot produce the word-order damage that concatenating clauses would.
+    static func composeMessage(body: String, sideload: String?, notes: String) -> String {
+        var s = body
+        if let sideload, !sideload.isEmpty { s += " " + sideload }
+        let trimmed = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty { s += "\n\n" + trimmed }
+        return s
+    }
+}
+
+// MARK: - The automatic check
+
+/// Drives the #1659 automatic check: decide, fetch, post, remember. Kept out of `UpdateAvailability` so
+/// that stays pure — every rule this obeys is tested there without a network or a clock.
+///
+/// Kotlin twin: `com.noop.update.UpdateWatch`.
+enum UpdateWatch {
+
+    enum Keys {
+        /// On by default; see `UpdateAvailability.defaultEnabled` for why, and what the request is.
+        static let enabled = "updates.autoCheck"
+        static let lastCheckedAt = "updates.lastCheckedAt"
+        static let lastPostedVersion = "updates.lastPostedVersion"
+    }
+
+    /// The last check time, written every check and shown by no view: kept in the quiet store.
+    private static let stamps = UserDefaults.bookkeeping(moving: [Keys.lastCheckedAt])
+
+    /// The real marketing version straight from the bundle (CFBundleShortVersionString, set from
+    /// project.yml MARKETING_VERSION), so a check can never compare against a hand-edited constant that
+    /// has gone stale — which is exactly the bug that once told v7 users they were behind. Hoisted here
+    /// from SettingsView, which had it private, so the button and the automatic check cannot disagree
+    /// about what version is installed.
+    static var installedVersion: String {
+        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? AppChangelog.currentVersion
+    }
+
+    /// Re-entrancy guard. `runIfDue` is called from `.onAppear`, which is not guaranteed to fire once,
+    /// and the day's slot is stamped INSIDE the task — so two appearances in quick succession could both
+    /// pass the due check before either had written anything, and fire two requests for one answer.
+    @MainActor private static var inFlight = false
+
+    static var isEnabled: Bool {
+        UserDefaults.standard.object(forKey: Keys.enabled) as? Bool ?? UpdateAvailability.defaultEnabled
+    }
+
+    /// Run a check if one is due, and post to the inbox if the result is worth saying.
+    ///
+    /// Every early return is silent BY DESIGN — this runs at launch, and an install with the toggle off
+    /// (the default) must produce no line, no request and no trace. The manual button remains the loud
+    /// path: it reports "couldn't check", because there a human is waiting on an answer.
+    @MainActor
+    static func runIfDue(currentVersion: String, sideloadHint: Bool, now: Date = Date()) {
+        #if os(iOS)
+        runAuraIfDue(now: now)
+        return
+        #endif
+        let d = UserDefaults.standard
+        // Runs before every guard below, including the toggle: a stale announcement must not outlive the
+        // feature that posted it (see `shouldPruneAnnouncement`).
+        if UpdateAvailability.shouldPruneAnnouncement(
+            lastPostedVersion: d.string(forKey: Keys.lastPostedVersion), current: currentVersion) {
+            for item in UpdateStore.shared.items where item.kind == .newVersion {
+                UpdateStore.shared.remove(item.id)
+            }
+            d.removeObject(forKey: Keys.lastPostedVersion)
+        }
+        guard !inFlight else { return }
+        guard UpdateAvailability.shouldCheckNow(enabled: isEnabled,
+                                                lastCheckedAt: stamps.double(forKey: Keys.lastCheckedAt),
+                                                now: now.timeIntervalSince1970) else { return }
+        inFlight = true
+        Task {
+            defer { inFlight = false }
+            // Stamped BEFORE the result is examined, and deliberately: a failed or unparseable read must
+            // still consume the day's slot. Stamping only on success would retry every launch for as long
+            // as GitHub is unreachable, which is the one shape a background check must never take.
+            stamps.set(now.timeIntervalSince1970, forKey: Keys.lastCheckedAt)
+            guard let release = await UpdateChecker.fetchLatest() else { return }
+            guard UpdateAvailability.shouldPost(latest: release.version,
+                                                current: currentVersion,
+                                                lastPostedVersion: d.string(forKey: Keys.lastPostedVersion))
+            else { return }
+            d.set(release.version, forKey: Keys.lastPostedVersion)
+            // Localized HERE, at the platform edge, so the row reads in the user's language like the
+            // What's New row beside it. `composeMessage` only assembles what it is handed.
+            let body = String(localized: "You're on \(currentVersion). Open Settings and use Check for updates to see what's new and download \(release.version).")
+            let sideload = sideloadHint
+                ? String(localized: "AltStore or SideStore can install it for you automatically if you added Aura's source; a direct .ipa still has to be signed on your device.")
+                : nil
+            UpdateStore.shared.post(UpdateItem(
+                kind: .newVersion,
+                title: String(localized: "Aura \(release.version) is available"),
+                message: UpdateAvailability.composeMessage(body: body,
+                                                           sideload: sideload,
+                                                           notes: release.notes)))
+        }
+    }
+}
+
+#if os(iOS)
+// MARK: - Noop Aura
+
+extension UpdateWatch {
+
+    /// The installed build (CFBundleVersion). Aura releases share an upstream version, so this is what
+    /// tells one from the next.
+    static var installedBuild: Int {
+        Int((Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "") ?? 0
+    }
+
+    private static let lastPostedBuildKey = "updates.aura.lastPostedBuild"
+    private static let postedBuildsKey = "updates.aura.postedBuilds"
+
+    /// Aura's check, every six hours: at launch, on returning to the app, on the strap's background
+    /// syncs and from a background refresh. Posts one row per channel (beta, release), never the same build
+    /// twice, and clears rows for builds now installed.
+    @MainActor
+    static func runAuraIfDue(now: Date) {
+        let d = UserDefaults.standard
+        let installed = installedBuild
+        // Caught up: a row telling you to get a build you already have is false.
+        var posted = d.dictionary(forKey: postedBuildsKey) as? [String: Int] ?? [:]
+        var stale = Set<UUID>()
+        for item in UpdateStore.shared.items where item.kind == .newVersion {
+            if let build = posted[item.id.uuidString], build > installed { continue }
+            stale.insert(item.id)
+            posted[item.id.uuidString] = nil
+        }
+        // One removal, so the inbox saves and redraws once.
+        UpdateStore.shared.settle(read: [], remove: stale)
+        d.setIfChanged(posted, forKey: postedBuildsKey)
+        Task { await checkAura(now: now) }
+    }
+
+    /// Read the list if a check is due, post what is new on the wearer's channel, and say so.
+    @MainActor
+    static func checkAura(now: Date) async {
+        let d = UserDefaults.standard
+        guard !inFlight else { return }
+        guard UpdateAvailability.shouldCheckNow(enabled: isEnabled,
+                                                lastCheckedAt: stamps.double(forKey: Keys.lastCheckedAt),
+                                                now: now.timeIntervalSince1970,
+                                                interval: UpdateAvailability.auraCheckInterval) else { return }
+        inFlight = true
+        defer { inFlight = false }
+        stamps.set(now.timeIntervalSince1970, forKey: Keys.lastCheckedAt)
+        let installed = installedBuild
+        let center = NoopUpdateCenter.shared
+        await center.refresh()
+        let releases = AuraRelease.onChannel(center.releases, betas: center.betas)
+        let lastPosted = d.integer(forKey: lastPostedBuildKey)
+        var posted = d.dictionary(forKey: postedBuildsKey) as? [String: Int] ?? [:]
+        for release in AuraRelease.announcements(releases, installedBuild: installed).reversed()
+        where release.build > lastPosted {
+            // A newer row on the same channel replaces the older one.
+            var replaced = Set<UUID>()
+            for item in UpdateStore.shared.items where item.kind == .newVersion {
+                let isBeta = item.title.contains("Beta")
+                if isBeta == release.prerelease { replaced.insert(item.id); posted[item.id.uuidString] = nil }
+            }
+            UpdateStore.shared.settle(read: [], remove: replaced)
+            let item = UpdateItem(kind: .newVersion, title: title(release),
+                                  message: message(release), deepLink: "\(buildLinkPrefix)\(release.build)",
+                                  priority: release.prerelease ? .normal : .high)
+            UpdateStore.shared.post(item)
+            posted[item.id.uuidString] = release.build
+            d.set(max(d.integer(forKey: lastPostedBuildKey), release.build), forKey: lastPostedBuildKey)
+            notify(id: "noop.update.new.\(release.build)", title: title(release),
+                   body: release.prerelease ? String(localized: "A beta to try. Tap to read what changed.") : String(localized: "Tap to read what's new and download it."))
+        }
+        d.setIfChanged(posted, forKey: postedBuildsKey)
+    }
+
+    /// The inbox row's link to a release.
+    static let buildLinkPrefix = "aura-build:"
+
+    /// Beta rows go when betas are switched off; switching them on looks now rather than tomorrow.
+    @MainActor
+    static func channelChanged() {
+        let d = UserDefaults.standard
+        if !NoopUpdateCenter.shared.betas {
+            let betas = UpdateStore.shared.items.filter { $0.kind == .newVersion && $0.title.contains("Beta") }
+            UpdateStore.shared.settle(read: [], remove: Set(betas.map(\.id)))
+            // A release a beta wearer has already been told about may still be new to announce.
+            d.removeObject(forKey: lastPostedBuildKey)
+        }
+        stamps.set(0.0, forKey: Keys.lastCheckedAt)
+        runAuraIfDue(now: Date())
+    }
+
+    /// A notification whose tap opens the bell.
+    static func notify(id: String, title: String, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        content.interruptionLevel = .active
+        content.opens("inbox")
+        let center = UNUserNotificationCenter.current()
+        // A release reached the bell with no phone notice (DerDenniis, 12.1.2) and nothing said why: the strap
+        // log now records whether iOS allows notifications and whether it took this one.
+        Task { @MainActor in
+            let status = await center.notificationSettings().authorizationStatus
+            let allowed = status == .authorized || status == .provisional || status == .ephemeral
+            do {
+                try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
+                AppModel.shared?.live.append(log: allowed ? "Update notice sent: \(title)"
+                                             : "Update notice not shown: notifications are off for Aura (\(status.rawValue))")
+            } catch {
+                AppModel.shared?.live.append(log: "Update notice refused by iOS: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    static func title(_ r: AuraRelease) -> String {
+        switch r.kind(installedVersion: installedVersion) {
+        case .beta: String(localized: "Aura \(r.version) Beta (\(String(r.build))) is out")
+        case .major: String(localized: "Aura \(r.version) is out, a major release")
+        case .release: String(localized: "Aura \(r.version) is out")
+        }
+    }
+
+    /// The release's opening paragraph, without its own heading: enough to know whether to open it.
+    static func message(_ r: AuraRelease) -> String {
+        let channel = r.prerelease ? String(localized: "A beta to try. ") : ""
+        // Authored highlights say it best; the hidden block itself must never show.
+        // The full body: `notes` is cut at 700 characters, which can cut a long block before its closing "-->".
+        let text = r.body.isEmpty ? r.notes : r.body
+        let highlights = AuraReleaseNotes(body: text, translations: r.translations).highlights.map(\.title)
+        if !highlights.isEmpty { return channel + highlights.joined(separator: " · ") }
+        let lines = AuraReleaseNotes.withoutComments(text).components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty && $0 != r.name && !$0.hasPrefix("Aura \(r.version)") && !$0.hasPrefix("Noop Aura \(r.version)") }
+        var summary = lines.prefix(3).joined(separator: " ")
+        if summary.count > 240 { summary = String(summary.prefix(240)).trimmingCharacters(in: .whitespaces) + "…" }
+        return channel + (summary.isEmpty ? String(localized: "Tap to read what changed.") : summary)
+    }
+}
+#endif

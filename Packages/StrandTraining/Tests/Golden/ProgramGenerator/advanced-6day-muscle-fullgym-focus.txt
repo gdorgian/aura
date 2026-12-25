@@ -1,0 +1,2304 @@
+profile: advanced-6day-muscle-fullgym-focus
+input: goal=muscle level=advanced days=6 minutes=90
+  equipment=[barbell, bench, cable, dumbbell, kettlebell, machine, pullUpBar, rack]
+  spare=[]
+  focus=[arms, calves]
+program: 6-day push, pull, legs
+split: push, pull, legs
+missing: []
+weekly sets:
+  chest: 22.0
+  back: 24.5
+  shoulders: 34.0
+  arms: 68.0
+  quads: 21.5
+  hamstrings: 17.5
+  glutes: 20.0
+  calves: 10.0
+  core: 12.0
+
+day 1: Push
+  1. barbell-bench-press | Barbell Bench Press | compound=true | mode=weight_reps
+     groups=[chest] primary=[chest] secondary=[triceps, front_delts]
+     {
+       "exerciseId" : "barbell-bench-press",
+       "id" : "1E48B441-0358-4DF7-B04B-613C413239B7",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "24C156E8-C4AA-4163-95BD-327486142B41",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 8,
+           "repsMin" : 8,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "24C155E8-C4AA-4FB0-95BD-337486142CF4",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 5,
+           "repsMin" : 5,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "1F347A86-2E08-4680-A2E2-ACB953928D21",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "1F347B86-2E08-4833-A2E2-ADB953928ED4",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "1F347C86-2E08-49E6-A2E2-AEB953929087",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "1F347D86-2E08-4B99-A2E2-AFB95392923A",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. overhead-press | Overhead Press | compound=true | mode=weight_reps
+     groups=[shoulders] primary=[front_delts] secondary=[triceps, side_delts]
+     {
+       "exerciseId" : "overhead-press",
+       "id" : "A3753424-493E-4B78-972E-038180D65641",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "5E0BF65D-AC83-4B91-BED4-240FDA71A70B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "5E0BF55D-AC83-49DE-BED4-250FDA71A8BE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "5E0BF45D-AC83-482B-BED4-220FDA71A3A5",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. incline-dumbbell-press | Incline Dumbbell Press | compound=true | mode=weight_reps
+     groups=[chest] primary=[upper_chest] secondary=[triceps, front_delts]
+     {
+       "exerciseId" : "incline-dumbbell-press",
+       "id" : "A33788C6-163E-4678-8266-186639356E1D",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "933EFF76-2593-4491-97A8-30F7940B908F",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "933EFE76-2593-42DE-97A8-31F7940B9242",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "933EFD76-2593-412B-97A8-2EF7940B8D29",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. lateral-raise | Lateral Raise | compound=false | mode=weight_reps
+     groups=[shoulders] primary=[side_delts] secondary=[]
+     {
+       "exerciseId" : "lateral-raise",
+       "id" : "44A7B8EA-1B31-4528-A32C-570F85D6A3C2",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "12A22166-B235-41E1-806B-A8D4DD919048",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "12A22066-B235-402E-806B-A7D4DD918E95",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "12A21F66-B235-4E7B-806B-AAD4DD9193AE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. triceps-pushdown | Triceps Pushdown | compound=false | mode=weight_reps
+     groups=[arms] primary=[triceps] secondary=[]
+     {
+       "exerciseId" : "triceps-pushdown",
+       "id" : "4142A446-9BF4-4B49-A8F7-FEDA75BEC042",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "4D4165C0-52E6-44BA-8145-B6907E02F1C8",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "4D4166C0-52E6-466D-8145-B5907E02F015",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "4D4163C0-52E6-4154-8145-B8907E02F52E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "4D4164C0-52E6-4307-8145-B7907E02F37B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. chest-fly | Chest Fly | compound=false | mode=weight_reps
+     groups=[chest] primary=[chest] secondary=[front_delts]
+     {
+       "exerciseId" : "chest-fly",
+       "id" : "E612170A-0475-4C3F-A69D-0203CCA2025B",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "4AC4531A-B1AA-4D38-8562-A29CAB7369ED",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "4AC4541A-B1AA-4EEB-8562-A39CAB736BA0",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "4AC4551A-B1AA-409E-8562-A49CAB736D53",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. diamond-push-up | Diamond Push-up | compound=false | mode=bodyweight_reps
+     groups=[arms] primary=[triceps] secondary=[chest]
+     {
+       "exerciseId" : "diamond-push-up",
+       "id" : "2BAD7922-9B31-4A99-8EC8-4649D2BFA12B",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "off",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "C7E865D6-280D-4E6A-B4DB-FABB76F718DD",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "C7E866D6-280D-401D-B4DB-FBBB76F71A90",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "C7E863D6-280D-4B04-B4DB-FCBB76F71C43",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "C7E864D6-280D-4CB7-B4DB-FDBB76F71DF6",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  8. dumbbell-curl | Dumbbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "dumbbell-curl",
+       "id" : "F9EE7B1F-4E00-4760-934D-8E8DA425288C",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "7EFCDB14-8050-4689-9DD8-D593E5DDD982",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7EFCDA14-8050-44D6-9DD8-D493E5DDD7CF",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7EFCD914-8050-4323-9DD8-D393E5DDD61C",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7EFCD814-8050-4170-9DD8-D293E5DDD469",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+
+day 2: Pull
+  1. pull-up | Pull-up | compound=true | mode=bodyweight_reps
+     groups=[back] primary=[lats] secondary=[biceps, upper_back]
+     {
+       "exerciseId" : "pull-up",
+       "id" : "CF9F5346-71B0-49A6-9217-8B134F0E1978",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "off",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "59D8C8C8-1611-4A07-A4E1-8EC2B7107B86",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "59D8C7C8-1611-4854-A4E1-8DC2B71079D3",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "59D8CAC8-1611-4D6D-A4E1-8CC2B7107820",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "59D8C9C8-1611-4BBA-A4E1-8BC2B710766D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. barbell-row | Barbell Row | compound=true | mode=weight_reps
+     groups=[back] primary=[upper_back, lats] secondary=[biceps, rear_delts]
+     {
+       "exerciseId" : "barbell-row",
+       "id" : "3E3F2D75-A6F8-48D4-8ED2-38EBAEAB9300",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "F261B7E3-7FEA-4C95-B95B-C374D47DC99E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "F261B6E3-7FEA-4AE2-B95B-C274D47DC7EB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "F261B5E3-7FEA-492F-B95B-C174D47DC638",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. dumbbell-row | Dumbbell Row | compound=true | mode=weight_reps
+     groups=[back] primary=[lats, upper_back] secondary=[biceps, rear_delts]
+     {
+       "exerciseId" : "dumbbell-row",
+       "id" : "1170323A-D9D2-4ABF-9E34-9AF2D136AA66",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "75CF85D2-2386-44B8-80EC-8606DF4F6C04",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "75CF86D2-2386-466B-80EC-8506DF4F6A51",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "75CF87D2-2386-481E-80EC-8806DF4F6F6A",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. face-pull | Face Pull | compound=false | mode=weight_reps
+     groups=[shoulders] primary=[rear_delts] secondary=[upper_back]
+     {
+       "exerciseId" : "face-pull",
+       "id" : "97B531D4-8171-46EE-AB20-EB38EEC670C8",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "46675B8D-D0A4-47FF-9DF9-A70DD5D96176",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "46675A8D-D0A4-464C-9DF9-A60DD5D95FC3",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "46675D8D-D0A4-4B65-9DF9-A50DD5D95E10",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. dumbbell-curl | Dumbbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "dumbbell-curl",
+       "id" : "DCB4A276-6229-4697-885E-F4D00CAE3231",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "8616A6F6-0BFD-4DA0-A3C9-2E67CB7F211B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "8616A7F6-0BFD-4F53-A3C9-2F67CB7F22CE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "8616A8F6-0BFD-4106-A3C9-2C67CB7F1DB5",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "8616A9F6-0BFD-42B9-A3C9-2D67CB7F1F68",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. hammer-curl | Hammer Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps, forearms] secondary=[]
+     {
+       "exerciseId" : "hammer-curl",
+       "id" : "62C73AF8-3043-4456-B556-F7428FAC54F2",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "FDB7E42A-14FF-49D7-8287-AC053E7CAA98",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FDB7E32A-14FF-4824-8287-AB053E7CA8E5",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FDB7E62A-14FF-4D3D-8287-AE053E7CADFE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FDB7E52A-14FF-4B8A-8287-AD053E7CAC4B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. plank | Plank | compound=false | mode=duration
+     groups=[core] primary=[abdominals] secondary=[obliques]
+     {
+       "exerciseId" : "plank",
+       "id" : "66C5584F-9D29-4DB5-9614-4AFA3DB1D5F9",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "time",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 60,
+       "sets" : [
+         {
+           "id" : "3FA61282-621A-496E-81D2-3E5910B16BD3",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         },
+         {
+           "id" : "3FA61382-621A-4B21-81D2-3F5910B16D86",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         },
+         {
+           "id" : "3FA61082-621A-4608-81D2-3C5910B1686D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  8. barbell-curl | Barbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "barbell-curl",
+       "id" : "112C8179-F934-469A-8ABC-07A44446F8D3",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "FBC68C46-A90E-4453-8D8C-83C91B512F95",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FBC68B46-A90E-42A0-8D8C-84C91B513148",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FBC68E46-A90E-47B9-8D8C-85C91B5132FB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "FBC68D46-A90E-4606-8D8C-86C91B5134AE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+
+day 3: Legs
+  1. back-squat | Back Squat | compound=true | mode=weight_reps
+     groups=[quads, glutes] primary=[quadriceps, glutes] secondary=[hamstrings, adductors]
+     {
+       "exerciseId" : "back-squat",
+       "id" : "EFFF7CF9-546C-4F9C-BE63-EA1CBB5EBEEB",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "038DDBD8-0153-485C-94AC-B63AC423FEB5",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 8,
+           "repsMin" : 8,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "038DDCD8-0153-4A0F-94AC-B73AC4240068",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 5,
+           "repsMin" : 5,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "5DF8820A-4197-490D-A3B3-2A94C877119D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "5DF8810A-4197-475A-A3B3-2B94C8771350",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "5DF8800A-4197-45A7-A3B3-2C94C8771503",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "5DF87F0A-4197-43F4-A3B3-2D94C87716B6",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. hip-thrust | Hip Thrust | compound=true | mode=weight_reps
+     groups=[glutes] primary=[glutes] secondary=[hamstrings]
+     {
+       "exerciseId" : "hip-thrust",
+       "id" : "771129EA-8242-49E6-A5B6-98AD049F79AB",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "576648AC-2816-4B47-A58B-F880B28E4E5D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "576647AC-2816-4994-A58B-F980B28E5010",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "57664AAC-2816-4EAD-A58B-FA80B28E51C3",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. bulgarian-split-squat | Bulgarian Split Squat | compound=true | mode=weight_reps
+     groups=[quads, glutes] primary=[quadriceps, glutes] secondary=[hamstrings, adductors]
+     {
+       "exerciseId" : "bulgarian-split-squat",
+       "id" : "6ED97878-EA4E-400F-A7F3-95E6B628D7D3",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "D3F02080-07D3-4368-BD79-42C59D78F495",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "D3F02180-07D3-451B-BD79-43C59D78F648",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "D3F02280-07D3-46CE-BD79-44C59D78F7FB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. leg-extension | Leg Extension | compound=false | mode=weight_reps
+     groups=[quads] primary=[quadriceps] secondary=[]
+     {
+       "exerciseId" : "leg-extension",
+       "id" : "6FDB1B1F-49A1-4B4C-8FA4-D826DD408924",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "C73922C9-E713-4A9D-BFBD-8F61169DFFAA",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "C73921C9-E713-48EA-BFBD-8E61169DFDF7",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "C73920C9-E713-4737-BFBD-8D61169DFC44",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. leg-curl | Leg Curl | compound=false | mode=weight_reps
+     groups=[hamstrings] primary=[hamstrings] secondary=[]
+     {
+       "exerciseId" : "leg-curl",
+       "id" : "EBC5E549-63C8-4DA9-9F3A-DD3B71C72024",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "B886DDB1-3F20-4D9A-B14E-3088029F2CAA",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "B886DEB1-3F20-4F4D-B14E-2F88029F2AF7",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "B886DBB1-3F20-4A34-B14E-2E88029F2944",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. calf-raise | Calf Raise | compound=false | mode=weight_reps
+     groups=[calves] primary=[calves] secondary=[]
+     {
+       "exerciseId" : "calf-raise",
+       "id" : "A2F5153C-30E9-4D2F-80D2-ABC3A41104E2",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "DF390C8F-6E12-4E88-B683-C1CC312631E8",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "DF390D8F-6E12-403B-B683-C0CC31263035",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "DF390E8F-6E12-41EE-B683-C3CC3126354E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "DF390F8F-6E12-43A1-B683-C2CC3126339B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "DF39108F-6E12-4554-B683-C5CC312638B4",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. plank | Plank | compound=false | mode=duration
+     groups=[core] primary=[abdominals] secondary=[obliques]
+     {
+       "exerciseId" : "plank",
+       "id" : "7EE1326F-6E37-47D0-970E-78DB5628072A",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "time",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 60,
+       "sets" : [
+         {
+           "id" : "78A751CB-DA0A-4F59-9079-633DC91AC7C0",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         },
+         {
+           "id" : "78A750CB-DA0A-4DA6-9079-623DC91AC60D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         },
+         {
+           "id" : "78A74FCB-DA0A-4BF3-9079-653DC91ACB26",
+           "intensifier" : "none",
+           "phase" : "work",
+           "restSeconds" : 60,
+           "targetDurationS" : 40
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+
+day 4: Push B
+  1. dumbbell-bench-press | Dumbbell Bench Press | compound=true | mode=weight_reps
+     groups=[chest] primary=[chest] secondary=[triceps, front_delts]
+     {
+       "exerciseId" : "dumbbell-bench-press",
+       "id" : "ADD9953A-73C6-4021-B7DF-D7DE760E67BE",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "7398CA86-2E46-4399-A596-D11C26057990",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 8,
+           "repsMin" : 8,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "7398C986-2E46-41E6-A596-D01C260577DD",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 5,
+           "repsMin" : 5,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "B2B04500-A110-4EA2-82F3-068E1A9543CC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "B2B04600-A110-4055-82F3-058E1A954219",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "B2B04300-A110-4B3C-82F3-088E1A954732",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "B2B04400-A110-4CEF-82F3-078E1A95457F",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. dumbbell-shoulder-press | Dumbbell Shoulder Press | compound=true | mode=weight_reps
+     groups=[shoulders] primary=[front_delts] secondary=[triceps, side_delts]
+     {
+       "exerciseId" : "dumbbell-shoulder-press",
+       "id" : "D16B3303-2648-4E91-9A3C-A12B120BAEFF",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "FCCF0282-A363-4C32-98A0-A995C030B399",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "FCCF0382-A363-4DE5-98A0-AA95C030B54C",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "FCCF0082-A363-48CC-98A0-AB95C030B6FF",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. incline-press | Incline Press | compound=true | mode=weight_reps
+     groups=[chest] primary=[upper_chest] secondary=[triceps, front_delts]
+     {
+       "exerciseId" : "incline-press",
+       "id" : "EBE6AA3B-F64D-4617-AA96-DB36EBC1C93B",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "82FC29AC-AD56-4020-9858-FBD9D3F894CD",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "82FC2AAC-AD56-41D3-9858-FCD9D3F89680",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "82FC2BAC-AD56-4386-9858-FDD9D3F89833",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. lateral-raise | Lateral Raise | compound=false | mode=weight_reps
+     groups=[shoulders] primary=[side_delts] secondary=[]
+     {
+       "exerciseId" : "lateral-raise",
+       "id" : "37C8501E-A038-41A5-BF91-FFBD68C13041",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "245B16BB-749C-407E-9A5F-0919952E250B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "245B17BB-749C-4231-9A5F-0A19952E26BE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "245B14BB-749C-4D18-9A5F-0719952E21A5",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. triceps-extension | Triceps Extension | compound=false | mode=weight_reps
+     groups=[arms] primary=[triceps] secondary=[]
+     {
+       "exerciseId" : "triceps-extension",
+       "id" : "4D6D5C7F-2BCC-4BF3-A4AF-E6E650687FCD",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "7AD97EB7-F75B-4C54-8501-7599D39B0C9F",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7AD97FB7-F75B-4E07-8501-7699D39B0E52",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7AD980B7-F75B-4FBA-8501-7399D39B0939",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7AD981B7-F75B-416D-8501-7499D39B0AEC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. chest-fly | Chest Fly | compound=false | mode=weight_reps
+     groups=[chest] primary=[chest] secondary=[front_delts]
+     {
+       "exerciseId" : "chest-fly",
+       "id" : "AA95F179-37C1-471E-914F-133239D38F20",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "F94DEAC0-2C91-49CF-B511-74BD12A3A2BE",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "F94DE9C0-2C91-481C-B511-73BD12A3A10B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "F94DECC0-2C91-4D35-B511-72BD12A39F58",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. triceps-pushdown | Triceps Pushdown | compound=false | mode=weight_reps
+     groups=[arms] primary=[triceps] secondary=[]
+     {
+       "exerciseId" : "triceps-pushdown",
+       "id" : "A8F09177-A320-45BA-A9F3-9D6DFADC8FA1",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "6B75AD7C-B713-49F3-AC85-2A6D34ADDFEB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "6B75AC7C-B713-4840-AC85-2B6D34ADE19E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "6B75AF7C-B713-4D59-AC85-286D34ADDC85",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "6B75AE7C-B713-4BA6-AC85-296D34ADDE38",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  8. dumbbell-curl | Dumbbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "dumbbell-curl",
+       "id" : "78B3203A-A590-495D-BD62-DAC69E1B584F",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "27748D67-83CA-43C6-BB90-8AAFC7FE1749",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "27748E67-83CA-4579-BB90-8BAFC7FE18FC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "27748B67-83CA-4060-BB90-8CAFC7FE1AAF",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "27748C67-83CA-4213-BB90-8DAFC7FE1C62",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+
+day 5: Pull B
+  1. lat-pulldown | Lat Pulldown | compound=true | mode=weight_reps
+     groups=[back] primary=[lats] secondary=[biceps, upper_back]
+     {
+       "exerciseId" : "lat-pulldown",
+       "id" : "63BBA726-02F3-47BD-BE12-EC2F1B809B06",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "78615293-7A9A-4F25-9B8B-34E8EA0D38B8",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 8,
+           "repsMin" : 8,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "78615193-7A9A-4D72-9B8B-33E8EA0D3705",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 5,
+           "repsMin" : 5,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "27CADF99-5467-4726-B8F7-E37F33BF4B24",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "27CAE099-5467-48D9-B8F7-E27F33BF4971",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "27CADD99-5467-43C0-B8F7-E57F33BF4E8A",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "27CADE99-5467-4573-B8F7-E47F33BF4CD7",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. seated-cable-row | Seated Cable Row | compound=true | mode=weight_reps
+     groups=[back] primary=[upper_back, lats] secondary=[biceps, rear_delts]
+     {
+       "exerciseId" : "seated-cable-row",
+       "id" : "2BACD5DC-A43E-4F53-A6C8-90E721A410BC",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "99C46B76-B4CC-4BB4-8063-660731E59E12",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "99C46C76-B4CC-4D67-8063-650731E59C5F",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "99C46D76-B4CC-4F1A-8063-640731E59AAC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. chest-supported-row | Chest-supported Row | compound=true | mode=weight_reps
+     groups=[back] primary=[upper_back, lats] secondary=[biceps, rear_delts]
+     {
+       "exerciseId" : "chest-supported-row",
+       "id" : "A5A0E7C8-00BB-44A5-9939-2B44BFD87D55",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "3A35DFEE-49E6-417E-B1AC-AE876BD35697",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "3A35E0EE-49E6-4331-B1AC-AF876BD3584A",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "3A35DDEE-49E6-4E18-B1AC-AC876BD35331",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. rear-delt-fly | Rear Delt Fly | compound=false | mode=weight_reps
+     groups=[shoulders] primary=[rear_delts] secondary=[upper_back]
+     {
+       "exerciseId" : "rear-delt-fly",
+       "id" : "95E91063-64A9-4A38-A952-DE6E030A2FAA",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "E7902FFC-80D4-4C51-8145-FBC1154C6D40",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "E7902EFC-80D4-4A9E-8145-FAC1154C6B8D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "E7902DFC-80D4-48EB-8145-FDC1154C70A6",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. barbell-curl | Barbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "barbell-curl",
+       "id" : "0B047671-D168-42EB-9656-E4B9E4FA7996",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "843FD1D9-5C43-487C-8A6B-0FFB8BACE094",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "843FD2D9-5C43-4A2F-8A6B-0EFB8BACDEE1",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "843FD3D9-5C43-4BE2-8A6B-11FB8BACE3FA",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "843FD4D9-5C43-4D95-8A6B-10FB8BACE247",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. cable-curl | Cable Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[]
+     {
+       "exerciseId" : "cable-curl",
+       "id" : "BE7F502F-40FD-4870-BAA5-9E89E44F7CA1",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "49D973A3-8D7C-44F9-B266-8B8487689EEB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "49D972A3-8D7C-4346-B266-8C848768A09E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "49D971A3-8D7C-4193-B266-898487689B85",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "49D970A3-8D7C-4FE0-B266-8A8487689D38",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. hanging-leg-raise | Hanging Leg Raise | compound=false | mode=bodyweight_reps
+     groups=[core] primary=[lower_abs, hip_flexors] secondary=[]
+     {
+       "exerciseId" : "hanging-leg-raise",
+       "id" : "E2ACE5FD-FD5F-4506-8580-B3404B54846A",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "off",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "EA2FAC0F-2049-48E7-A0D8-3F1106627300",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "EA2FAB0F-2049-4734-A0D8-3E110662714D",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "EA2FAE0F-2049-4C4D-A0D8-411106627666",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  8. dumbbell-curl | Dumbbell Curl | compound=false | mode=weight_reps
+     groups=[arms] primary=[biceps] secondary=[forearms]
+     {
+       "exerciseId" : "dumbbell-curl",
+       "id" : "77BAEB01-2F14-4054-9014-337CB60944E0",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "D02E0DB2-2D7A-4715-A5B0-13BF3577077E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "D02E0CB2-2D7A-4562-A5B0-12BF357705CB",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "D02E0BB2-2D7A-43AF-A5B0-11BF35770418",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "D02E0AB2-2D7A-41FC-A5B0-10BF35770265",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+
+day 6: Legs B
+  1. leg-press | Leg Press | compound=true | mode=weight_reps
+     groups=[quads, glutes] primary=[quadriceps, glutes] secondary=[hamstrings]
+     {
+       "exerciseId" : "leg-press",
+       "id" : "CE077F3D-3E18-4A9B-8B03-71FD29DCA4B1",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "07C6C819-4BF7-4967-B974-06E0A582449F",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 8,
+           "repsMin" : 8,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "07C6C719-4BF7-47B4-B974-07E0A5824652",
+           "intensifier" : "none",
+           "phase" : "warmup",
+           "repsMax" : 5,
+           "repsMin" : 5,
+           "restSeconds" : 60
+         },
+         {
+           "id" : "2E3BD3FC-1580-454C-80A7-3E72BBA8149B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "2E3BD4FC-1580-46FF-80A7-3F72BBA8164E",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "2E3BD5FC-1580-48B2-80A7-3C72BBA81135",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "2E3BD6FC-1580-4A65-80A7-3D72BBA812E8",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  2. deadlift | Deadlift | compound=true | mode=weight_reps
+     groups=[glutes, hamstrings] primary=[glutes, hamstrings] secondary=[lower_back, upper_back, quadriceps]
+     {
+       "exerciseId" : "deadlift",
+       "id" : "AFFAEBE0-4368-4E90-802A-E1BF234D954F",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "E59C2C36-94CD-4C19-8DC4-EE4237024649",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "E59C2B36-94CD-4A66-8DC4-EF42370247FC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "E59C2A36-94CD-48B3-8DC4-F042370249AF",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  3. lunge | Lunge | compound=true | mode=weight_reps
+     groups=[quads, glutes] primary=[quadriceps, glutes] secondary=[hamstrings]
+     {
+       "exerciseId" : "lunge",
+       "id" : "CC3E6D00-8CBF-4222-870E-43CD681F9544",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 10,
+         "repsMin" : 6,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 150,
+       "sets" : [
+         {
+           "id" : "37984FF3-2972-402B-868E-72C2C8073B4A",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "37984EF3-2972-4E78-868E-71C2C8073997",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         },
+         {
+           "id" : "379851F3-2972-4391-868E-70C2C80737E4",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 10,
+           "repsMin" : 6,
+           "restSeconds" : 150
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  4. leg-extension | Leg Extension | compound=false | mode=weight_reps
+     groups=[quads] primary=[quadriceps] secondary=[]
+     {
+       "exerciseId" : "leg-extension",
+       "id" : "32A2DE85-DCCE-4209-862F-C89382695F0B",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "3B5274FC-B700-4E7A-BB89-8E4930C905BD",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "3B5275FC-B700-402D-BB89-8F4930C90770",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "3B5272FC-B700-4B14-BB89-904930C90923",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  5. nordic-curl | Nordic Curl | compound=false | mode=bodyweight_reps
+     groups=[hamstrings] primary=[hamstrings] secondary=[]
+     {
+       "exerciseId" : "nordic-curl",
+       "id" : "C0537A60-0061-46AF-AEE2-EB12277ACCE9",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "off",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "8E7CF7DE-C156-4F08-A9BA-6E3F109AAC63",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "8E7CF8DE-C156-40BB-A9BA-6F3F109AAE16",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "8E7CF9DE-C156-426E-A9BA-6C3F109AA8FD",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  6. calf-raise | Calf Raise | compound=false | mode=weight_reps
+     groups=[calves] primary=[calves] secondary=[]
+     {
+       "exerciseId" : "calf-raise",
+       "id" : "EAEB5ED8-579C-4AB8-86E3-89352BBA95A5",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "double_progression",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "7FB80275-05B1-49D1-B315-DBE8E90CD747",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7FB80175-05B1-481E-B315-DCE8E90CD8FA",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7FB80075-05B1-466B-B315-D9E8E90CD3E1",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7FB7FF75-05B1-44B8-B315-DAE8E90CD594",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "7FB80675-05B1-409D-B315-D7E8E90CD07B",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }
+  7. hanging-leg-raise | Hanging Leg Raise | compound=false | mode=bodyweight_reps
+     groups=[core] primary=[lower_abs, hip_flexors] secondary=[]
+     {
+       "exerciseId" : "hanging-leg-raise",
+       "id" : "1D7522E7-55F4-453D-AC09-FD5C6BC6837F",
+       "progression" : {
+         "bodyweightMaxSets" : 6,
+         "deloadFactor" : 0.9,
+         "durationIncrementS" : 5,
+         "failuresBeforeDeload" : 3,
+         "policy" : "off",
+         "repsMax" : 15,
+         "repsMin" : 10,
+         "weightIncrementKg" : 2.5
+       },
+       "restSeconds" : 75,
+       "sets" : [
+         {
+           "id" : "E6CEC98D-8B6A-43A6-96D0-22A26AD57D19",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "E6CECA8D-8B6A-4559-96D0-23A26AD57ECC",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         },
+         {
+           "id" : "E6CEC78D-8B6A-4040-96D0-24A26AD5807F",
+           "intensifier" : "none",
+           "phase" : "work",
+           "repsMax" : 15,
+           "repsMin" : 10,
+           "restSeconds" : 75
+         }
+       ],
+       "warmupRestSeconds" : 60
+     }

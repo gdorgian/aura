@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "chicken-thigh.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

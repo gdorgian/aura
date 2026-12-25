@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "takeout.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

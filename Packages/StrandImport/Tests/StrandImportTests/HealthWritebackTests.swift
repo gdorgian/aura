@@ -1,0 +1,602 @@
+import XCTest
+@testable import StrandImport
+
+final class HealthWritebackTests: XCTestCase {
+
+    private let start = 1_700_000_000
+    private var end: Int { start + 8 * 3600 }
+
+    func testHeartRateIntervalAndPointShapesKeepTheSameValue() {
+        let bucket = HealthWriteback.HeartRateBucket(startTs: start, bpm: 72.5)
+        let interval = HealthWriteback.heartRateSamples(
+            buckets: [bucket], encoding: .interval60Seconds, nowTs: start + 100)[0]
+        let point = HealthWriteback.heartRateSamples(
+            buckets: [bucket], encoding: .pointAtBucketMidpoint, nowTs: start + 100)[0]
+
+        XCTAssertEqual(interval.startTs, start)
+        XCTAssertEqual(interval.endTs, start + 60)
+        XCTAssertEqual(point.startTs, start + 30)
+        XCTAssertEqual(point.endTs, start + 30)
+        XCTAssertEqual(interval.bpm, point.bpm)
+        XCTAssertEqual(interval.bucketTs, point.bucketTs)
+    }
+
+    func testHeartRatePlannerClampsFutureEdgeAndRejectsInvalidValues() {
+        let buckets = [
+            HealthWriteback.HeartRateBucket(startTs: start, bpm: 70),
+            .init(startTs: start + 60, bpm: .nan),
+            .init(startTs: start + 120, bpm: 0),
+            .init(startTs: start + 180, bpm: 75),
+        ]
+        let interval = HealthWriteback.heartRateSamples(
+            buckets: buckets, encoding: .interval60Seconds, nowTs: start + 20)
+        let point = HealthWriteback.heartRateSamples(
+            buckets: buckets, encoding: .pointAtBucketMidpoint, nowTs: start + 20)
+        XCTAssertEqual(interval, [.init(bucketTs: start, startTs: start, endTs: start + 20, bpm: 70)])
+        XCTAssertEqual(point, [.init(bucketTs: start, startTs: start + 20, endTs: start + 20, bpm: 70)])
+    }
+
+    func testHeartRateMigrationChunksBackwardAndStopsAtFloor() {
+        let twoDays = 2 * 86_400
+        let first = HealthWriteback.heartRateMigrationChunk(
+            endTs: start + 30 * 86_400, floorTs: start, chunkDays: 14)
+        XCTAssertEqual(first, .init(
+            window: .init(startTs: start + 16 * 86_400, endTs: start + 30 * 86_400),
+            completesMigration: false))
+
+        let final = HealthWriteback.heartRateMigrationChunk(
+            endTs: start + twoDays, floorTs: start, chunkDays: 14)
+        XCTAssertEqual(final, .init(
+            window: .init(startTs: start, endTs: start + twoDays),
+            completesMigration: true))
+        XCTAssertNil(HealthWriteback.heartRateMigrationChunk(endTs: start, floorTs: start))
+    }
+
+    // MARK: - HRV/SDNN repair (#hrv-sdnn-truncation)
+
+    /// The property that makes a backward migration safe: walking backwards in 90-day chunks tiles the whole span
+    /// contiguously — no gap (a gap would be history left deleted-but-not-rewritten) and no overlap —
+    /// terminates, and reports `completesMigration` on the last chunk only.
+    func testBackwardWalkTilesTheWholeSpanWithoutGapOrOverlap() {
+        let floor = start
+        let top = start + 400 * 86_400
+        var cursor = top
+        var windows: [HealthWriteback.HeartRateExperimentWindow] = []
+        var completions = 0
+        while let chunk = HealthWriteback.heartRateMigrationChunk(endTs: cursor, floorTs: floor,
+                                                                chunkDays: 90) {
+            windows.append(chunk.window)
+            if chunk.completesMigration { completions += 1; break }
+            cursor = chunk.window.startTs
+        }
+
+        XCTAssertEqual(completions, 1)
+        XCTAssertEqual(windows.first?.endTs, top)
+        XCTAssertEqual(windows.last?.startTs, floor)
+        // Newest-first and edge-to-edge: each window starts exactly where the previous one began.
+        for (newer, older) in zip(windows, windows.dropFirst()) {
+            XCTAssertEqual(older.endTs, newer.startTs)
+            XCTAssertLessThan(older.startTs, older.endTs)
+        }
+    }
+
+    /// A cancelled run persists `window.startTs` as the cursor and a later tap continues from there.
+    /// The resumed walk must cover exactly the same span as an uninterrupted one — that is what makes
+    /// "stop is safe" true rather than merely hoped for.
+    func testInterruptedWalkResumesOverTheIdenticalSpan() {
+        let floor = start
+        let top = start + 400 * 86_400
+        func walk(stoppingAfter stopAfter: Int) -> (windows: [HealthWriteback.HeartRateExperimentWindow], cursor: Int) {
+            var cursor = top
+            var windows: [HealthWriteback.HeartRateExperimentWindow] = []
+            while let chunk = HealthWriteback.heartRateMigrationChunk(endTs: cursor, floorTs: floor,
+                                                                    chunkDays: 90) {
+                windows.append(chunk.window)
+                if chunk.completesMigration { break }
+                cursor = chunk.window.startTs
+                if windows.count == stopAfter { break }
+            }
+            return (windows, cursor)
+        }
+
+        let full = walk(stoppingAfter: .max).windows
+        let interrupted = walk(stoppingAfter: 2)
+        var resumed = interrupted.windows
+        var cursor = interrupted.cursor
+        while let chunk = HealthWriteback.heartRateMigrationChunk(endTs: cursor, floorTs: floor,
+                                                                chunkDays: 90) {
+            resumed.append(chunk.window)
+            if chunk.completesMigration { break }
+            cursor = chunk.window.startTs
+        }
+        XCTAssertEqual(resumed, full)
+    }
+
+    private func intervals(_ json: String?) -> [HealthWriteback.StageInterval] {
+        HealthWriteback.stageIntervals(stagesJSON: json, sessionStart: start, sessionEnd: end)
+    }
+
+    func testSegmentShapeParsesAndSorts() {
+        let json = """
+        [{"start": \(start + 3600), "end": \(start + 5400), "stage": "deep"},
+         {"start": \(start), "end": \(start + 3600), "stage": "light"},
+         {"start": \(start + 5400), "end": \(start + 7200), "stage": "rem"}]
+        """
+        let out = intervals(json)
+        XCTAssertEqual(out, [
+            .init(start: start, end: start + 3600, kind: .light),
+            .init(start: start + 3600, end: start + 5400, kind: .deep),
+            .init(start: start + 5400, end: start + 7200, kind: .rem),
+        ])
+    }
+
+    func testWakeAndAwakeBothMapToAwake() {
+        let json = """
+        [{"start": \(start), "end": \(start + 60), "stage": "wake"},
+         {"start": \(start + 60), "end": \(start + 120), "stage": "awake"}]
+        """
+        XCTAssertEqual(intervals(json).map(\.kind), [.awake, .awake])
+    }
+
+    func testSegmentsClampedToSessionBounds() {
+        let json = """
+        [{"start": \(start - 600), "end": \(start + 600), "stage": "light"},
+         {"start": \(end - 600), "end": \(end + 600), "stage": "rem"}]
+        """
+        let out = intervals(json)
+        XCTAssertEqual(out.first, .init(start: start, end: start + 600, kind: .light))
+        XCTAssertEqual(out.last, .init(start: end - 600, end: end, kind: .rem))
+    }
+
+    func testZeroAndNegativeLengthSegmentsDropped() {
+        let json = """
+        [{"start": \(start), "end": \(start), "stage": "deep"},
+         {"start": \(start + 100), "end": \(start + 50), "stage": "rem"},
+         {"start": \(end + 100), "end": \(end + 200), "stage": "light"}]
+        """
+        XCTAssertEqual(intervals(json), [])
+    }
+
+    func testUnknownStageLabelDropped() {
+        let json = """
+        [{"start": \(start), "end": \(start + 60), "stage": "hyperdrive"},
+         {"start": \(start + 60), "end": \(start + 120), "stage": "deep"}]
+        """
+        XCTAssertEqual(intervals(json).map(\.kind), [.deep])
+    }
+
+    func testAggregateMinuteShapesReturnEmpty() {
+        // Dict shape (Android/demo seeds) and per-stage-minutes array carry no timing.
+        XCTAssertEqual(intervals(#"{"deep": 90, "rem": 60, "light": 210}"#), [])
+        XCTAssertEqual(intervals(#"[{"stage": "deep", "min": 90}, {"stage": "rem", "min": 60}]"#), [])
+    }
+
+    func testMixedSegmentAndAggregateBailsEntirely() {
+        // One segment missing start/end means the shape is untrustworthy — no partial mix.
+        let json = """
+        [{"start": \(start), "end": \(start + 3600), "stage": "light"},
+         {"stage": "deep", "min": 90}]
+        """
+        XCTAssertEqual(intervals(json), [])
+    }
+
+    func testNilGarbageAndInvertedSessionReturnEmpty() {
+        XCTAssertEqual(intervals(nil), [])
+        XCTAssertEqual(intervals("not json"), [])
+        XCTAssertEqual(HealthWriteback.stageIntervals(stagesJSON: "[]",
+                                                      sessionStart: end, sessionEnd: start), [])
+    }
+
+    func testDoubleTimestampsAccepted() {
+        let json = """
+        [{"start": \(start).0, "end": \(start + 60).5, "stage": "deep"}]
+        """
+        XCTAssertEqual(intervals(json), [.init(start: start, end: start + 60, kind: .deep)])
+    }
+
+    // MARK: - mergedSleepPlan (#364 night-stitch)
+    //
+    // One write-back entry per BRIDGED night: the caller (HealthKitBridge) groups fragments with
+    // SleepStageTotals.bridgedNightGroups; this pure layer folds each group into one span + one
+    // merged stage timeline with every inter-fragment seam as an explicit `wake`, keyed by the
+    // earliest fragment's immutable startTs, carrying the COMPLETE per-fragment key set so a night
+    // previously exported as two entries deletes both before the merged write.
+
+    private func frag(_ start: Int, _ end: Int, stages: String? = nil,
+                      eff: Int? = nil) -> HealthWriteback.SleepFragment {
+        .init(startTs: start, effectiveStartTs: eff ?? start, endTs: end, stagesJSON: stages)
+    }
+    private func stagesJSON(_ segs: [(Int, Int, String)]) -> String {
+        "[" + segs.map { "{\"start\":\($0.0),\"end\":\($0.1),\"stage\":\"\($0.2)\"}" }
+            .joined(separator: ",") + "]"
+    }
+
+    func testMergedPlanFoldsTwoFragmentsWithWakeSeam() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200, stages: stagesJSON([(t, t + 7_200, "light")]))
+        let b = frag(t + 7_200 + 960, t + 14_400,
+                     stages: stagesJSON([(t + 7_200 + 960, t + 14_400, "deep")]))
+        let plan = HealthWriteback.mergedSleepPlan(groups: [[a, b]])
+        XCTAssertEqual(plan.count, 1)
+        let e = plan[0]
+        XCTAssertEqual(e.keyStartTs, t)
+        XCTAssertEqual(e.spanStart, t)
+        XCTAssertEqual(e.spanEnd, t + 14_400)
+        XCTAssertEqual(e.allKeyStartTs, [t, t + 7_200 + 960])
+        // The seam sits EXACTLY on [prev.end, next.effectiveStart] as .awake.
+        XCTAssertEqual(e.intervals, [
+            .init(start: t, end: t + 7_200, kind: .light),
+            .init(start: t + 7_200, end: t + 7_200 + 960, kind: .awake),
+            .init(start: t + 7_200 + 960, end: t + 14_400, kind: .deep),
+        ])
+    }
+
+    func testMergedPlanSingleFragmentMatchesLegacyShape() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200,
+                     stages: stagesJSON([(t, t + 3_600, "light"), (t + 3_600, t + 7_200, "rem")]))
+        let e = HealthWriteback.mergedSleepPlan(groups: [[a]])[0]
+        XCTAssertEqual(e.keyStartTs, t)
+        XCTAssertEqual(e.spanStart, t)
+        XCTAssertEqual(e.spanEnd, t + 7_200)
+        XCTAssertEqual(e.allKeyStartTs, [t])
+        XCTAssertEqual(e.intervals, HealthWriteback.stageIntervals(
+            stagesJSON: a.stagesJSON, sessionStart: t, sessionEnd: t + 7_200))
+    }
+
+    func testMergedPlanUnstagedFragmentsWriteNoSleepAndAreNotTimed() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200)                       // no stagesJSON → no stage written
+        let b = frag(t + 7_200 + 960, t + 14_400)
+        let e = HealthWriteback.mergedSleepPlan(groups: [[a, b]])[0]
+        XCTAssertFalse(e.timed)
+        XCTAssertEqual(e.intervals, [.init(start: t + 7_200, end: t + 7_200 + 960, kind: .awake)])
+        XCTAssertEqual(e.spanStart, t)                   // the span still stamps the vitals
+        XCTAssertEqual(e.spanEnd, t + 14_400)
+    }
+
+    /// #88: a night from a WHOOP export keeps its stage minutes, not their times. It reached Health as one
+    /// asleep block over the whole time in bed (5h41 asleep in 8h28 in bed became 8h28 asleep).
+    func testWhoopExportNightIsNotWrittenAsOneAsleepBlock() {
+        let t = 1_767_312_000
+        let minutes = #"{"light":200,"deep":70,"rem":71,"awake":159}"#
+        let e = HealthWriteback.mergedSleepPlan(groups: [[frag(t, t + 30_480, stages: minutes)]])[0]
+        XCTAssertFalse(e.timed)
+        XCTAssertTrue(e.intervals.isEmpty)
+        XCTAssertFalse(e.intervals.contains { $0.kind == .unspecified })
+    }
+
+    func testMergedPlanMixedStagedAndUnstagedFragments() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200, stages: stagesJSON([(t, t + 7_200, "light")]))
+        let b = frag(t + 7_200 + 960, t + 14_400)        // second fragment carries no timing
+        let e = HealthWriteback.mergedSleepPlan(groups: [[a, b]])[0]
+        XCTAssertTrue(e.timed)
+        XCTAssertEqual(e.intervals, [
+            .init(start: t, end: t + 7_200, kind: .light),
+            .init(start: t + 7_200, end: t + 7_200 + 960, kind: .awake),
+        ])
+    }
+
+    func testMergedPlanEditedOnsetMovesSpanButNotKey() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200, eff: t + 600)         // user moved bedtime 10 min later
+        let e = HealthWriteback.mergedSleepPlan(groups: [[a]])[0]
+        XCTAssertEqual(e.keyStartTs, t)                  // immutable key
+        XCTAssertEqual(e.spanStart, t + 600)             // edited onset drives the span
+        XCTAssertEqual(e.spanEnd, t + 7_200)
+    }
+
+    func testMergedPlanSkipsDegenerateFragmentsAndEmptyGroups() {
+        let t = 1_767_312_000
+        let bad = frag(t, t)                             // zero-length → contributes no interval
+        let good = frag(t + 600, t + 7_200)
+        let plan = HealthWriteback.mergedSleepPlan(groups: [[], [bad, good]])
+        XCTAssertEqual(plan.count, 1)
+        XCTAssertEqual(plan[0].spanStart, t + 600)
+        // The degenerate fragment still contributes its key to the delete set (its old export, if
+        // any, must clear), but produces no interval.
+        XCTAssertEqual(plan[0].allKeyStartTs, [t, t + 600])
+        XCTAssertEqual(plan[0].spanEnd, t + 7_200)
+    }
+
+    // MARK: - Apple Health external UUID keys (#1503)
+
+    /// The key must NOT embed a device id — the active strap id is not durable and embedding it
+    /// stranded every prior record in Apple Health as unreachable duplicates after a re-pair.
+    func testVitalKeyHasNoDeviceIdSegment() {
+        let key = HealthWriteback.appleHealthVitalKey(metricId: "restingHeartRate", day: "2026-08-27")
+        XCTAssertEqual(key, "noop:restingHeartRate:2026-08-27")
+        // The key must be STABLE — no strap id, no hash, nothing that changes on a re-pair.
+        XCTAssertFalse(key.contains("my-whoop"),
+                       "the vital key must not embed a device id (#1503)")
+    }
+
+    func testSleepKeyHasNoDeviceIdSegment() {
+        let startTs = 1_700_000_000
+        let key = HealthWriteback.appleHealthSleepKey(startTs: startTs)
+        XCTAssertEqual(key, "noop:sleep:1700000000")
+        XCTAssertFalse(key.contains("my-whoop"),
+                       "the sleep key must not embed a device id (#1503)")
+    }
+
+    func testWorkoutKeyHasNoDeviceIdSegment() {
+        let startTs = 1_700_000_000
+        let key = HealthWriteback.appleHealthWorkoutKey(startTs: startTs)
+        XCTAssertEqual(key, "noop:workout:1700000000")
+        XCTAssertFalse(key.contains("my-whoop"),
+                       "the workout key must not embed a device id (#1503)")
+    }
+
+    /// #2210: the orphan reconciliation recognises one of our workouts in Health by this prefix, on a
+    /// record whose timestamp it does not know and therefore cannot rebuild a key for. If the prefix and
+    /// the builder ever drift, that match silently stops finding anything and orphaned workouts come
+    /// back, with nothing failing to say so. Pinned against a real key rather than against itself.
+    func testWorkoutKeyPrefixMatchesTheKeysItIsUsedToRecognise() {
+        XCTAssertTrue(HealthWriteback.appleHealthWorkoutKey(startTs: 1_700_000_000)
+                        .hasPrefix(HealthWriteback.appleHealthWorkoutKeyPrefix))
+        XCTAssertTrue(HealthWriteback.appleHealthWorkoutKey(startTs: 0)
+                        .hasPrefix(HealthWriteback.appleHealthWorkoutKeyPrefix))
+        XCTAssertEqual(HealthWriteback.appleHealthWorkoutKeyPrefix, "noop:workout:")
+    }
+
+    /// The prefix must NOT match a sleep or vitals key, or the reconciliation would treat those as
+    /// workouts of ours and consider deleting them.
+    func testWorkoutKeyPrefixDoesNotMatchOtherKinds() {
+        XCTAssertFalse(HealthWriteback.appleHealthSleepKey(startTs: 1_700_000_000)
+                        .hasPrefix(HealthWriteback.appleHealthWorkoutKeyPrefix))
+        XCTAssertFalse(HealthWriteback.appleHealthVitalKey(metricId: "heartRateVariabilitySDNN", day: "2026-01-01")
+                        .hasPrefix(HealthWriteback.appleHealthWorkoutKeyPrefix))
+    }
+
+    /// The key is deterministic: the same inputs always produce the same key, so the
+    /// delete-then-write reconciliation can find prior records across app restarts and strap
+    /// lifecycle changes.
+    func testKeysAreDeterministic() {
+        XCTAssertEqual(
+            HealthWriteback.appleHealthVitalKey(metricId: "heartRateVariabilitySDNN", day: "2026-01-01"),
+            HealthWriteback.appleHealthVitalKey(metricId: "heartRateVariabilitySDNN", day: "2026-01-01"))
+        XCTAssertEqual(
+            HealthWriteback.appleHealthSleepKey(startTs: 123),
+            HealthWriteback.appleHealthSleepKey(startTs: 123))
+        XCTAssertEqual(
+            HealthWriteback.appleHealthWorkoutKey(startTs: 456),
+            HealthWriteback.appleHealthWorkoutKey(startTs: 456))
+    }
+
+    /// Different metrics on the same day produce different keys (no collision).
+    func testVitalKeysDifferByMetric() {
+        let day = "2026-08-27"
+        let rhr = HealthWriteback.appleHealthVitalKey(metricId: "restingHeartRate", day: day)
+        let hrv = HealthWriteback.appleHealthVitalKey(metricId: "heartRateVariabilitySDNN", day: day)
+        let spo2 = HealthWriteback.appleHealthVitalKey(metricId: "oxygenSaturation", day: day)
+        let resp = HealthWriteback.appleHealthVitalKey(metricId: "respiratoryRate", day: day)
+        XCTAssertNotEqual(rhr, hrv)
+        XCTAssertNotEqual(rhr, spo2)
+        XCTAssertNotEqual(rhr, resp)
+        XCTAssertNotEqual(hrv, spo2)
+        XCTAssertNotEqual(hrv, resp)
+        XCTAssertNotEqual(spo2, resp)
+    }
+
+    // MARK: - #1503 stranded-records sweep completion tracking (per-type, not a single boolean)
+
+    /// An authorized type that has not been swept is pending — it should be attempted this run.
+    func testStrandedSweepPendingForAuthorizedUnsweptType() {
+        let pending = HealthWriteback.strandedSweepPending(
+            swept: [], authorized: ["restingHeartRate", "sleepAnalysis"])
+        XCTAssertEqual(pending, ["restingHeartRate", "sleepAnalysis"])
+    }
+
+    /// A type that was already swept is NOT pending again — the sweep is once per install per type.
+    func testStrandedSweepSkipsAlreadySweptType() {
+        let pending = HealthWriteback.strandedSweepPending(
+            swept: ["restingHeartRate"], authorized: ["restingHeartRate", "sleepAnalysis"])
+        XCTAssertEqual(pending, ["sleepAnalysis"])
+    }
+
+    /// A type the user DECLINED (absent from authorized) is never pending — it is not attempted and
+    /// not marked swept, so a later grant still gets swept. This is the partial-authorization case.
+    func testStrandedSweepNeverAttemptsDeclinedType() {
+        let pending = HealthWriteback.strandedSweepPending(
+            swept: [], authorized: ["restingHeartRate"])  // workouts declined
+        XCTAssertFalse(pending.contains("workout"))
+        XCTAssertEqual(pending, ["restingHeartRate"])
+    }
+
+    /// A type whose delete SUCCEEDED this run is added to the swept set, so it is not retried.
+    func testStrandedSweepResultRecordsSuccessfulDelete() {
+        let updated = HealthWriteback.strandedSweepResult(
+            swept: ["restingHeartRate"], succeededThisRun: ["sleepAnalysis"])
+        XCTAssertEqual(updated, ["restingHeartRate", "sleepAnalysis"])
+    }
+
+    /// A type whose delete FAILED (absent from succeededThisRun) is NOT added to the swept set, so
+    /// it is retried on the next write-back run instead of being silently abandoned.
+    func testStrandedSweepResultDoesNotRecordFailedDelete() {
+        let updated = HealthWriteback.strandedSweepResult(
+            swept: ["restingHeartRate"], succeededThisRun: [])  // sleep delete threw
+        XCTAssertEqual(updated, ["restingHeartRate"])
+        XCTAssertFalse(updated.contains("sleepAnalysis"))
+    }
+
+    /// The partial-authorization recovery sequence: run 1 sweeps only the authorized type; after a
+    /// later grant, run 2 sweeps the newly-authorized type. The migration completes across runs.
+    func testStrandedSweepCompletesAcrossRunsAfterLateAuthorizationGrant() {
+        // Run 1: sleep granted, workouts declined. Only sleep is authorized.
+        var swept: Set<String> = []
+        let authRun1: Set<String> = ["sleepAnalysis"]
+        let pending1 = HealthWriteback.strandedSweepPending(swept: swept, authorized: authRun1)
+        XCTAssertEqual(pending1, ["sleepAnalysis"])
+        // Sleep delete succeeds; workouts were never attempted (declined).
+        swept = HealthWriteback.strandedSweepResult(swept: swept, succeededThisRun: ["sleepAnalysis"])
+        XCTAssertEqual(swept, ["sleepAnalysis"])
+        // Run 2: user later grants workouts.
+        let authRun2: Set<String> = ["sleepAnalysis", "workout"]
+        let pending2 = HealthWriteback.strandedSweepPending(swept: swept, authorized: authRun2)
+        XCTAssertEqual(pending2, ["workout"], "the late-granted workout type must still be swept")
+        // Workout delete succeeds; the migration is now complete.
+        swept = HealthWriteback.strandedSweepResult(swept: swept, succeededThisRun: ["workout"])
+        XCTAssertEqual(swept, ["sleepAnalysis", "workout"])
+    }
+
+    /// A delete that fails on run 1 is retried on run 2 and succeeds — the migration is not lost.
+    func testStrandedSweepRetriesFailedDeleteOnNextRun() {
+        var swept: Set<String> = []
+        let auth: Set<String> = ["restingHeartRate", "sleepAnalysis"]
+        // Run 1: sleep delete throws (absent from succeededThisRun).
+        let pending1 = HealthWriteback.strandedSweepPending(swept: swept, authorized: auth)
+        XCTAssertEqual(pending1, ["restingHeartRate", "sleepAnalysis"])
+        swept = HealthWriteback.strandedSweepResult(swept: swept, succeededThisRun: ["restingHeartRate"])
+        XCTAssertEqual(swept, ["restingHeartRate"])
+        // Run 2: sleep is still pending (not marked swept), so it is retried and succeeds.
+        let pending2 = HealthWriteback.strandedSweepPending(swept: swept, authorized: auth)
+        XCTAssertEqual(pending2, ["sleepAnalysis"], "the failed sleep delete must be retried")
+        swept = HealthWriteback.strandedSweepResult(swept: swept, succeededThisRun: ["sleepAnalysis"])
+        XCTAssertEqual(swept, ["restingHeartRate", "sleepAnalysis"])
+    }
+
+    func testANightEndingAtTheNewestHeartRateIsStillOpen() {
+        // Synced to 06:54 while the wearer slept on: the detected night ends at 06:53.
+        XCTAssertTrue(HealthWriteback.nightIsStillOpen(endTs: 1_000, newestHeartRateTs: 1_060, now: 1_600))
+    }
+
+    func testANightWithHeartRateWellPastItsEndIsClosed() {
+        XCTAssertFalse(HealthWriteback.nightIsStillOpen(endTs: 1_000, newestHeartRateTs: 1_000 + 20 * 60, now: 3_000))
+    }
+
+    func testANightIsWrittenAfterTheMaximumHoldEvenWithNoNewerHeartRate() {
+        // Strap taken off to charge at wake: no newer heart rate arrives.
+        XCTAssertTrue(HealthWriteback.nightIsStillOpen(endTs: 1_000, newestHeartRateTs: 1_000, now: 1_000 + 2 * 3_600 - 1))
+        XCTAssertFalse(HealthWriteback.nightIsStillOpen(endTs: 1_000, newestHeartRateTs: 1_000, now: 1_000 + 2 * 3_600))
+    }
+
+    // Ported from DX23876 f3be9a478: a night split across the window's start is written by one window only.
+    func testANightWhoseKeyPredatesTheWindowIsClaimedButNotWritten() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 7_200, stages: stagesJSON([(t, t + 7_200, "light")]))
+        let b = frag(t + 14_400, t + 21_600, stages: stagesJSON([(t + 14_400, t + 21_600, "deep")]))
+        let plan = HealthWriteback.mergedSleepPlan(groups: [[a, b]])
+        XCTAssertEqual(plan[0].keyStartTs, t, "the night is keyed by its first fragment")
+        let owned = HealthWriteback.sleepEntriesOwned(plan, fromTs: t + 10_000, toTs: t + 90_000)
+        XCTAssertTrue(owned.write.isEmpty, "the night belongs to an earlier window")
+        XCTAssertEqual(owned.claimedKeys, [HealthWriteback.appleHealthSleepKey(startTs: t),
+                                           HealthWriteback.appleHealthSleepKey(startTs: t + 14_400)])
+        let mine = HealthWriteback.sleepEntriesOwned(plan, fromTs: t - 86_400, toTs: t + 90_000)
+        XCTAssertEqual(mine.write.map(\.keyStartTs), [t])
+        XCTAssertEqual(mine.claimedKeys.count, 2)
+    }
+
+    func testANightStartingAfterTheWindowIsNotWrittenEither() {
+        let t = 1_767_312_000
+        let a = frag(t, t + 3_600, stages: stagesJSON([(t, t + 3_600, "light")]))
+        let plan = HealthWriteback.mergedSleepPlan(groups: [[a]])
+        let owned = HealthWriteback.sleepEntriesOwned(plan, fromTs: t - 86_400, toTs: t - 60)
+        XCTAssertTrue(owned.write.isEmpty)
+        XCTAssertEqual(owned.claimedKeys, [HealthWriteback.appleHealthSleepKey(startTs: t)])
+        XCTAssertEqual(HealthWriteback.sleepReadLeadSeconds, 86_400)
+    }
+}
+
+extension HealthWritebackTests {
+    // MARK: - Vitals stamp inside the night
+
+    private func entry(_ spanStart: Int, _ spanEnd: Int) -> HealthWriteback.MergedSleepEntry {
+        .init(keyStartTs: spanStart, spanStart: spanStart, spanEnd: spanEnd, intervals: [], allKeyStartTs: [spanStart])
+    }
+
+    /// Day = whole days since `start`, so attribution is by wake and independent of the test host's zone.
+    private func dayOf(_ ts: Int) -> String { "d\((ts - start) / 86_400)" }
+
+    func testVitalsAreStampedAtTheNightsMidpointNotItsWake() {
+        let night = entry(start, start + 8 * 3600)
+        XCTAssertEqual(HealthWriteback.vitalsInstantByDay([night], dayOf: dayOf), ["d0": start + 4 * 3600])
+    }
+
+    /// A nap that wakes later the same day must not pull the night's values out of the night.
+    func testTheLongestNightOwnsTheDayNotTheLatest() {
+        let night = entry(start, start + 8 * 3600)
+        let nap = entry(start + 14 * 3600, start + 15 * 3600)
+        XCTAssertEqual(HealthWriteback.vitalsInstantByDay([night, nap], dayOf: dayOf), ["d0": start + 4 * 3600])
+        XCTAssertEqual(HealthWriteback.vitalsInstantByDay([nap, night], dayOf: dayOf), ["d0": start + 4 * 3600])
+    }
+
+    func testEachDayIsStampedByTheNightThatWokeOnIt() {
+        let first = entry(start, start + 8 * 3600)
+        let second = entry(start + 86_400, start + 86_400 + 6 * 3600)
+        XCTAssertEqual(HealthWriteback.vitalsInstantByDay([first, second], dayOf: dayOf),
+                       ["d0": start + 4 * 3600, "d1": start + 86_400 + 3 * 3600])
+    }
+
+    func testANightWithNoSpanStampsNothing() {
+        XCTAssertEqual(HealthWriteback.vitalsInstantByDay([entry(start, start)], dayOf: dayOf), [:])
+    }
+}
+
+final class HealthWorkoutChildTests: XCTestCase {
+    func testChildSyncIdIsStablePerWorkoutAndKind() {
+        let key = HealthWriteback.appleHealthWorkoutKey(startTs: 1_700_000_000)
+        XCTAssertEqual(HealthWriteback.appleHealthWorkoutChildSyncId(workoutKey: key, kind: "energy"),
+                       key + ":energy")
+        XCTAssertNotEqual(HealthWriteback.appleHealthWorkoutChildSyncId(workoutKey: key, kind: "energy"),
+                          HealthWriteback.appleHealthWorkoutChildSyncId(workoutKey: key, kind: "distance"))
+    }
+
+    func testOnlyOurKeylessCopiesOfARewrittenWorkoutAreStale() {
+        let rewritten: Set<[Int]> = [[100, 400]]
+        XCTAssertTrue(HealthWriteback.isStaleKeylessWorkoutChild(syncId: nil, isOurs: true,
+                                                                 startTs: 100, endTs: 400, rewritten: rewritten))
+        // The keyed copy just written stays.
+        XCTAssertFalse(HealthWriteback.isStaleKeylessWorkoutChild(syncId: "noop:workout:100:energy", isOurs: true,
+                                                                  startTs: 100, endTs: 400, rewritten: rewritten))
+        // Another app's calories stay.
+        XCTAssertFalse(HealthWriteback.isStaleKeylessWorkoutChild(syncId: nil, isOurs: false,
+                                                                  startTs: 100, endTs: 400, rewritten: rewritten))
+        // A workout this sync did not rewrite keeps its only copy.
+        XCTAssertFalse(HealthWriteback.isStaleKeylessWorkoutChild(syncId: nil, isOurs: true,
+                                                                  startTs: 100, endTs: 401, rewritten: rewritten))
+    }
+}
+
+final class HealthTallyBoutTests: XCTestCase {
+    private typealias Set_ = HealthWriteback.TallySet
+
+    func testSetsWithinTwentyMinutesShareOneBoutAndLaterOnesStartAnother() {
+        let t = 1_800_000_000
+        let bouts = HealthWriteback.tallyBouts([
+            Set_(ts: t, amount: 10, seconds: false),
+            Set_(ts: t + 10 * 60, amount: 10, seconds: false),
+            Set_(ts: t + 2 * 3600, amount: 10, seconds: false),
+        ])
+        XCTAssertEqual(bouts.count, 2)
+        XCTAssertEqual(bouts[0].sets, 2)
+        XCTAssertEqual(bouts[0].start, t - 60)
+        XCTAssertEqual(bouts[0].end, t + 10 * 60)
+        XCTAssertEqual(bouts[1].start, t + 2 * 3600 - 60)
+        XCTAssertEqual(bouts[1].key, "noop:tally:\(t + 2 * 3600 - 60)")
+        XCTAssertFalse(bouts[1].key.hasPrefix(HealthWriteback.appleHealthWorkoutKeyPrefix))
+    }
+
+    func testABoutKeepsItsKeyWhenALaterSetJoinsIt() {
+        let t = 1_800_000_000
+        let one = HealthWriteback.tallyBouts([Set_(ts: t, amount: 20, seconds: false)])
+        let two = HealthWriteback.tallyBouts([Set_(ts: t, amount: 20, seconds: false), Set_(ts: t + 300, amount: 15, seconds: false)])
+        XCTAssertEqual(one.first?.key, two.first?.key)
+        XCTAssertEqual(two.first?.end, t + 300)
+    }
+
+    func testHoldsLastTheirSecondsAndLongRepSetsLastLonger() {
+        let t = 1_800_000_000
+        XCTAssertEqual(HealthWriteback.tallyBouts([Set_(ts: t, amount: 45, seconds: true)]).first?.start, t - 45)
+        XCTAssertEqual(HealthWriteback.tallyBouts([Set_(ts: t, amount: 40, seconds: false)]).first?.start, t - 120)
+        XCTAssertEqual(HealthWriteback.tallyBouts([Set_(ts: t, end: t + 90, amount: 90, seconds: true)]).first?.end, t + 90)
+    }
+
+    func testABoutInsideARecordedWorkoutIsLeftOut() {
+        let t = 1_800_000_000
+        let sets = [Set_(ts: t, amount: 10, seconds: false), Set_(ts: t + 4 * 3600, amount: 10, seconds: false)]
+        let bouts = HealthWriteback.tallyBouts(sets, workouts: [(start: t - 1800, end: t + 600)])
+        XCTAssertEqual(bouts.map(\.start), [t + 4 * 3600 - 60])
+        XCTAssertTrue(HealthWriteback.tallyBouts([Set_(ts: t, amount: 0, seconds: false)]).isEmpty)
+    }
+}

@@ -1,0 +1,793 @@
+import Foundation
+
+/// The user-visible widget families registered by Noop.
+///
+/// WidgetKit's bundle also contains Live Activity configurations. Those are delivery surfaces for
+/// the Live heart rate and Lift session families, not extra entries in the widget gallery, so a raw
+/// count of `Widget` conformers is not the number the Settings screen is promising. This registry is
+/// the single source for the gallery-facing count, names and descriptions used by both targets.
+public struct NoopWidgetFamilyDefinition: Identifiable, Hashable, Sendable {
+    public enum ID: String, CaseIterable, Sendable {
+        case glanceable
+        case liveHeartRate
+        case stress
+        case liftSession
+        case energy
+        case rings
+        case sleep
+        case steps
+        case vitals
+        case weight
+        case workouts
+        case train
+        case consistency
+        case goal
+        case alarm
+        case food
+        case water
+        case stacks, tally
+        case strain
+        case sober, soberMoment
+        case recoveryLock, sleepScoreLock, hrvLock, restingHrLock, stressLock, strapBatteryLock
+    }
+
+    public let id: ID
+    public let title: String
+    public let detail: String
+    public let configurationKind: String
+    public let isNew: Bool
+
+    public init(id: ID, title: String, detail: String, configurationKind: String,
+                isNew: Bool = false) {
+        self.id = id
+        self.title = title
+        self.detail = detail
+        self.configurationKind = configurationKind
+        self.isNew = isNew
+    }
+}
+
+public enum NoopWidgetFamilyRegistry {
+    public static let families: [NoopWidgetFamilyDefinition] = [
+        .init(
+            id: .glanceable,
+            title: String(localized: "Glanceable"),
+            detail: String(localized: "the night, then the day — the three faces above"),
+            configurationKind: "NOOPWidget"
+        ),
+        .init(
+            id: .liveHeartRate,
+            title: String(localized: "Live heart rate"),
+            detail: String(localized: "one figure, mid-session, at arm’s length"),
+            configurationKind: "HeartRateWidget"
+        ),
+        .init(
+            id: .stress,
+            title: String(localized: "Stress"),
+            detail: String(localized: "a word and a ladder, never a percentage"),
+            configurationKind: "StressWidget"
+        ),
+        .init(
+            id: .liftSession,
+            title: String(localized: "Lift session"),
+            detail: String(localized: "the next session as a name and its lines"),
+            configurationKind: "LiftLiveActivity"
+        ),
+        .init(
+            id: .energy,
+            title: String(localized: "Energy"),
+            detail: String(localized: "what today has cost, and where it is heading"),
+            configurationKind: "EnergyWidget",
+            isNew: true
+        ),
+        .init(
+            id: .rings,
+            title: String(localized: "Rings"),
+            detail: String(localized: "recovery, strain and sleep seen at once"),
+            configurationKind: "NOOPRingsWidget",
+            isNew: true
+        ),
+        .init(
+            id: .sleep,
+            title: String(localized: "Sleep"),
+            detail: String(localized: "last night against your need, stage by stage"),
+            configurationKind: "SleepWidget",
+            isNew: true
+        ),
+        .init(
+            id: .steps,
+            title: String(localized: "Steps"),
+            detail: String(localized: "today against your target, the week beside it"),
+            configurationKind: "StepsWidget",
+            isNew: true
+        ),
+        .init(
+            id: .vitals,
+            title: String(localized: "Vitals"),
+            detail: String(localized: "five overnight readings, each in or out of your zone"),
+            configurationKind: "VitalsWidget",
+            isNew: true
+        ),
+        .init(
+            id: .weight,
+            title: String(localized: "Weight"),
+            detail: String(localized: "the latest weigh-in and the trend it sits on"),
+            configurationKind: "WeightWidget",
+            isNew: true
+        ),
+        .init(
+            id: .workouts,
+            title: String(localized: "Workouts"),
+            detail: String(localized: "this week's sessions and the last one"),
+            configurationKind: "WorkoutsWidget",
+            isNew: true
+        ),
+        .init(
+            id: .train,
+            title: String(localized: "Train"),
+            detail: String(localized: "start a sport or a routine in one tap, beside your streak"),
+            configurationKind: "TrainWidget",
+            isNew: true
+        ),
+        .init(
+            id: .consistency,
+            title: String(localized: "Consistency"),
+            detail: String(localized: "twelve weeks of training days, rest days included"),
+            configurationKind: "ConsistencyWidget",
+            isNew: true
+        ),
+        .init(
+            id: .goal,
+            title: String(localized: "Goal"),
+            detail: String(localized: "how far along, the verdict, and what today asks"),
+            configurationKind: "GoalWidget",
+            isNew: true
+        ),
+        .init(
+            id: .alarm,
+            title: String(localized: "Alarm"),
+            detail: String(localized: "your next alarm on the Lock Screen and in Control Center"),
+            configurationKind: "AlarmWidget",
+            isNew: true
+        ),
+        .init(
+            id: .food,
+            title: String(localized: "Food"),
+            detail: String(localized: "calories left of today's goal, and the protein to go"),
+            configurationKind: "FoodWidget",
+            isNew: true
+        ),
+        .init(
+            id: .water,
+            title: String(localized: "Water"),
+            detail: String(localized: "today's water against your pace, and one tap for your usual glass"),
+            configurationKind: "WaterWidget",
+            isNew: true
+        ),
+        .init(
+            id: .stacks,
+            title: String(localized: "Stacks"),
+            detail: String(localized: "today's supplements, one tap to take each"),
+            configurationKind: "StacksWidget",
+            isNew: true
+        ),
+        .init(
+            id: .tally,
+            title: String(localized: "Tally"),
+            detail: String(localized: "today's reps of your three moves, and +10 without opening Aura"),
+            configurationKind: "TallyWidget",
+            isNew: true
+        ),
+        .init(
+            id: .sober,
+            title: String(localized: "Sober"),
+            detail: String(localized: "your days as a number in a ring, with no word for what it counts"),
+            configurationKind: SoberOutside.kind,
+            isNew: true
+        ),
+        .init(
+            id: .soberMoment,
+            title: String(localized: "Take a moment"),
+            detail: String(localized: "a slow breath, one tap from your Lock Screen or Control Center"),
+            configurationKind: SoberOutside.momentKind,
+            isNew: true
+        ),
+        .init(
+            id: .strain,
+            title: String(localized: "Strain"),
+            detail: String(localized: "today's strain as a ring on your Lock Screen"),
+            configurationKind: "StrainWidget",
+            isNew: true
+        ),
+        .init(
+            id: .recoveryLock,
+            title: String(localized: "Recovery"),
+            detail: String(localized: "this morning's recovery as a ring on your Lock Screen"),
+            configurationKind: "RecoveryLockWidget",
+            isNew: true
+        ),
+        .init(
+            id: .sleepScoreLock,
+            title: String(localized: "Sleep score"),
+            detail: String(localized: "last night's sleep score as a ring on your Lock Screen"),
+            configurationKind: "SleepScoreLockWidget",
+            isNew: true
+        ),
+        .init(
+            id: .hrvLock,
+            title: String(localized: "HRV"),
+            detail: String(localized: "last night's HRV on your Lock Screen"),
+            configurationKind: "HrvLockWidget",
+            isNew: true
+        ),
+        .init(
+            id: .restingHrLock,
+            title: String(localized: "Resting HR"),
+            detail: String(localized: "your resting heart rate on your Lock Screen"),
+            configurationKind: "RestingHrLockWidget",
+            isNew: true
+        ),
+        .init(
+            id: .stressLock,
+            title: String(localized: "Stress level"),
+            detail: String(localized: "today's stress level as a ring on your Lock Screen"),
+            configurationKind: "StressLockWidget",
+            isNew: true
+        ),
+        .init(
+            id: .strapBatteryLock,
+            title: String(localized: "Wearable battery"),
+            detail: String(localized: "your wearable's battery as a ring on your Lock Screen"),
+            configurationKind: "StrapBatteryLockWidget",
+            isNew: true
+        ),
+    ]
+
+    public static var count: Int { families.count }
+
+    public static func family(_ id: NoopWidgetFamilyDefinition.ID) -> NoopWidgetFamilyDefinition {
+        // Every enum case is declared exactly once above. A programmer error here must fail during
+        // development instead of letting the app silently advertise a family with no registration.
+        guard let family = families.first(where: { $0.id == id }) else {
+            preconditionFailure("No widget family registered for \(id.rawValue)")
+        }
+        return family
+    }
+}
+
+/// The energy values a widget is allowed to repeat from the app's Energy engine.
+/// Every field is optional because absence means unknown, never zero. The widget may show the
+/// modelled all-day basal figure on a cold start, but it must not promote that model to measured
+/// spend, invent a basal/active split, or manufacture a projection range.
+public struct NoopWidgetEnergySnapshot: Codable, Equatable, Sendable {
+    public var estimatedBMR24h: Int?
+    public var basalBurnedSoFar: Int?
+    public var activeBurnedSoFar: Int?
+    public var totalBurnedSoFar: Int?
+    public var projectedLow: Int?
+    public var projectedHigh: Int?
+    public var coverage: Double?
+    public var source: String?
+    /// Explicitly set only after the wearer entered and confirmed the four profile inputs.
+    /// Old snapshots decode nil and therefore cannot reveal pre-confirmation estimates.
+    public var profileConfirmed: Bool?
+
+    public init(estimatedBMR24h: Int? = nil, basalBurnedSoFar: Int? = nil,
+                activeBurnedSoFar: Int? = nil, totalBurnedSoFar: Int? = nil,
+                projectedLow: Int? = nil, projectedHigh: Int? = nil,
+                coverage: Double? = nil, source: String? = nil,
+                profileConfirmed: Bool? = nil) {
+        self.estimatedBMR24h = estimatedBMR24h
+        self.basalBurnedSoFar = basalBurnedSoFar
+        self.activeBurnedSoFar = activeBurnedSoFar
+        self.totalBurnedSoFar = totalBurnedSoFar
+        self.projectedLow = projectedLow
+        self.projectedHigh = projectedHigh
+        self.coverage = coverage
+        self.source = source
+        self.profileConfirmed = profileConfirmed
+    }
+}
+
+/// Small, Codable glance snapshot shared between the iOS app and its widget/Live-Activity extension
+/// via an App Group. The app writes it; the widget reads it. Keeping it tiny avoids any cross-process
+/// database access — the widget never opens SQLite.
+public struct WidgetSnapshot: Codable, Equatable {
+    /// The widget kinds whose timelines read this snapshot, reloaded when it changes. Panels, Companion
+    /// and Alarm read their own stores and reload themselves.
+    public static let kinds: [String] = ([.glanceable, .liveHeartRate, .stress, .energy, .rings, .strain,
+                                          .recoveryLock, .sleepScoreLock, .hrvLock, .restingHrLock, .stressLock,
+                                          .strapBatteryLock] as [NoopWidgetFamilyDefinition.ID])
+        .map { NoopWidgetFamilyRegistry.family($0).configurationKind }
+
+    /// The ring the widgets label "Recovery". Displayable only with a known source: the morning
+    /// recovery score, or a future intraday ledger. Values saved before sources existed stay masked.
+    public var recovery: Int?
+    /// Absent on snapshots written before the Charge/Recovery split. Only a real intraday-ledger
+    /// publisher may set this to `intradayChargeSource`; old values are masked on every read.
+    public var chargeSource: String?
+    public static let intradayChargeSource = "intraday-ledger-v1"
+    /// The anchor day's morning recovery score, shown under the "Recovery" label.
+    public static let morningRecoverySource = "morning-recovery-v1"
+    public var bpm: Int?
+    public var batteryPct: Int?
+    public var bonded: Bool
+    public var updated: Date
+    // Richer glance fields (#446). All OPTIONAL with nil defaults so a snapshot written by an OLDER app
+    // build (which never encoded these keys) still decodes — Codable fills a missing optional with nil.
+    public var effort: Int?      // Effort / strain on NOOP's 0–100 axis (ring fill is always this / 100)
+    public var rest: Int?        // Rest (sleep_performance) score, 0–100
+    public var hrv: Int?         // HRV (ms), whole-number for the glance
+    public var restingHr: Int?   // Resting heart rate (bpm)
+    /// Seven chronological nightly resting-pulse slots. A nil slot is a real gap, not zero; the
+    /// Resting pulse widget renders it as a hairline and never joins across it.
+    public var restingHrWeek: [Int?]?
+    /// Today's Energy-engine output, already reduced to the fields the medium widget is allowed to
+    /// show. Nil until the app has enough profile/source data to build even an honest cold start.
+    public var energy: NoopWidgetEnergySnapshot?
+    // #313 Effort scale for the glance. Pre-formatted at publish time because the widget extension
+    // cannot read the app's plain UserDefaults `effort.scale` key (it lives outside the App Group).
+    // When nil (older snapshot), the widget falls back to whole-number `effort` on the 0–100 axis.
+    public var effortDisplay: String?
+    /// True when `effortDisplay` is on WHOOP's 0–21 axis; false/nil means 0–100. Accessibility only.
+    public var effortWhoop: Bool?
+    /// The last `HrTrace.windowSec` of heart rate, one point per minute, for the trace widget (#1957).
+    ///
+    /// Folded in by `save()` rather than by the callers that build a snapshot, which is the twin of the
+    /// Android store owning it: nothing that publishes had to learn the retention rule. Optional so a
+    /// snapshot written by an older build still decodes.
+    public var hrSeries: [HrPoint]?
+    /// Today's hourly stress curve for the stress widget (#2040), earliest to latest.
+    ///
+    /// Unlike `hrSeries` this is NOT folded by `save()`. It arrives complete from the publish that
+    /// scored the day, so a publish either carries a whole day or says nothing about stress at all, and
+    /// the live fast path simply carries the loaded value forward untouched. Optional so a snapshot
+    /// written by an older build still decodes.
+    public var stressSeries: [StressPoint]?
+    /// Local day number `stressSeries` was scored for, or nil when no curve has been published.
+    ///
+    /// Read back as the staleness check: a curve from any day but today is dropped rather than drawn,
+    /// so the widget cannot show yesterday's afternoon under today's date while waiting for the first
+    /// scorable hour after midnight.
+    public var stressDay: Int?
+
+    public init(recovery: Int?, bpm: Int?, batteryPct: Int?, bonded: Bool, updated: Date,
+                chargeSource: String? = nil,
+                effort: Int? = nil, rest: Int? = nil, hrv: Int? = nil, restingHr: Int? = nil,
+                restingHrWeek: [Int?]? = nil, energy: NoopWidgetEnergySnapshot? = nil,
+                effortDisplay: String? = nil, effortWhoop: Bool? = nil,
+                hrSeries: [HrPoint]? = nil, stressSeries: [StressPoint]? = nil,
+                stressDay: Int? = nil) {
+        self.recovery = recovery
+        self.chargeSource = chargeSource
+        self.bpm = bpm
+        self.batteryPct = batteryPct
+        self.bonded = bonded
+        self.updated = updated
+        self.effort = effort
+        self.rest = rest
+        self.hrv = hrv
+        self.restingHr = restingHr
+        self.restingHrWeek = restingHrWeek
+        self.energy = energy
+        self.effortDisplay = effortDisplay
+        self.effortWhoop = effortWhoop
+        self.hrSeries = hrSeries
+        self.stressSeries = stressSeries
+        self.stressDay = stressDay
+    }
+
+    /// The curve to DRAW: what was published, unless it belongs to a day that is over.
+    ///
+    /// Resolved on read rather than cleared on write, the same discipline `HrTrace.prune` applies to
+    /// age: nothing runs at midnight to tidy the App Group, so the check has to happen where the value
+    /// is used. Calendar is injectable so a test can cross a rollover without waiting for one.
+    public func stressCurve(now: Date = Date(), calendar: Calendar = .current) -> [StressPoint] {
+        guard let stressDay, let stressSeries,
+              stressDay == WidgetSnapshot.localDayNumber(now, calendar: calendar) else { return [] }
+        return stressSeries
+    }
+
+    /// Days since the epoch on the LOCAL calendar, corresponding to Kotlin's
+    /// `LocalDate.toEpochDay()` built-in.
+    ///
+    /// Counted by the calendar rather than by dividing the day's start by 86 400. That arithmetic is
+    /// wrong on a DST day and measurably so: walking a year of local noons, `Europe/London` produces
+    /// ONE day whose number equals the previous day's, because its winter offset is UTC and a
+    /// 23-hour day then lands inside the same 86 400-second bucket. On that day the widget would have
+    /// read yesterday's curve as today's and drawn it, which is the one thing this number exists to
+    /// prevent. The calendar knows how long each local day actually was.
+    public static func localDayNumber(_ date: Date, calendar: Calendar = .current) -> Int {
+        let epoch = calendar.startOfDay(for: Date(timeIntervalSince1970: 0))
+        return calendar.dateComponents([.day], from: epoch,
+                                       to: calendar.startOfDay(for: date)).day ?? 0
+    }
+
+    /// App Group suite the app and widget both use. Injected from the `APP_GROUP_ID` build setting
+    /// (see project.yml) via the `AppGroupIdentifier` Info.plist key, so the value lives in exactly
+    /// one place rather than being duplicated here. Must match the `com.apple.security.application-groups`
+    /// entitlement on both targets (which also reads `$(APP_GROUP_ID)`). Re-signing may change the
+    /// provisioned name without changing that Info.plist value, so the installed profile is consulted
+    /// first. A named defaults object alone does not prove that app and widget share a container.
+    /// Each process reads its own bundle and profile; no signing identifiers are logged.
+    public static let suiteName: String = {
+        let profileData = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision")
+            .flatMap { try? Data(contentsOf: $0) }
+        return resolveSuiteName(
+            infoDictionary: Bundle.main.infoDictionary ?? [:],
+            provisionedGroups: applicationGroups(inProfile: profileData),
+            signedGroups: signedGroups,
+            isGranted: isGrantedBySignature
+        )
+    }()
+
+    /// The App Groups in this process's own code signature: what iOS actually enforces. A re-signer
+    /// (KravaSign, ESign and others) may grant a group under a name it chose and leave the Info.plist and
+    /// the profile copy saying something else; the signature cannot (4 Nov 2026). Nil when unreadable.
+    public static let signedGroups: [String]? = {
+        guard let url = Bundle.main.executableURL else { return nil }
+        return applicationGroups(inSignedExecutable: url)
+    }()
+    public static let storageKey = "noop.widget.snapshot"
+
+    /// Whether this process's signature grants `group`. On iOS the container manager only hands a
+    /// group container to a process entitled to it, so a nil URL means the signer did not grant the
+    /// group, whatever the Info.plist, ALTAppGroups or the profile claim.
+    static func isGrantedBySignature(_ group: String) -> Bool {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil
+    }
+
+    /// False when the signature grants no usable App Group, which one-profile signing services do
+    /// routinely. The app and widget then each write into their own private defaults and can never
+    /// see each other, so the widget must say so instead of drawing empty dashes.
+    public static let sharedStorageGranted: Bool = isGrantedBySignature(suiteName)
+
+    /// The App Groups in a Mach-O executable's embedded entitlements (the code signature's entitlements
+    /// blob, magic 0xfade7171). Reads only the load commands and the signature, not the whole binary,
+    /// so the widget stays inside its memory limit. Thin and fat (arm64 slice) binaries.
+    static func applicationGroups(inSignedExecutable url: URL) -> [String]? {
+        guard let file = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? file.close() }
+        func read(_ offset: UInt64, _ count: Int) -> Data? {
+            guard (try? file.seek(toOffset: offset)) != nil, let d = try? file.read(upToCount: count), d.count == count else { return nil }
+            return d
+        }
+        func le32(_ d: Data, _ at: Int) -> UInt32 { d.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: at, as: UInt32.self) } }
+        func be32(_ d: Data, _ at: Int) -> UInt32 { UInt32(bigEndian: le32(d, at)) }
+        guard let head = read(0, 32) else { return nil }
+        var base: UInt64 = 0
+        if be32(head, 0) == 0xCAFE_BABE {
+            // Fat: find the arm64 slice (CPU_TYPE_ARM64 = 0x0100000C).
+            let count = Int(be32(head, 4))
+            guard count > 0, count < 16, let arch = read(8, count * 20) else { return nil }
+            guard let i = (0..<count).first(where: { be32(arch, $0 * 20) == 0x0100_000C }) else { return nil }
+            base = UInt64(be32(arch, i * 20 + 8))
+        }
+        guard let mach = read(base, 32), le32(mach, 0) == 0xFEED_FACF else { return nil }
+        let ncmds = Int(le32(mach, 16)), sizeofcmds = Int(le32(mach, 20))
+        guard sizeofcmds > 0, sizeofcmds < 1_000_000, let cmds = read(base + 32, sizeofcmds) else { return nil }
+        var at = 0, sigOffset: UInt32 = 0, sigSize: UInt32 = 0
+        for _ in 0..<ncmds where at + 8 <= cmds.count {
+            let cmd = le32(cmds, at), size = Int(le32(cmds, at + 4))
+            if cmd == 0x1D, at + 16 <= cmds.count { sigOffset = le32(cmds, at + 8); sigSize = le32(cmds, at + 12) } // LC_CODE_SIGNATURE
+            guard size > 0 else { break }
+            at += size
+        }
+        guard sigSize > 12, sigSize < 4_000_000, let sig = read(base + UInt64(sigOffset), Int(sigSize)),
+              be32(sig, 0) == 0xFADE_0CC0 else { return nil }
+        let blobs = Int(be32(sig, 8))
+        for i in 0..<min(blobs, 64) where 12 + i * 8 + 8 <= sig.count {
+            let offset = Int(be32(sig, 12 + i * 8 + 4))
+            guard offset + 8 <= sig.count, be32(sig, offset) == 0xFADE_7171 else { continue }
+            let length = Int(be32(sig, offset + 4))
+            guard length > 8, offset + length <= sig.count,
+                  let plist = try? PropertyListSerialization.propertyList(
+                    from: sig.subdata(in: (offset + 8)..<(offset + length)), options: [], format: nil) as? [String: Any]
+            else { return nil }
+            return plist["com.apple.security.application-groups"] as? [String] ?? []
+        }
+        return nil
+    }
+
+    /// What the widgets' help shows under "Details", so a tester can send the facts: the names this
+    /// copy asked for, what its profile and signature list, and which one iOS grants. No team or
+    /// device identifiers, only App Group names.
+    public static var storageDetails: [String] {
+        let info = Bundle.main.infoDictionary ?? [:]
+        let profileData = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision")
+            .flatMap { try? Data(contentsOf: $0) }
+        func list(_ groups: [String]?) -> String { groups.map { $0.isEmpty ? "none" : $0.joined(separator: ", ") } ?? "unreadable" }
+        return [
+            "Asked for: \((info["AppGroupIdentifier"] as? String) ?? "none")",
+            "Signer list (ALTAppGroups): \(list(info["ALTAppGroups"] as? [String]))",
+            "Profile: \(profileData == nil ? "no profile" : list(applicationGroups(inProfile: profileData)))",
+            "Signature: \(list(signedGroups))",
+            "In use: \(suiteName) (\(sharedStorageGranted ? "granted" : "not granted"))",
+        ]
+    }
+
+    /// Read the App Groups granted by the installed bundle's provisioning profile.
+    /// SideStore can rewrite the group without adding ALTAppGroups to Info.plist. Both the host
+    /// and its extension must therefore consult their own profile rather than the build-time name.
+    /// No profile (App Store / simulator) or an unreadable profile preserves the metadata fallback.
+    static func applicationGroups(inProfile data: Data?) -> [String]? {
+        guard let data,
+              let start = data.range(of: Data("<?xml".utf8)),
+              let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex),
+              let plist = try? PropertyListSerialization.propertyList(
+                from: data.subdata(in: start.lowerBound..<end.upperBound), options: [], format: nil
+              ) as? [String: Any],
+              let entitlements = plist["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String]
+        else { return nil }
+        return groups
+    }
+
+    /// The group the name-based pick chooses, unless the signature does not grant it. Then every
+    /// related candidate is tried in a fixed order (the configured name, its remappings, then any
+    /// other group the profile or signer metadata lists), so the app and its widget, each running
+    /// this against their own signature, settle on the same granted group. With no probe, or when
+    /// nothing is granted, the name-based pick stands.
+    static func resolveSuiteName(infoDictionary: [String: Any], provisionedGroups: [String]? = nil,
+                                 signedGroups: [String]? = nil, isGranted: ((String) -> Bool)?) -> String {
+        let named = resolveSuiteName(infoDictionary: infoDictionary, provisionedGroups: provisionedGroups)
+        guard let isGranted, !isGranted(named) else { return named }
+        // The signature's own groups first: the configured name or its remapping, else the only one,
+        // else every one in order, so the app and its widget, signed alike, settle on the same group.
+        let signed = (signedGroups ?? []).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { $0.hasPrefix("group.") && $0.count > "group.".count }
+        if !signed.isEmpty {
+            let configuredName = (infoDictionary["AppGroupIdentifier"] as? String)?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let remapped = signed.filter { !configuredName.isEmpty && $0.hasPrefix(configuredName + ".") }.sorted()
+            let ordered = signed.filter { $0 == configuredName } + remapped
+                + signed.filter { $0 != configuredName && !remapped.contains($0) }.sorted()
+            if let granted = ordered.first(where: isGranted) { return granted }
+        }
+        let configured = (infoDictionary["AppGroupIdentifier"] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let listed = Set(((provisionedGroups ?? []) + (infoDictionary["ALTAppGroups"] as? [String] ?? []))
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { $0.hasPrefix("group.") && $0.count > "group.".count })
+        let remapped = configured.isEmpty ? [] : listed.filter { $0.hasPrefix(configured + ".") }.sorted()
+        let others = listed.subtracting(remapped).subtracting([configured]).sorted()
+        let candidates = (configured.isEmpty ? [] : [configured]) + remapped + others
+        return candidates.first(where: isGranted) ?? named
+    }
+
+    /// A provisioned name takes precedence over stale build-time or signer metadata. Older
+    /// AltStore builds still use ALTAppGroups; ordinary Xcode builds retain their configured name.
+    /// Never guess between several unrelated groups or several possible remappings.
+    static func resolveSuiteName(infoDictionary: [String: Any], provisionedGroups: [String]? = nil) -> String {
+        let configured = (infoDictionary["AppGroupIdentifier"] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        func validGroups(_ groups: [String]) -> [String] {
+            Array(Set(groups.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { $0.hasPrefix("group.") && $0.count > "group.".count })).sorted()
+        }
+        func matchingGroup(in groups: [String]) -> String? {
+            let groups = validGroups(groups)
+            if let configured, !configured.isEmpty {
+                if groups.contains(configured) { return configured }
+                let remapped = groups.filter { $0.hasPrefix(configured + ".") }
+                if remapped.count == 1 { return remapped[0] }
+            }
+            return groups.count == 1 ? groups[0] : nil
+        }
+        if let provisionedGroups {
+            // If the profile is explicit but ambiguous, do not use stale ALTAppGroups to select a
+            // different team's container. The configured fallback retains existing failure behavior.
+            return matchingGroup(in: provisionedGroups) ?? configured.flatMap { $0.isEmpty ? nil : $0 }
+                ?? "group.com.noopapp.noop"
+        }
+        if let group = matchingGroup(in: infoDictionary["ALTAppGroups"] as? [String] ?? []) {
+            return group
+        }
+        return configured.flatMap { $0.isEmpty ? nil : $0 } ?? "group.com.noopapp.noop"
+    }
+
+    /// Debug-only canary: trips on the first run after a misprovisioning so the silent no-op gets
+    /// caught immediately rather than masquerading as "widget shows nothing yet." Release builds do
+    /// nothing — App Store apps can't crash on a missing entitlement.
+    public static func assertGroupProvisioned() {
+        assert(UserDefaults(suiteName: suiteName) != nil,
+               "App Group '\(suiteName)' not provisioned on this target — check the entitlement.")
+    }
+
+    public static var placeholder: WidgetSnapshot {
+        #if DEBUG && targetEnvironment(simulator)
+        // Gallery / pre-publish stand-in: realistic Charge · Effort · Rest on the 0–100 axis so the
+        // three-ring Home Screen layouts (and the large grid) preview with filled arcs, not dashes.
+        WidgetSnapshot(recovery: 72, bpm: 58, batteryPct: 84, bonded: true, updated: Date(),
+                       effort: 38, rest: 81, hrv: 64, restingHr: 52,
+                       restingHrWeek: [51, 54, 50, 53, 52, 50, 52],
+                       energy: .init(estimatedBMR24h: 1_650, basalBurnedSoFar: 890,
+                                     activeBurnedSoFar: 390, totalBurnedSoFar: 1_280,
+                                     projectedLow: 1_900, projectedHigh: 2_150,
+                                     coverage: 0.86, source: "strapWornTime", profileConfirmed: true),
+                       effortDisplay: "38", effortWhoop: false)
+        #else
+        // A release widget gallery is user-visible. It must not present fixture measurements as
+        // if they belonged to the wearer before the app has published a real snapshot.
+        return unavailable
+        #endif
+    }
+
+    /// Honest runtime state when the app has not published a readable snapshot yet. Unlike
+    /// `placeholder`, this is user-visible and must never imply that sample data is real.
+    static var unavailable: WidgetSnapshot {
+        WidgetSnapshot(recovery: nil, bpm: nil, batteryPct: nil, bonded: false, updated: .distantPast)
+    }
+
+    /// Read the last-published snapshot from the shared suite, if any.
+    public static func load() -> WidgetSnapshot? {
+        guard let defaults = UserDefaults(suiteName: suiteName) else { return nil }
+        noteWidgetRead(defaults)
+        guard let data = defaults.data(forKey: storageKey),
+              let snap = try? JSONDecoder().decode(WidgetSnapshot.self, from: data) else { return nil }
+        return snap.verifiedForDisplay()
+    }
+
+    // MARK: Widget link check
+
+    /// Where the widget extension stamps the last time it read the shared suite. The app reads it
+    /// back: a stamp the app can see proves the two share storage, end to end, under whatever
+    /// signature the user installed with.
+    static let widgetSeenKey = "noop.widget.seen"
+
+    /// What Settings tells the user about the widgets' link to the app.
+    public enum StorageStatus: Equatable, Sendable {
+        /// A widget has read the shared suite, so the link works.
+        case connected(lastRead: Date)
+        /// The signature grants no App Group, so widgets can never see the app's data.
+        case notShared
+        /// Storage is granted but no widget has read it yet: none is added, or the widget's own
+        /// signature points it somewhere else.
+        case noWidgetRead
+    }
+
+    public static func storageStatus(defaults: UserDefaults? = UserDefaults(suiteName: suiteName),
+                                     granted: Bool = sharedStorageGranted) -> StorageStatus {
+        guard granted else { return .notShared }
+        guard let seen = defaults?.object(forKey: widgetSeenKey) as? Date else { return .noWidgetRead }
+        return .connected(lastRead: seen)
+    }
+
+    /// Stamps a widget read, at most once a minute. Never runs in the app, whose own reads prove
+    /// nothing about the widget.
+    static func noteWidgetRead(_ defaults: UserDefaults, now: Date = Date(),
+                               isWidget: Bool = isWidgetExtension) {
+        guard isWidget else { return }
+        if let last = defaults.object(forKey: widgetSeenKey) as? Date, now.timeIntervalSince(last) < 60 { return }
+        defaults.set(now, forKey: widgetSeenKey)
+    }
+
+    static let isWidgetExtension = Bundle.main.bundleURL.pathExtension == "appex"
+
+    /// Migrate in memory, not by deleting the shared blob: a previous app version could have saved
+    /// morning Recovery under the field now labelled Charge. Preserve the live pulse, Rest, Effort,
+    /// stress, and other measurements while refusing to render that unverified Charge number.
+    func verifiedForDisplay() -> WidgetSnapshot {
+        var verified = self
+        if verified.chargeSource != Self.intradayChargeSource && verified.chargeSource != Self.morningRecoverySource {
+            verified.recovery = nil
+        }
+        return verified
+    }
+
+    /// Persist this snapshot into the shared suite, folding the live bpm into the trace on the way.
+    ///
+    /// The fold happens HERE, not in the callers that build a snapshot, so nothing that publishes has to
+    /// know the retention rule — the twin of the Android store owning it. A snapshot with no bpm leaves
+    /// the stored trace alone rather than truncating it, so a quiet strap does not erase the history the
+    /// widget is drawing.
+    public func save() {
+        save(previousSeries: WidgetSnapshot.load()?.hrSeries ?? [])
+    }
+
+    /// As `save()`, for a caller that already holds the stored snapshot.
+    ///
+    /// The publish path loads `previous` to decide whether anything changed, and `save()` was then
+    /// decoding the same App Group blob a second time just to reach the trace. Handing the series in
+    /// costs the caller nothing and removes a full JSON decode from every publish.
+    public func save(previousSeries: [HrPoint]) {
+        guard let defaults = UserDefaults(suiteName: WidgetSnapshot.suiteName) else { return }
+        var toStore = self
+        let previous = previousSeries
+        let nowSec = Int64(updated.timeIntervalSince1970)
+        toStore.hrSeries = bpm.map { HrTrace.append(previous, ts: nowSec, bpm: $0, nowSec: nowSec) }
+            ?? HrTrace.prune(previous, nowSec: nowSec)
+        guard let data = try? JSONEncoder().encode(toStore) else { return }
+        defaults.set(data, forKey: WidgetSnapshot.storageKey)
+    }
+
+    /// Does the TRACE need a point, even though nothing the header renders has changed?
+    ///
+    /// `renderedContentChanged` compares bpm, not history, so a steady heart — the ordinary case at rest
+    /// — produced no publish and therefore no new trace point. The trace would stop advancing while the
+    /// strap streamed happily, and pruning would eventually empty it. Android does not have this problem
+    /// because its PushGate re-admits an unchanged key once a minute; this is that rule.
+    ///
+    /// Keyed on the BUCKET rather than elapsed seconds, so it asks for a write exactly when
+    /// `HrTrace.append` would actually record one, and never more often.
+    static func traceNeedsPoint(previous: WidgetSnapshot?, bpm: Int?, now: Date) -> Bool {
+        guard let bpm, bpm > 0 else { return false }
+        guard let last = previous?.hrSeries?.last else { return true }
+        return Int64(now.timeIntervalSince1970) / HrTrace.bucketSec > last.ts / HrTrace.bucketSec
+    }
+
+    /// Whether publishing `next` would change anything the widget actually renders. `updated` is
+    /// deliberately excluded: no widget family displays it, and treating a fresh timestamp as content
+    /// would defeat deduplication because every otherwise-identical build creates a new date.
+    ///
+    /// Shared by the full score publish and the live-only fast path so a redundant foreground, repository,
+    /// battery, or connection signal does not rewrite App-Group defaults and ask WidgetKit to rebuild an
+    /// identical timeline. nil means the app has never published, so the first snapshot always writes.
+    static func renderedContentChanged(from previous: WidgetSnapshot?, to next: WidgetSnapshot) -> Bool {
+        guard let previous else { return true }
+        return !changedFields(from: previous, to: next).isEmpty
+    }
+
+    /// The rendered fields, named as the properties are. `updated` and `hrSeries` are not here: every publish moves
+    /// them, so they never decide a reload alone (`renderedContentChanged`, `traceNeedsPoint`).
+    enum Field: String, CaseIterable {
+        case recovery, chargeSource, bpm, batteryPct, bonded, effort, rest, hrv, restingHr, restingHrWeek, energy,
+             effortDisplay, effortWhoop, stressSeries, stressDay
+    }
+
+    /// The fields that differ between two snapshots.
+    static func changedFields(from previous: WidgetSnapshot, to next: WidgetSnapshot) -> Set<Field> {
+        Set(Field.allCases.filter { field in
+            switch field {
+            case .recovery: previous.recovery != next.recovery
+            case .chargeSource: previous.chargeSource != next.chargeSource
+            case .bpm: previous.bpm != next.bpm
+            case .batteryPct: previous.batteryPct != next.batteryPct
+            case .bonded: previous.bonded != next.bonded
+            case .effort: previous.effort != next.effort
+            case .rest: previous.rest != next.rest
+            case .hrv: previous.hrv != next.hrv
+            case .restingHr: previous.restingHr != next.restingHr
+            case .restingHrWeek: previous.restingHrWeek != next.restingHrWeek
+            case .energy: previous.energy != next.energy
+            case .effortDisplay: previous.effortDisplay != next.effortDisplay
+            case .effortWhoop: previous.effortWhoop != next.effortWhoop
+            // The curve joins the comparison (#2040): a publish that scored a fresh hour and changed
+            // nothing else would otherwise be deduped away, and the widget would sit an hour behind
+            // until some unrelated field moved. The DAY joins it too, so the first publish after
+            // midnight still reaches WidgetKit even when the new day has no scored hour yet.
+            case .stressSeries: previous.stressSeries != next.stressSeries
+            case .stressDay: previous.stressDay != next.stressDay
+            }
+        })
+    }
+
+    /// The fields each kind's view reads, for a kind that reads neither `updated` nor `hrSeries`. A kind not listed
+    /// here reloads on every rendered change: Glanceable (the reading's age), Live heart rate (the trace and its
+    /// time), Stress (its time) and the seven Lock Screen scores ("as of" on the rectangular face) all show the
+    /// publish time, which only a reload brings. `chargeSource` goes with `recovery`: it decides whether
+    /// `recovery` is shown (`verifiedForDisplay`).
+    static let fieldsReadByKind: [String: Set<Field>] = [
+        NoopWidgetFamilyRegistry.family(.rings).configurationKind: [.recovery, .chargeSource, .effort, .rest],
+        NoopWidgetFamilyRegistry.family(.energy).configurationKind: [.energy],
+    ]
+
+    /// The kinds to reload when `next` replaces `previous`: every kind on a first publish, none when nothing rendered
+    /// changed, else every kind that reads a changed field.
+    static func kindsToReload(from previous: WidgetSnapshot?, to next: WidgetSnapshot) -> [String] {
+        guard let previous else { return kinds }
+        let changed = changedFields(from: previous, to: next)
+        guard !changed.isEmpty else { return [] }
+        return kinds.filter { kind in fieldsReadByKind[kind].map { !$0.isDisjoint(with: changed) } ?? true }
+    }
+
+    /// A live-only update may reuse score fields only within the same local calendar day. At rollover,
+    /// the full publisher must resolve `Repository.widgetAnchor` again so yesterday's Charge/Rest cannot
+    /// be carried forward indefinitely by a stream of HR updates. Calendar is injectable for deterministic
+    /// tests; production uses the user's current calendar and time zone.
+    static func liveUpdateRequiresFullBuild(previous: WidgetSnapshot?, now: Date,
+                                            calendar: Calendar = .current) -> Bool {
+        guard let previous else { return true }
+        return !calendar.isDate(previous.updated, inSameDayAs: now)
+    }
+}

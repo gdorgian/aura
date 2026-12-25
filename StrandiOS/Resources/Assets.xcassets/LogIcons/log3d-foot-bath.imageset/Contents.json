@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "foot-bath.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

@@ -1,0 +1,105 @@
+import Foundation
+
+/// The language NOOP uses for app-owned copy. Region-specific measurement and clock preferences remain
+/// separate: this changes words, not the user's unit-system choice or time zone.
+///
+/// Apple chooses a bundle's localization once, when the process launches. `apply(_:)` therefore writes
+/// the standard `AppleLanguages` override and Settings tells the user to reopen NOOP. Applying only a
+/// SwiftUI `locale` live would be incorrect: `Text` would switch immediately while `String(localized:)`
+/// messages, notifications, and strings owned by `StrandDesign.module` stayed in the old language.
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system
+    case english = "en"
+    case german = "de"
+    case spanish = "es"
+    case french = "fr"
+    case italian = "it"
+    case portuguese = "pt-PT"
+    case polish = "pl"
+    case chinese = "zh"
+    case georgian = "ka"
+    case russian = "ru"
+
+    /// The languages Aura offers: the ones translated in full and checked with
+    /// `Tools/aura_language_check.py`. The build strips every `.lproj` not in project.yml's KEEP lists.
+    static let shipped: [AppLanguage] = [.system, .english, .georgian, .german, .russian, .spanish]
+
+    /// The choice this process launched with. A different choice now means the change waits for a reopen.
+    static let atLaunch = resolve(UserDefaults.standard.string(forKey: storageKey) ?? "")
+
+    static let storageKey = "noop.appLanguage"
+
+    var id: String { rawValue }
+
+    /// Language names are autonyms on purpose, so the picker remains understandable while changing from
+    /// an unfamiliar language. The system choice is localized at its call site.
+    var autonym: String {
+        switch self {
+        case .system:     return ""
+        // The word joiner keeps the segment control from translating it: "English" is a catalog key.
+        case .english:    return "English\u{2060}"
+        case .german:     return "Deutsch"
+        case .spanish:    return "Español"
+        case .french:     return "Français"
+        case .italian:    return "Italiano"
+        case .portuguese: return "Português"
+        case .polish:     return "Polski"
+        case .chinese:    return "中文"
+        case .georgian:   return "ქართული"
+        case .russian:    return "Русский"
+        }
+    }
+
+    static func resolve(_ raw: String) -> AppLanguage {
+        AppLanguage(rawValue: raw) ?? .system
+    }
+
+    /// Persist the bundle-language override. Foundation observes it on the next process launch.
+    static func apply(_ raw: String, defaults: UserDefaults = .standard) {
+        let language = resolve(raw)
+        if language == .system {
+            defaults.removeObject(forKey: "AppleLanguages")
+        } else {
+            defaults.set([language.rawValue], forKey: "AppleLanguages")
+        }
+        if defaults === UserDefaults.standard {
+            NoopSharedLanguage.publish(language == .system ? nil : language.rawValue)
+        }
+    }
+
+    /// Locale used by SwiftUI format styles for the language that the currently-running bundles chose.
+    /// This deliberately follows `Bundle`, not the pending picker value, so changing the setting cannot
+    /// produce a half-new/half-old UI before the requested reopen.
+    ///
+    /// Built once and kept: the bundle language is fixed for the process, so a write of the language
+    /// setting does not change it. Only the device region can move underneath, and the system announces
+    /// that with `currentLocaleDidChangeNotification`, which drops the kept value. Any thread may read it.
+    static var activeLocale: Locale {
+        _ = localeObserver
+        localeLock.lock(); defer { localeLock.unlock() }
+        if let keptLocale { return keptLocale }
+        let locale = buildActiveLocale()
+        keptLocale = locale
+        return locale
+    }
+
+    nonisolated(unsafe) private static var keptLocale: Locale?
+    private static let localeLock = NSLock()
+    /// Registered on first read (a `static let` is lazy and thread-safe).
+    nonisolated(unsafe) private static let localeObserver: NSObjectProtocol = NotificationCenter.default.addObserver(
+        forName: NSLocale.currentLocaleDidChangeNotification, object: nil, queue: nil
+    ) { _ in
+        AppLanguage.localeLock.lock(); AppLanguage.keptLocale = nil; AppLanguage.localeLock.unlock()
+    }
+
+    static func buildActiveLocale() -> Locale {
+        let bundleLanguage = Bundle.main.preferredLocalizations.first ?? "en"
+        let language = bundleLanguage.split(separator: "-").first.map(String.init) ?? bundleLanguage
+        // Preserve the device's regional conventions (24-hour clock, date order, decimal separator) while
+        // taking month/weekday words from the app language: English on a German device becomes `en_DE`.
+        if let region = Locale.autoupdatingCurrent.region?.identifier {
+            return Locale(identifier: "\(language)_\(region)")
+        }
+        return Locale(identifier: language)
+    }
+}

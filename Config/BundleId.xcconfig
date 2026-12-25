@@ -1,0 +1,39 @@
+// Tracked wrapper so a clean checkout (no local prefix) still generates and builds under the
+// upstream identifiers. Referenced from project.yml's top-level (project-wide) configFiles, so
+// every target picks it up automatically — including targets that also carry their own separate
+// xcconfig (e.g. Strand/Cloud/CloudConfig.xcconfig), since Xcode layers project-level xcconfig
+// beneath target-level xcconfig rather than one replacing the other. Feeds
+// PRODUCT_BUNDLE_IDENTIFIER, APP_GROUP_ID, and WKCompanionAppBundleIdentifier across all six
+// targets (see project.yml's use of $(BUNDLE_ID_PREFIX)).
+//
+// BundleIdSecrets.xcconfig is gitignored and user-created (template:
+// BundleIdSecrets.example.xcconfig). Set BUNDLE_ID_PREFIX there when building under your own
+// Apple ID / device so this build's bundle id, App Group, and watch companion pairing don't
+// collide with an installed copy of the official com.noopapp build.
+BUNDLE_ID_PREFIX = com.noopapp
+
+// The iPhone app's bundle id and the App Group shared with its widget / Live Activity extension.
+//
+// Defined HERE rather than in project.yml's settings, because a project.yml `settings:` entry becomes
+// a project-level pbxproj build setting, and those beat a project-level xcconfig — which made the
+// secrets include below unable to override them.
+//
+// A signing service issues an EXPLICIT App ID (HealthKit cannot live on a wildcard, so the bundle id
+// must match the provisioning profile exactly), and it will not resemble the reverse-DNS default. So
+// both are overridable outright, not just via BUNDLE_ID_PREFIX. The App Group is likewise whatever the
+// profile grants, which is often unrelated to the bundle id.
+//
+// Referenced as $(IOS_BUNDLE_ID) / $(APP_GROUP_ID) by project.yml, both targets' entitlements, and the
+// AppGroupIdentifier Info.plist key that WidgetSnapshot.suiteName reads at runtime — so neither value
+// is ever hard-coded in Swift.
+IOS_BUNDLE_ID = $(BUNDLE_ID_PREFIX).noop
+APP_GROUP_ID = group.$(BUNDLE_ID_PREFIX).noop.staging
+
+// Last, so anything it sets wins over every default above.
+// USDA FoodData Central API key for branded foods by barcode (free, api.data.gov/signup). Empty here; the real key
+// goes only in the gitignored BundleIdSecrets.xcconfig. Empty means the lookup is off and Open Food Facts answers.
+USDA_FDC_API_KEY =
+// Google Health API OAuth client ID (iOS type) for the Fitbit link; empty hides it. Set in BundleIdSecrets.xcconfig.
+GOOGLE_HEALTH_CLIENT_ID =
+
+#include? "BundleIdSecrets.xcconfig"

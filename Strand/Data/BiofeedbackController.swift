@@ -1,0 +1,313 @@
+import Foundation
+import Combine
+import SwiftUI
+import StrandAnalytics
+
+// BiofeedbackController.swift — the live session controller for the three haptic-biofeedback layers
+// (v5 "the strap that breathes you down"). It is the ONLY thing in the UI lane that walks the pure
+// StrandAnalytics engines over time and fires the proven strap buzz path. The views (BreathingView's
+// resonance + "Calm me" + stress-check-in surfaces) own *presentation*; this owns the *clock + the BLE
+// send*, exactly the seam the spec asks for ("a DispatchQueue tick driving each BreathCue / the
+// HapticClock asyncAfter pattern").
+//
+// See docs/superpowers/specs/2026-06-19-v5-haptic-biofeedback-design.md (Architecture & files → Wiring).
+//
+// Buzz path (reused verbatim, hardware-confirmed): `AppModel.buzz(loops:)` → `send(.runHapticsPattern,
+// payload: [2, loops, 0, 0, 0])` — the SAME call the Haptic Clock (`buzzTimeNow`) and the inactivity
+// nudge use. We only schedule WHEN to fire it; the buzz itself is the shipped one.
+//
+// All work is @MainActor (it touches AppModel + drives observed UI state). Everything is opt-in,
+// user-stoppable, quiet-hours-aware (the engines own quiet-hours), and bounded by the engines' safety
+// envelopes (HRDownPacer's floor/ramp, ResonanceEngine's honest "no lock" fallback).
+@MainActor
+@Observable
+final class BiofeedbackController {
+
+    // MARK: - Live session kind
+
+    /// Which biofeedback flow is currently running (or none). Drives the views' "session live" chrome.
+    enum SessionKind: Equatable {
+        case none
+        /// L1 resonance sweep — pacing one candidate of the "find my pace" flow.
+        case resonanceSweep(bpm: Double, paceIndex: Int, paceCount: Int)
+        /// L1 paced breathing at the locked (or chosen) resonance pace.
+        case resonanceSession(bpm: Double)
+        /// L2 "Calm me" below-HR metronome.
+        case calmMe
+        /// A catalog protocol paced on the strap (Breathe's player).
+        case protocolSession(id: String)
+    }
+
+    // MARK: - Session state (the views read these)
+
+    /// The flow running right now (`.none` when idle). A manual L1/L2 session sets this; the L3 detector
+    /// must never fire over a non-`.none` session (the spec's "never nudge over a manual session" rule).
+    private(set) var session: SessionKind = .none
+    /// True while any biofeedback session is live — the single "is something running" flag.
+    private(set) var running = false
+    /// The current paced breath phase, for the orb/phase word when the screen is on.
+    private(set) var phase: BreathPhase = .inhale
+    /// Seconds elapsed in the current session (drives the timer chrome + the L2 ramp/timeout copy).
+    private(set) var elapsedSeconds: Int = 0
+
+    // MARK: - L1 sweep progress
+
+    /// Human label for the pace under test, e.g. "Testing 5.5 br/min…" — nil when not sweeping.
+    private(set) var sweepLabel: String? = nil
+    /// 0…1 progress through the whole sweep (paces completed / total) — for a calm progress bar.
+    private(set) var sweepProgress: Double = 0
+    /// The finished sweep result (locked pace + per-pace RSA curve), set when a sweep completes. nil until
+    /// then; the result card reads this.
+    ///
+    /// `lastSweepChanges` is for `NoopBreatheSession`, which keeps the result: it sends before the value lands and
+    /// replays the current value on subscribe.
+    private(set) var lastSweep: ResonanceEngine.SweepResult? = nil {
+        willSet { lastSweepChanges.send(newValue) }
+    }
+    let lastSweepChanges = CurrentValueSubject<ResonanceEngine.SweepResult?, Never>(nil)
+
+    // MARK: - L2 live readout
+
+    // MARK: - Dependencies
+
+    private unowned let model: AppModel
+    private let live: LiveState
+
+    /// Watches the bond so a mid-session BLE drop tears the session down (#769).
+    @ObservationIgnored private var bondWatch: AnyCancellable?
+
+    init(model: AppModel, live: LiveState) {
+        self.model = model
+        self.live = live
+        // #769: if the strap drops WHILE a haptic session is live, stop() (both to halt scheduling more
+        // pulses against a dead link and to fire the stop-haptics clear; the send no-ops once the link is
+        // fully gone, but on a graceful teardown it can still reach the strap before the radio closes, and
+        // it always clears our app-side schedule). Only act on a real running->dropped edge.
+        bondWatch = live.bondedChanges
+            .removeDuplicates()
+            .sink { [weak self] isBonded in
+                guard let self, !isBonded, self.running else { return }
+                self.stop()
+            }
+    }
+
+    // MARK: - Shared session bookkeeping
+
+    /// Pending scheduled buzz work-items so a stop() cancels every queued pulse (no buzz after the user
+    /// taps stop). We schedule with `asyncAfter` carrying a `DispatchWorkItem`, exactly like the Haptic
+    /// Clock walk but cancellable.
+    @ObservationIgnored private var pending: [DispatchWorkItem] = []
+    @ObservationIgnored private var secondTimer: AnyCancellable?
+    /// A repeating driver for L2 (it recomputes the interval each pulse rather than a fixed cue list).
+    @ObservationIgnored private var calmTick: DispatchWorkItem?
+    /// The sweep's live R-R subscription (L1) — held so stop() tears it down cleanly.
+    @ObservationIgnored private var sweepRRSub: AnyCancellable?
+
+    /// Can we actually buzz the strap? L2/L3 are haptic-FIRST, so they are disabled (not faked) when the
+    /// encrypted channel isn't up. L1 still runs visual-only (the orb + phase word carry it).
+    var canBuzz: Bool { live.bonded && live.encryptedBond }
+
+    private func fireBuzz(loops: Int) {
+        // Holds and text-only protocol stages deliberately carry zero loops. They still move the
+        // on-screen phase, but must never be serialized as a zero-length RUN_HAPTICS command.
+        guard loops > 0, canBuzz else { return }
+        // #haptics: biofeedback/resonance cues ride the Breathing toggle (parity with Android's Breathe path).
+        model.buzz(loops: UInt8(clamping: loops), gate: HapticPrefs.breathing, fitbit: false)
+    }
+
+    private func startSecondTimer() {
+        elapsedSeconds = 0
+        secondTimer = Timer.publish(every: 1, on: .main, in: .common)
+            .autoconnect()
+            .sink { [weak self] _ in self?.elapsedSeconds += 1 }
+    }
+
+    private func clearSchedule() {
+        pending.forEach { $0.cancel() }
+        pending.removeAll()
+        #if os(iOS)
+        FitbitAirLink.shared.plan(.breathing, at: [])
+        #endif
+        calmTick?.cancel()
+        calmTick = nil
+        secondTimer?.cancel()
+        secondTimer = nil
+        sweepRRSub?.cancel()
+        sweepRRSub = nil
+    }
+
+    /// Stop whatever is running, cancel every queued pulse, restore auto-lock. Idempotent.
+    ///
+    /// #769: cancelling the queued DispatchWorkItems stops us scheduling NEW pulses, but a pulse the strap
+    /// is already mid-pattern on keeps buzzing and can wedge the strap's haptic manager if the link then
+    /// drops. So we ALSO tell the strap to stop haptics (STOP_HAPTICS, cmd 122) on every stop. Best-effort
+    /// and family-aware: it reliably clears a wedged WHOOP 4.0; on a 5/MG it's a no-op (the maverick buzz is
+    /// a one-shot and 122 isn't confirmed on its 0x13 path) - see AppModel.stopHaptics. The send is itself
+    /// fully guarded (no-ops once the link is gone) so calling it unconditionally is safe on both the user
+    /// stop and the disconnect-driven stop; on a graceful drop it can still reach the strap before the radio
+    /// closes.
+    func stop() {
+        clearSchedule()
+        model.stopHaptics()
+        ScreenIdle.keepAwake(false)
+        running = false
+        session = .none
+        sweepLabel = nil
+        phase = .inhale
+    }
+
+    // MARK: - L1: paced resonance breathing session
+
+    /// Start a screen-off paced breathing session at `bpm` (the locked resonance pace, or a preset's bpm).
+    /// Builds the deterministic `BreathPacer` cue list and walks it, firing the proven buzz per cue. The
+    /// orb/phase word (driven off `phase`) follow the same schedule when the screen is on; screen-off, the
+    /// felt buzz is the whole cue. Keep-awake is held for the hands-free session.
+    func startResonanceSession(bpm: Double, cycles: Int) {
+        stop()
+        session = .resonanceSession(bpm: bpm)
+        running = true
+        ScreenIdle.keepAwake(true)
+        startSecondTimer()
+        walkCues(
+            BreathPacer.schedule(bpm: bpm, cycles: cycles),
+            completionAfterMs: BreathPacer.sessionDurationMs(bpm: bpm, cycles: cycles)
+        ) { [weak self] in
+            self?.stop()
+        }
+    }
+
+    /// Pace one catalog protocol for `sessionMs`, buzzing its stages on the strap (one pulse in, two out,
+    /// holds silent). Guided protocols have no cue list; they run the timer only and never auto-pace.
+    func startProtocolSession(_ proto: BreathProtocol, sessionMs: Int) {
+        stop()
+        session = .protocolSession(id: proto.id)
+        running = true
+        ScreenIdle.keepAwake(true)
+        startSecondTimer()
+        walkCues(
+            BreathProtocolPlayer.schedule(proto, sessionMs: sessionMs),
+            completionAfterMs: sessionMs
+        ) { [weak self] in
+            self?.stop()
+        }
+    }
+
+    /// Walk a `[BreathCue]` list: drive `phase` and fire the per-cue buzz at each offset, then call
+    /// `onComplete` after the caller's exact session window. Guided protocols intentionally have no
+    /// cues, so an empty cue list still keeps its timer alive until that window ends.
+    private func walkCues(
+        _ cues: [BreathCue],
+        completionAfterMs: Int,
+        onComplete: @escaping () -> Void
+    ) {
+        let duration = max(0, completionAfterMs)
+        guard duration > 0 else { onComplete(); return }
+        #if os(iOS)
+        // The Fitbit gets the whole session ahead: one pulse as each breath in or out begins. A sweep scores the
+        // strap's own beats, so it never runs on one.
+        if HapticPrefs.enabled(HapticPrefs.breathing), FitbitAlarm.buzzes(strapBuzzes: false) {
+            let start = Date()
+            FitbitAirLink.shared.plan(.breathing, at: cues.filter { $0.loops > 0 && $0.offsetMs < duration }
+                .map { start.addingTimeInterval(Double($0.offsetMs) / 1000) })
+        }
+        #endif
+        for cue in cues where cue.offsetMs < duration {
+            let item = DispatchWorkItem { [weak self] in
+                guard let self else { return }
+                self.phase = cue.phase
+                self.fireBuzz(loops: cue.loops)
+            }
+            pending.append(item)
+            DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(cue.offsetMs), execute: item)
+        }
+        let endItem = DispatchWorkItem { onComplete() }
+        pending.append(endItem)
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(duration), execute: endItem)
+    }
+
+    // MARK: - L1: the "find my pace" sweep
+
+    /// Run the resonance sweep: pace each candidate for `secondsPerPace`, collecting clean R-R per pace,
+    /// then score the whole thing with `ResonanceEngine.sweep` and publish the locked pace + RSA curve.
+    /// `quick` picks the 3-pace ~7-min sweep; otherwise the full 6-pace ~13-min sweep.
+    ///
+    /// R-R is pulled off `LiveState.rr` (the reliable standard-profile feed) into a per-pace bucket while
+    /// that pace is being paced; the engine cleans + scores. Honest by construction: a thin pace is left
+    /// unscored, and < minScoredPaces → the engine returns the 5.5 fallback with `didLock == false`.
+    func startSweep(quick: Bool, secondsPerPace: Int = 120, paces custom: [Double]? = nil) {
+        stop()
+        let paces = custom ?? (quick ? ResonanceEngine.quickSweepPaces : ResonanceEngine.fullSweepPaces)
+        running = true
+        ScreenIdle.keepAwake(true)
+        startSecondTimer()
+        sweepProgress = 0
+        lastSweep = nil
+        sweepSamples = []
+
+        func runPace(_ index: Int) {
+            guard index < paces.count, running else {
+                sweepRRSub?.cancel()
+                sweepRRSub = nil
+                finishSweep(sweepSamples)
+                return
+            }
+            let bpm = paces[index]
+            session = .resonanceSweep(bpm: bpm, paceIndex: index, paceCount: paces.count)
+            sweepLabel = String(localized: "Testing \(String(format: "%.1f", bpm)) br/min…")
+
+            // Collect this pace's R-R from the live feed for the pace's duration.
+            let startTs = Int(Date().timeIntervalSince1970)
+            var bucket: [ResonanceEngine.RrBeat] = []
+            sweepRRSub?.cancel()
+            sweepRRSub = live.rrChanges.sink { rr in
+                let now = Int(Date().timeIntervalSince1970)
+                for ms in rr where ms > 300 && ms < 2000 {  // plausible R-R (30–200 bpm)
+                    bucket.append(ResonanceEngine.RrBeat(ts: now, rrMs: ms))
+                }
+            }
+
+            // Pace it via the cue list for this pace's window.
+            let cycles = max(1, Int((Double(secondsPerPace) * bpm / 60.0).rounded()))
+            walkCues(
+                BreathPacer.schedule(bpm: bpm, cycles: cycles),
+                completionAfterMs: secondsPerPace * 1_000
+            ) { [weak self] in
+                guard let self else { return }
+                let endTs = Int(Date().timeIntervalSince1970)
+                self.sweepSamples.append(ResonanceEngine.PaceSample(bpm: bpm, rr: bucket,
+                                                                    startTs: startTs, endTs: endTs))
+                self.sweepProgress = Double(index + 1) / Double(paces.count)
+                runPace(index + 1)
+            }
+        }
+
+        runPace(0)
+    }
+
+    /// Paces the sweep has fully finished, kept so an early stop can still be scored.
+    @ObservationIgnored private var sweepSamples: [ResonanceEngine.PaceSample] = []
+
+    /// Stop the sweep now and score every pace it finished. The pace in progress is dropped — it was
+    /// never paced for its full window — and fewer than `minScoredPaces` scores still returns the
+    /// engine's honest "no lock", never a least-bad pick.
+    func keepSweep() {
+        guard running, case .resonanceSweep = session else { return }
+        finishSweep(sweepSamples)
+    }
+
+    private func finishSweep(_ samples: [ResonanceEngine.PaceSample]) {
+        let result = ResonanceEngine.sweep(samples)
+        lastSweep = result
+        sweepSamples = []
+        // Persist the locked pace + date as plain prefs (no store table) so the Breathe screen + the
+        // resonance pill can read it across relaunch. Honest: only persist a real lock; a fallback
+        // leaves the user on the preset paces.
+        if result.didLock {
+            BiofeedbackPrefs.saveLockedPace(result.lockedBpm, date: Date())
+        }
+        stop()
+    }
+
+    // MARK: - L2: "Calm me" below-HR metronome
+
+}

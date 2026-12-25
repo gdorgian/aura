@@ -1,0 +1,90 @@
+# Checks a pull request, a stranger's too. It holds no secret and can only read: `pull_request` runs with a read-only
+# token, and `pull_request_target` must never be used here, because it would run their code with our rights.
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    name: Files
+    # For forks only: a release comes from a branch of this repo, and brings pictures and themes on purpose.
+    if: github.repository == 'gdorgian/aura' && github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The script comes from main and only reads the pull request. This file comes from the pull request itself: if one
+      # changes .github, its green checks prove nothing, and a maintainer runs the script by hand.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: No hidden files, and a theme is only a theme
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "refs/pull/$NUMBER/head"
+          python3 -I .github/scripts/pr-files.py "$BASE" "$HEAD"
+
+  packages:
+    name: Package tests
+    if: github.repository == 'gdorgian/aura'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test every package
+        run: |
+          failed=""
+          for tests in Packages/*/Tests; do
+            package=$(dirname "$tests")
+            echo "::group::$package"
+            swift test --package-path "$package" || failed="$failed $package"
+            echo "::endgroup::"
+            rm -rf "$package/.build"
+          done
+          if [ -n "$failed" ]; then echo "Failed:$failed"; exit 1; fi
+
+  app:
+    name: App and theme tests
+    if: github.repository == 'gdorgian/aura'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      XCODEGEN_SHA256: 090ec29491aad50aec10631bf6e62253fed733c50f3aab0f5ffc86bc170bdbef
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get XcodeGen 2.45.4
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/xcodegen.zip" \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.45.4/xcodegen.zip
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Make the Xcode project
+        run: Tools/setup.sh
+      # Builds the whole app and its widgets for the simulator, then checks every theme: names, contrast, preview.
+      - name: Build Aura and test the themes
+        run: |
+          xcodebuild test -project Strand.xcodeproj -scheme NOOPiOS \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
+            -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO \
+            -only-testing:NOOPiOSTests/ThemeRecipeTests -only-testing:NOOPiOSTests/ThemeTests
