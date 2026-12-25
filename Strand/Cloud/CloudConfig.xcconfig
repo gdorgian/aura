@@ -1,0 +1,6 @@
+// Tracked wrapper so a clean checkout (no local credentials) still generates and builds.
+//
+// Holds optional Strava and Withings app keys: CloudSecrets.xcconfig (gitignored, template
+// CloudSecrets.example.xcconfig). When the file is absent the include below is skipped and the Info.plist keys
+// are empty strings. No code reads the AURA_CLOUD_CONNECT flag any more.
+#include? "CloudSecrets.xcconfig"

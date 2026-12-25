@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "brownie.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

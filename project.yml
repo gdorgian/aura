@@ -1,0 +1,592 @@
+name: Strand
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  # Base/development language. The in-source UI strings are authored in English (US);
+  # the String Catalog (Strand/Resources/Localizable.xcstrings) carries this as the
+  # source language and is where additional languages are added.
+  developmentLanguage: en
+# Project-level xcconfig: Xcode layers this beneath every target's OWN configFiles (a target-level
+# xcconfig only shadows keys it redefines itself), so this is the one place BUNDLE_ID_PREFIX is
+# defined — every target picks it up automatically, including NOOPiOS, which also
+# carry Strand/Cloud/CloudConfig.xcconfig for their unrelated cloud credentials. See Config/BundleId.xcconfig.
+configFiles:
+  Debug: Config/BundleId.xcconfig
+  Release: Config/BundleId.xcconfig
+settings:
+  base:
+    MARKETING_VERSION: "12.4.0"
+    # iOS build number (CFBundleVersion). GLOBAL so the iOS app AND its widget extension inherit the
+    # SAME value — they must match or iOS warns "extension version must match parent app" (#416).
+    CURRENT_PROJECT_VERSION: "1254"
+    # Overridden by the release/local xcodebuild command with the exact git revision. Keeping an explicit
+    # fallback makes an ad-hoc Xcode build say "unknown" rather than leaking an unresolved $(...) token.
+    NOOP_COMMIT_SHA: "unknown"
+    SWIFT_VERSION: "5.0"
+    # Emit localizable strings so Xcode auto-extracts every LocalizedStringKey into the
+    # String Catalog on build (the English (US) base entries).
+    SWIFT_EMIT_LOC_STRINGS: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    # IOS_BUNDLE_ID and APP_GROUP_ID are NOT defined here. They live in Config/BundleId.xcconfig, which
+    # ends with `#include? "BundleIdSecrets.xcconfig"` — the gitignored file where a personal signing
+    # identity goes. A build setting written here lands in the generated pbxproj at project level, and
+    # a project-level pbxproj setting BEATS a project-level xcconfig, so defining them here made the
+    # secrets file silently unable to override them. That is not a theoretical ordering problem: it
+    # shipped an IPA under the wrong identifiers, which a signing service's explicit App ID cannot
+    # install against. Keep them in the xcconfig so the override actually works.
+    # Build for both Apple Silicon and Intel so the release runs on every Mac.
+    ARCHS: "$(ARCHS_STANDARD)"
+  configs:
+    Release:
+      # Distribution builds must produce a universal binary, not just the host arch.
+      ONLY_ACTIVE_ARCH: NO
+    Debug:
+      # Optimise the LOCAL PACKAGES in Debug; the app targets opt back out to -Onone below.
+      #
+      # The packages hold the compute: StrandAnalytics runs the sleep stager, the HRV/RMSSD passes and
+      # the recovery scoring, over ~950 k samples per scored day. At -Onone that is Swift with no
+      # inlining, no specialisation of generics and retain/release on every array access — the analyze
+      # pass is dominated by exactly the code that suffers most from it, and this is a debug-built app
+      # in daily use, not a throwaway.
+      #
+      # Xcode compiles SPM package targets against the PROJECT configuration, so setting it here reaches
+      # WhoopProtocol / WhoopStore / StrandAnalytics / StrandImport / StrandDesign, while
+      # each app target's own `SWIFT_OPTIMIZATION_LEVEL: -Onone` (see `targets:`) keeps app code fully
+      # steppable. Debug symbols are unaffected either way — `-O` changes codegen, not `-g`.
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+packages:
+  # Biscuit, the companion character (notices: Packages/Biscuit/THIRD_PARTY_NOTICES.md).
+  Biscuit:
+    path: Packages/Biscuit
+  WhoopProtocol:
+    path: Packages/WhoopProtocol
+  WhoopStore:
+    path: Packages/WhoopStore
+  StrandAnalytics:
+    path: Packages/StrandAnalytics
+  # Pure training/strength analytics (sessions, volume, load, status). No UI, no network, no store —
+  # WhoopStore's native-training tables decode into its value types, so it sits below the store.
+  StrandTraining:
+    path: Packages/StrandTraining
+  # Pure fitness maths behind the Fitness page: zones, cardio and muscular load, muscle freshness,
+  # cardio focus, heart-rate recovery. No UI, no HealthKit, no store.
+  StrandFitness:
+    path: Packages/StrandFitness
+  StrandImport:
+    path: Packages/StrandImport
+  StrandDesign:
+    path: Packages/StrandDesign
+  # Clean-room local Polar sensor facts: model identification + PMD stream capability catalog (pure value
+  # types, zero CoreBluetooth, headless/JVM-testable). The app target imports it so StandardHRSource can
+  # log which Polar model a connecting strap is, and the Test Centre can auto-detect it from the paired
+  # record. The live PMD data path is not wired yet — this is identification/diagnostics only.
+  PolarProtocol:
+    path: Packages/PolarProtocol
+  # Smart-scale frames and body-composition formulas (pure value types, zero CoreBluetooth).
+  ScaleProtocol:
+    path: Packages/ScaleProtocol
+  # The encrypted download packs' format (AES-GCM in chunks); the key is never in the repo.
+  AuraPackCrypto:
+    path: Packages/AuraPackCrypto
+  # Compresses the full-database `.noopbak` backup (single-entry deflate ZIP) in DataBackup.swift.
+  # Already resolved transitively via StrandImport; linked directly so the app target can
+  # `import ZIPFoundation`. Same exact version as StrandImport's, so SPM resolves one copy.
+  # Supply-chain: pinned EXACT (not `from:`) so a clean resolve can't auto-pull a newer —
+  # potentially compromised — upstream release. Bump deliberately, in lockstep with the
+  # Packages/*/Package.swift exact constraints and the committed Package.resolved.
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    exactVersion: 0.9.20
+targets:
+  # ---------------------------------------------------------------------------
+  # iOS app target (community build-from-source; never distributed via the App
+  # Store — NOOP stays anonymous). Reuses the shared packages + the shared app
+  # code in Strand/; the iOS app shell + HealthKit + widgets/intents live under
+  # StrandiOS/.
+  NOOPiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Strand
+      # The on-device log reader's notice. The model itself is a download (AuraPack.logReader), never in the app.
+      - path: Vendor/Nomic/Resources
+        buildPhase: resources
+        excludes:
+          - ".gitkeep"
+          - "*.gguf"
+      - path: StrandiOS
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/NOOP.entitlements"
+          - "Resources/VoiceCues"
+          - "Resources/AuraArt"
+      - path: StrandiOS/Resources/AuraArt
+        type: folder
+        buildPhase: resources
+      # The download packs' key, masked, written by the script below from the gitignored Config/secrets.pack-key.
+      # Optional: the script makes it before the sources compile, also on a clean checkout.
+      - path: Config/AuraPackKey.generated.swift
+        optional: true
+      # Aura's recorded voice cue clips, one folder per voice (Tools/voice-cues/render.py). Copied as a
+      # folder so each voice's few hundred clips keep their own directory in the app.
+      - path: StrandiOS/Resources/VoiceCues
+        type: folder
+        buildPhase: resources
+      # Exercise stills, one file per catalogue id. They are licensed to Aura's releases and never in git: without
+      # them the folder is empty (Tools/setup.sh makes it) and the app draws the body map. The videos
+      # are a download (AuraPack.exerciseVideos). Copied as a folder so the app reads ExerciseMedia/still.
+      - path: Vendor/ExerciseMedia/ExerciseMedia
+        type: folder
+        buildPhase: resources
+      - path: StrandiOSShared
+      # The panel widgets' views, for the Debug widget board (`--noop-widget-board`). Release builds leave
+      # them out of the app (EXCLUDED_SOURCE_FILE_NAMES below); they ship in the widget extension only.
+      - path: StrandiOSWidgets/Panels
+      # The binding text the first-run gate points at ("The full terms are in TERMS.md, shipped
+      # with Noop Aura"). It shipped in the repository and not in either app, which made that
+      # sentence false and left `plumbing/terms` with nothing to render. Read by `TermsDocument`.
+      - path: TERMS.md
+        buildPhase: resources
+    # Optional strain lookup tables, local only. The git-ignored Config/ JSONs are copied into the bundle
+    # when present and removed when absent,
+    # so the build never depends on their existence. A script phase rather than optional resources:
+    # xcodegen's `optional: true` still emits the build-file reference, which fails the build when the
+    # file is absent. The runtime reads the bundle and diagnostics name which method scored a day.
+    preBuildScripts:
+      # The download packs' key as two random-masked byte arrays, so the key's hex or bytes never sit in the binary.
+      # Without Config/secrets.pack-key the arrays are empty: the app builds and cannot open the packs.
+      - name: Download pack key (local Config/, git-ignored)
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(SRCROOT)/Config/AuraPackKey.generated.swift
+        script: |
+          set -eu
+          SECRET="${SRCROOT}/Config/secrets.pack-key"
+          OUT="${SRCROOT}/Config/AuraPackKey.generated.swift"
+          A=""; B=""
+          if [ -f "$SECRET" ]; then
+            if [ -f "$OUT" ] && [ "$OUT" -nt "$SECRET" ] && grep -q 0x "$OUT"; then exit 0; fi
+            KEY=$(tr -d ' \n' < "$SECRET")
+            echo "$KEY" | grep -qE '^[0-9a-f]{64}$' || { echo "error: Config/secrets.pack-key is not 64 hex digits"; exit 1; }
+            MASK=$(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')
+            for i in $(seq 1 2 63); do
+              k=$(echo "$KEY" | cut -c "$i-$((i + 1))"); m=$(echo "$MASK" | cut -c "$i-$((i + 1))")
+              A="$A$(printf '0x%02x, ' $((0x$k ^ 0x$m)))"; B="${B}0x$m, "
+            done
+          fi
+          printf 'enum AuraPackKey {\n    static let parts: ([UInt8], [UInt8]) = ([%s], [%s])\n}\n' "$A" "$B" > "$OUT.new"
+          if cmp -s "$OUT.new" "$OUT"; then rm "$OUT.new"; else mv "$OUT.new" "$OUT"; fi
+      - name: Bundle a build's own local files, if it has any
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          SCRIPT="${SRCROOT}/Tools/bundle-local-files.sh"
+          if [ -f "$SCRIPT" ]; then sh "$SCRIPT"; fi
+    # Only finished languages ship: every .lproj outside this list is removed, so iOS offers
+    # only these in Settings › Aura › Language and never shows a half-translated app. Add a language
+    # here once Tools/aura_language_check.py passes for it. AppLanguage.shipped lists the same set.
+    postBuildScripts:
+      - name: Ship finished languages only
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          KEEP=" Base en de es fr it ka pl pt-PT ru zh-Hans zh-Hant "
+          DEST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          # The app's own .lproj and those inside its resource bundles (StrandDesign and others), so a
+          # package can't show its own German inside an English app.
+          find "$DEST" -maxdepth 3 -type d -name '*.lproj' | while read -r d; do
+            l=$(basename "$d" .lproj)
+            case "$KEEP" in *" $l "*) ;; *) rm -rf "$d" ;; esac
+          done
+    configFiles:
+      Debug: Strand/Cloud/CloudConfig.xcconfig
+      Release: Strand/Cloud/CloudConfig.xcconfig
+    info:
+      path: StrandiOS/Resources/Info.plist
+      properties:
+        CFBundleName: "Aura"
+        # The approved installed name for this fork. Keep both keys in lockstep and verify the packaged
+        # Info.plist; upstream/fork merges have changed the Home Screen label before.
+        CFBundleDisplayName: "Aura"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NoopCommitSHA: "$(NOOP_COMMIT_SHA)"
+        # Surfaces APP_GROUP_ID to runtime (WidgetSnapshot.suiteName) so the App Group id isn't
+        # hard-coded in Swift; stays in sync with the application-groups entitlement (both $(APP_GROUP_ID)).
+        AppGroupIdentifier: "$(APP_GROUP_ID)"
+        # USDA branded-food lookup by barcode; empty unless BundleIdSecrets.xcconfig sets it (see BundleId.xcconfig).
+        UsdaFdcApiKey: "$(USDA_FDC_API_KEY)"
+        # Google Health API client ID for the Fitbit link; empty unless BundleIdSecrets.xcconfig sets it.
+        GoogleHealthClientId: "$(GOOGLE_HEALTH_CLIENT_ID)"
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        # Motion a finger starts may use the whole 120 Hz of a ProMotion iPhone. Motion that starts by itself
+        # keeps to 60: `NoopEndless`, `NoopAnimatedTimeline`, `NoopInk`, `CAFrameRateRange.noopAmbient`.
+        CADisableMinimumFrameDurationOnPhone: true
+        # Aura's canvas, so a cold start opens dark instead of flashing white before the first frame.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # Aura is dark everywhere: system sheets, alerts, menus and the keyboard too, on a phone set to light.
+        UIUserInterfaceStyle: Dark
+        # Alternate app icons. The primary asset is Aura; Appearance can switch among Titanium,
+        # the existing Navy reference, Breathe and Orb at runtime.
+        # CFBundleIconFiles is intentionally empty — the artwork lives in the asset catalog, shipped
+        # via ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS, so no loose PNGs are listed here.
+        CFBundleIcons:
+          CFBundleAlternateIcons:
+            AppIcon-Aura:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Volt:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Mono:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Crema:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Dusk:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Skies:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Spooky:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Titanium:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Breathe:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Navy:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Orb:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Rose:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Mint:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Sky:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Ember:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Frost:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+            AppIcon-Aurora:
+              CFBundleIconFiles: []
+              UIPrerenderedIcon: false
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - bluetooth-central
+          # #524: keep recording an outdoor workout's GPS route while the app is backgrounded (screen off),
+          # matching Android's foreground-service capture. Required by GpsWorkoutRecorder's
+          # allowsBackgroundLocationUpdates; without this mode iOS crashes when background updates start.
+          - location
+          # #510: the scheduled debug auto-export submits a BGAppRefreshTaskRequest so iOS can wake the
+          # backgrounded app near the user's chosen time to write the overnight strap-log drop. BGAppRefresh
+          # needs the "fetch" background mode; the task id below must also be permitted (and registered at
+          # launch in StrandiOSApp.init) or the submit fails gracefully and only the foreground/"Run now"
+          # paths run.
+          - fetch
+          # A re-score continuation can run for minutes after a backgrounded offload, so it needs the
+          # long, deferrable processing class rather than another short refresh lease.
+          - processing
+          # A HealthKit workout session runs beside each live session (WorkoutFocusSession, iOS 26+) so a
+          # Fitness Focus set to follow workouts turns on; iPhone workout sessions need this mode.
+          - workout-processing
+          # Voice cues speak splits during a run or ride with the screen locked (WorkoutVoiceCues).
+          - audio
+        # Permit every BGAppRefreshTask/BGProcessingTask identifier. Each derives from Bundle.main at
+        # runtime so it tracks BUNDLE_ID_PREFIX, and each is registered from StrandiOSApp.init before
+        # launch finishes. MUST match the registering site EXACTLY or iOS refuses to schedule/deliver.
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(PRODUCT_BUNDLE_IDENTIFIER).debugexport
+          # Best-effort local semantic-memory indexing. No network access; iOS decides whether and when
+          # the processing lease is granted.
+          # Best-effort network work, scheduled only after the wearer enables proactive Svea briefs.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).sveaproactive
+          - $(PRODUCT_BUNDLE_IDENTIFIER).modelwatch
+          # A new Aura build looked for about every six hours with the app closed: one read of the public
+          # release list, nothing sent.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).updatecheck
+          # Re-plans the evening streak warning from fresh data, so a session that landed unseen takes it back.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).streakcheck
+          - $(PRODUCT_BUNDLE_IDENTIFIER).coachbrief
+          # Best-effort fallback that writes already-banked WHOOP data to HealthKit when iOS grants
+          # background time. Fresh offloads also write immediately from their completion hook.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).healthwriteback
+          # Finishes a re-score that a backgrounded offload started and could not complete.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).rescore
+          # #2556: the stale-battery warning needs a wake that does not depend on the strap.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).stalebattery
+        NSBluetoothAlwaysUsageDescription: "Aura uses Bluetooth to read your WHOOP strap, Fitbit Air, heart rate strap or smart scale, and shares nothing unless you turn it on."
+        NSLocationWhenInUseUsageDescription: "Aura records your route during an outdoor workout to show distance, pace and a map, including while the screen is off. The route is stored locally unless you export or back up the activity."
+        # The share studio: a photo taken for a card, and a finished card saved to Photos. Nothing is read
+        # from the library — picking a photo goes through the system picker, which needs no permission.
+        NSCameraUsageDescription: "Aura opens the camera only when you choose to: to scan a food's barcode or label, or to put today's numbers on a photo. Pictures stay on your iPhone unless you share them."
+        NSPhotoLibraryAddUsageDescription: "Aura saves the share cards you make to your photo library when you tap Save."
+        # Lets the share studio see whether Instagram can take a story sticker; only asked when a Meta app
+        # id (`AuraMetaAppID`) is set, which this tracked file does not carry.
+        LSApplicationQueriesSchemes:
+          - instagram-stories
+        # Svea's Calendar switch (off by default): she reads event times and titles and adds a block after a tap.
+        # The lock on Sober (off by default). iOS shows it the first time Face ID is asked for.
+        NSFaceIDUsageDescription: "Aura uses Face ID to open Sober when you lock it."
+        NSCalendarsFullAccessUsageDescription: "Aura lets Svea read your events' times and titles, and add a block such as a recovery walk when you tap Add. Only when you turn on Calendar in Svea's data settings."
+        NSCalendarsWriteOnlyAccessUsageDescription: "Aura adds today's energy peaks and dip to your calendar when you tap Add to calendar. It cannot read your calendar."
+        NSAlarmKitUsageDescription: "Aura rings your wake alarm on the phone after the strap buzz, and the streak alarm if you turn it on, even on silent."
+        NSHealthShareUsageDescription: "Aura reads the Apple Health data types you approve to compute recovery, effort and sleep. They stay local unless you explicitly export, back up or consent to share a category with a configured Svea provider."
+        NSHealthUpdateUsageDescription: "Aura writes the metrics it computes from your strap, your weigh-ins and the food and drinks you log back into Apple Health, on-device and only when you allow it."
+        # NOOP does not read clinical health records. This string is declared anyway because the
+        # entitlement that would require it is not always ours to choose: a signing identity whose
+        # provisioning profile carries `com.apple.developer.healthkit.access = [health-records]` has that
+        # entitlement applied to the app at SIGNING time, and iOS terminates an app holding it without a
+        # matching usage string. Declaring it costs nothing (no prompt is shown unless the app actually
+        # requests records) and turns an unexplained launch failure into a non-event.
+        NSHealthClinicalHealthRecordsShareUsageDescription: "Aura does not read clinical health records. This appears only because the certificate used to sign Aura grants that capability."
+        NSMotionUsageDescription: "Aura reads your iPhone's step count and barometer during a workout, for its steps and the height climbed, and shows them in the activity summary. It stays local unless you export or back up the activity."
+        # Svea voice input is on-device speech recognition; only the resulting text can reach the
+        # provider the wearer explicitly configured.
+        NSSpeechRecognitionUsageDescription: "Aura turns your spoken question to Svea, or a set you say during a lift, into text on your iPhone. Audio never leaves it."
+        NSMicrophoneUsageDescription: "Aura uses the microphone only when you ask Svea a question by voice or tap the mic to say a set. Audio is transcribed on your iPhone; only the text of a question to Svea can be sent to the provider you configured."
+        # #187: the opt-in AI Coach's "Custom (OpenAI-compatible)" provider can point at a LOCAL LLM on
+        # the LAN (Ollama / LM Studio at http://192.168.x.x:11434). ATS blocks cleartext by default;
+        # NSAllowsLocalNetworking exempts loopback/.local/private-LAN hosts ONLY — public HTTPS endpoints
+        # are unaffected, so cloud providers stay TLS. Mirrors the macOS target.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # #155: expose the app's Documents folder to Files/Shortcuts so the user's Siri Shortcut can
+        # read the opt-in noop_sync.txt drop file (Apple-Health-free export for sideloaded installs).
+        # Both keys are required for the folder to actually appear in Files.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        # Strava and Withings BYO-app credentials (Strand/Cloud/CloudSecrets.xcconfig); blank keeps them off.
+        STRAVA_CLIENT_ID: $(STRAVA_CLIENT_ID)
+        STRAVA_CLIENT_SECRET: $(STRAVA_CLIENT_SECRET)
+        STRAVA_REDIRECT_URI: $(STRAVA_REDIRECT_URI)
+        WITHINGS_CLIENT_ID: $(WITHINGS_CLIENT_ID)
+        WITHINGS_CLIENT_SECRET: $(WITHINGS_CLIENT_SECRET)
+        WITHINGS_REDIRECT_URI: $(WITHINGS_REDIRECT_URI)
+        # Registers the noop:// URL scheme so ASWebAuthenticationSession's OAuth redirect
+        # reaches the app instead of bouncing off the OS.
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [noop]
+        # "Open in Aura" from Files, Mail and the share sheet: a Noop backup, and the export files the import
+        # screen reads (Alternate rank, so Aura is offered without claiming those types from other apps).
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Aura backup
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.noopapp.noopbak]
+          - CFBundleTypeName: Health export
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.zip-archive, public.json, public.xml, public.comma-separated-values-text]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: com.noopapp.noopbak
+            UTTypeDescription: Aura backup
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [noopbak]
+    entitlements:
+      path: StrandiOS/Resources/NOOP.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        # Required by HealthKit on iOS 15+ for the observer queries registered by HealthKitBridge.
+        com.apple.developer.healthkit.background-delivery: true
+        com.apple.developer.healthkit.access: []
+        com.apple.security.application-groups:
+          - $(APP_GROUP_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(IOS_BUNDLE_ID)
+        PRODUCT_NAME: "Noop Aura"
+        # Keep the Swift module stable while changing the installed product name. The iOS tests and
+        # downstream source imports predate the installed-product rename and intentionally use this identifier.
+        PRODUCT_MODULE_NAME: NOOP_Staging
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Ship every *.appiconset (not just the primary AppIcon) so the alternate "AppIcon-Navy"
+        # set is compiled into the bundle and is available to UIApplication.setAlternateIconName.
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_EMIT_LOC_STRINGS: YES
+      configs:
+        # Same opt-out as the macOS target: packages optimised in Debug, app code left steppable.
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        # The panel widget views compile into the app for the Debug widget board only.
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: "PanelKit.swift CompanionWidgets.swift SleepWidget.swift TallyWidget.swift StepsWidget.swift VitalsWidget.swift WeightWidget.swift TrainingWidgets.swift GoalWidget.swift FoodWidget.swift WaterWidget.swift StacksWidget.swift SoberWidget.swift LockScores.swift LiftBanner.swift SessionBanner.swift"
+    dependencies:
+      - package: WhoopProtocol
+      - package: WhoopStore
+      - package: StrandAnalytics
+      - package: StrandTraining
+      - package: StrandFitness
+      - package: StrandImport
+      - package: StrandDesign
+      - package: ZIPFoundation
+      - package: PolarProtocol
+      - package: ScaleProtocol
+      - package: AuraPackCrypto
+      - package: Biscuit
+      - framework: Vendor/Nomic/llama.xcframework
+        embed: true
+      - target: NOOPiOSWidgets
+      # Shake to report's Email Aura (4 Nov 2026).
+      - sdk: MessageUI.framework
+      # This fork is signed and installed as an iPhone-only Arctic/Feather build. There is no watchOS
+      # companion to embed — the watch targets were removed with Android; see the iOS-only strip commit.
+
+  NOOPiOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - StrandiOSTests
+      # The app-logic suite, moved here when the macOS app was dropped (2026-11-07).
+      - StrandTests
+    dependencies:
+      - target: NOOPiOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).noop.ios.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Noop Aura.app/Noop Aura"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+  # The lag-week paths (7 Dec 2026), driven on the phone while Instruments records. Drives the installed
+  # app by bundle id, so it has no target app and needs no app build of its own.
+  NOOPiOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - StrandiOSUITests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(IOS_BUNDLE_ID).perf
+
+  # WidgetKit + Live Activity extension — the iOS analogue of the macOS menu-bar
+  # extra. Reads a tiny snapshot the app publishes into the shared App Group.
+  NOOPiOSWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: StrandiOSWidgets
+        excludes:
+          - "Info.plist"
+          - "NOOPWidgets.entitlements"
+      - path: StrandiOSShared
+      # The app's strings, so widgets read in the chosen language rather than always in English.
+      - path: Strand/Resources/Localizable.xcstrings
+        buildPhase: resources
+    # Only finished languages ship: every .lproj outside this list is removed, so iOS offers
+    # only these in Settings › Aura › Language and never shows a half-translated app. Add a language
+    # here once Tools/aura_language_check.py passes for it. AppLanguage.shipped lists the same set.
+    postBuildScripts:
+      - name: Ship finished languages only
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          KEEP=" Base en de es fr it ka pl pt-PT ru zh-Hans zh-Hant "
+          DEST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          # The app's own .lproj and those inside its resource bundles (StrandDesign and others), so a
+          # package can't show its own German inside an English app.
+          find "$DEST" -maxdepth 3 -type d -name '*.lproj' | while read -r d; do
+            l=$(basename "$d" .lproj)
+            case "$KEEP" in *" $l "*) ;; *) rm -rf "$d" ;; esac
+          done
+    info:
+      path: StrandiOSWidgets/Info.plist
+      properties:
+        # U+2800 (blank Braille cell): the Home Screen label under a widget reads as nothing, for a cleaner
+        # look. Not whitespace, so iOS cannot trim it back to a fallback name. The widget
+        # gallery still names each widget through its configurationDisplayName.
+        CFBundleDisplayName: "\u2800"
+        # Version keys MUST live here in the generated-Info.plist properties — NOT hand-edited into the
+        # file — because xcodegen regenerates StrandiOSWidgets/Info.plist on every `xcodegen generate`
+        # (which every release runs for the version bump) and would otherwise rewrite them to its
+        # defaults 1.0 / 1. Inheriting $(MARKETING_VERSION)/$(CURRENT_PROJECT_VERSION) keeps the widget
+        # extension lockstep with the parent app, so iOS stops warning "extension version must match
+        # parent app" (#416). This is the durable fix; the earlier file edit silently reverted.
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        # Mirrors the app target: exposes APP_GROUP_ID to the extension at runtime (WidgetSnapshot.suiteName).
+        AppGroupIdentifier: "$(APP_GROUP_ID)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: StrandiOSWidgets/NOOPWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - $(APP_GROUP_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(IOS_BUNDLE_ID).widgets
+        PRODUCT_NAME: NOOPWidgets
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: StrandDesign
+# Explicit scheme so `xcodebuild -scheme NOOPiOS …` builds the iOS app and runs NOOPiOSTests.
+schemes:
+  NOOPiOS:
+    build:
+      targets:
+        NOOPiOS: all
+    run:
+      config: Debug
+      diagnostics:
+        mainThreadChecker: true
+    test:
+      config: Debug
+      language: en
+      region: US
+      targets:
+        - NOOPiOSTests
+  # Performance paths on a phone: `xcodebuild test -scheme AuraPerf -destination id=<phone>` while Instruments records.
+  # Kept out of NOOPiOS so its test runs never touch the phone.
+  AuraPerf:
+    build:
+      targets:
+        NOOPiOSUITests: [test]
+    test:
+      config: Release
+      targets:
+        - NOOPiOSUITests
+  # Localization screenshots for the translators: LocalizationWalkTests once per language of the test plan, on
+  # a simulator with a Debug Aura installed (the walk uses Debug launch switches).
+  AuraLocalization:
+    build:
+      targets:
+        NOOPiOSUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - NOOPiOSUITests
+      testPlans:
+        - path: TestPlans/AuraLocalization.xctestplan
+          defaultPlan: true

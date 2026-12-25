@@ -1,0 +1,3110 @@
+[
+  {
+    "id" : "km-0.5",
+    "text" : "Half a kilometre."
+  },
+  {
+    "id" : "km-1",
+    "text" : "One kilometre."
+  },
+  {
+    "id" : "km-1.5",
+    "text" : "One and a half kilometres."
+  },
+  {
+    "id" : "km-2",
+    "text" : "Two kilometres."
+  },
+  {
+    "id" : "km-2.5",
+    "text" : "Two and a half kilometres."
+  },
+  {
+    "id" : "km-3",
+    "text" : "Three kilometres."
+  },
+  {
+    "id" : "km-3.5",
+    "text" : "Three and a half kilometres."
+  },
+  {
+    "id" : "km-4",
+    "text" : "Four kilometres."
+  },
+  {
+    "id" : "km-4.5",
+    "text" : "Four and a half kilometres."
+  },
+  {
+    "id" : "km-5",
+    "text" : "Five kilometres."
+  },
+  {
+    "id" : "km-5.5",
+    "text" : "Five and a half kilometres."
+  },
+  {
+    "id" : "km-6",
+    "text" : "Six kilometres."
+  },
+  {
+    "id" : "km-6.5",
+    "text" : "Six and a half kilometres."
+  },
+  {
+    "id" : "km-7",
+    "text" : "Seven kilometres."
+  },
+  {
+    "id" : "km-7.5",
+    "text" : "Seven and a half kilometres."
+  },
+  {
+    "id" : "km-8",
+    "text" : "Eight kilometres."
+  },
+  {
+    "id" : "km-8.5",
+    "text" : "Eight and a half kilometres."
+  },
+  {
+    "id" : "km-9",
+    "text" : "Nine kilometres."
+  },
+  {
+    "id" : "km-9.5",
+    "text" : "Nine and a half kilometres."
+  },
+  {
+    "id" : "km-10",
+    "text" : "Ten kilometres."
+  },
+  {
+    "id" : "km-10.5",
+    "text" : "Ten and a half kilometres."
+  },
+  {
+    "id" : "km-11",
+    "text" : "Eleven kilometres."
+  },
+  {
+    "id" : "km-11.5",
+    "text" : "Eleven and a half kilometres."
+  },
+  {
+    "id" : "km-12",
+    "text" : "Twelve kilometres."
+  },
+  {
+    "id" : "km-12.5",
+    "text" : "Twelve and a half kilometres."
+  },
+  {
+    "id" : "km-13",
+    "text" : "Thirteen kilometres."
+  },
+  {
+    "id" : "km-13.5",
+    "text" : "Thirteen and a half kilometres."
+  },
+  {
+    "id" : "km-14",
+    "text" : "Fourteen kilometres."
+  },
+  {
+    "id" : "km-14.5",
+    "text" : "Fourteen and a half kilometres."
+  },
+  {
+    "id" : "km-15",
+    "text" : "Fifteen kilometres."
+  },
+  {
+    "id" : "km-15.5",
+    "text" : "Fifteen and a half kilometres."
+  },
+  {
+    "id" : "km-16",
+    "text" : "Sixteen kilometres."
+  },
+  {
+    "id" : "km-16.5",
+    "text" : "Sixteen and a half kilometres."
+  },
+  {
+    "id" : "km-17",
+    "text" : "Seventeen kilometres."
+  },
+  {
+    "id" : "km-17.5",
+    "text" : "Seventeen and a half kilometres."
+  },
+  {
+    "id" : "km-18",
+    "text" : "Eighteen kilometres."
+  },
+  {
+    "id" : "km-18.5",
+    "text" : "Eighteen and a half kilometres."
+  },
+  {
+    "id" : "km-19",
+    "text" : "Nineteen kilometres."
+  },
+  {
+    "id" : "km-19.5",
+    "text" : "Nineteen and a half kilometres."
+  },
+  {
+    "id" : "km-20",
+    "text" : "Twenty kilometres."
+  },
+  {
+    "id" : "km-20.5",
+    "text" : "Twenty and a half kilometres."
+  },
+  {
+    "id" : "km-21",
+    "text" : "Twenty-one kilometres."
+  },
+  {
+    "id" : "km-21.5",
+    "text" : "Twenty-one and a half kilometres."
+  },
+  {
+    "id" : "km-22",
+    "text" : "Twenty-two kilometres."
+  },
+  {
+    "id" : "km-22.5",
+    "text" : "Twenty-two and a half kilometres."
+  },
+  {
+    "id" : "km-23",
+    "text" : "Twenty-three kilometres."
+  },
+  {
+    "id" : "km-23.5",
+    "text" : "Twenty-three and a half kilometres."
+  },
+  {
+    "id" : "km-24",
+    "text" : "Twenty-four kilometres."
+  },
+  {
+    "id" : "km-24.5",
+    "text" : "Twenty-four and a half kilometres."
+  },
+  {
+    "id" : "km-25",
+    "text" : "Twenty-five kilometres."
+  },
+  {
+    "id" : "km-25.5",
+    "text" : "Twenty-five and a half kilometres."
+  },
+  {
+    "id" : "km-26",
+    "text" : "Twenty-six kilometres."
+  },
+  {
+    "id" : "km-26.5",
+    "text" : "Twenty-six and a half kilometres."
+  },
+  {
+    "id" : "km-27",
+    "text" : "Twenty-seven kilometres."
+  },
+  {
+    "id" : "km-27.5",
+    "text" : "Twenty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-28",
+    "text" : "Twenty-eight kilometres."
+  },
+  {
+    "id" : "km-28.5",
+    "text" : "Twenty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-29",
+    "text" : "Twenty-nine kilometres."
+  },
+  {
+    "id" : "km-29.5",
+    "text" : "Twenty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-30",
+    "text" : "Thirty kilometres."
+  },
+  {
+    "id" : "km-30.5",
+    "text" : "Thirty and a half kilometres."
+  },
+  {
+    "id" : "km-31",
+    "text" : "Thirty-one kilometres."
+  },
+  {
+    "id" : "km-31.5",
+    "text" : "Thirty-one and a half kilometres."
+  },
+  {
+    "id" : "km-32",
+    "text" : "Thirty-two kilometres."
+  },
+  {
+    "id" : "km-32.5",
+    "text" : "Thirty-two and a half kilometres."
+  },
+  {
+    "id" : "km-33",
+    "text" : "Thirty-three kilometres."
+  },
+  {
+    "id" : "km-33.5",
+    "text" : "Thirty-three and a half kilometres."
+  },
+  {
+    "id" : "km-34",
+    "text" : "Thirty-four kilometres."
+  },
+  {
+    "id" : "km-34.5",
+    "text" : "Thirty-four and a half kilometres."
+  },
+  {
+    "id" : "km-35",
+    "text" : "Thirty-five kilometres."
+  },
+  {
+    "id" : "km-35.5",
+    "text" : "Thirty-five and a half kilometres."
+  },
+  {
+    "id" : "km-36",
+    "text" : "Thirty-six kilometres."
+  },
+  {
+    "id" : "km-36.5",
+    "text" : "Thirty-six and a half kilometres."
+  },
+  {
+    "id" : "km-37",
+    "text" : "Thirty-seven kilometres."
+  },
+  {
+    "id" : "km-37.5",
+    "text" : "Thirty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-38",
+    "text" : "Thirty-eight kilometres."
+  },
+  {
+    "id" : "km-38.5",
+    "text" : "Thirty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-39",
+    "text" : "Thirty-nine kilometres."
+  },
+  {
+    "id" : "km-39.5",
+    "text" : "Thirty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-40",
+    "text" : "Forty kilometres."
+  },
+  {
+    "id" : "km-40.5",
+    "text" : "Forty and a half kilometres."
+  },
+  {
+    "id" : "km-41",
+    "text" : "Forty-one kilometres."
+  },
+  {
+    "id" : "km-41.5",
+    "text" : "Forty-one and a half kilometres."
+  },
+  {
+    "id" : "km-42",
+    "text" : "Forty-two kilometres."
+  },
+  {
+    "id" : "km-42.5",
+    "text" : "Forty-two and a half kilometres."
+  },
+  {
+    "id" : "km-43",
+    "text" : "Forty-three kilometres."
+  },
+  {
+    "id" : "km-43.5",
+    "text" : "Forty-three and a half kilometres."
+  },
+  {
+    "id" : "km-44",
+    "text" : "Forty-four kilometres."
+  },
+  {
+    "id" : "km-44.5",
+    "text" : "Forty-four and a half kilometres."
+  },
+  {
+    "id" : "km-45",
+    "text" : "Forty-five kilometres."
+  },
+  {
+    "id" : "km-45.5",
+    "text" : "Forty-five and a half kilometres."
+  },
+  {
+    "id" : "km-46",
+    "text" : "Forty-six kilometres."
+  },
+  {
+    "id" : "km-46.5",
+    "text" : "Forty-six and a half kilometres."
+  },
+  {
+    "id" : "km-47",
+    "text" : "Forty-seven kilometres."
+  },
+  {
+    "id" : "km-47.5",
+    "text" : "Forty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-48",
+    "text" : "Forty-eight kilometres."
+  },
+  {
+    "id" : "km-48.5",
+    "text" : "Forty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-49",
+    "text" : "Forty-nine kilometres."
+  },
+  {
+    "id" : "km-49.5",
+    "text" : "Forty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-50",
+    "text" : "Fifty kilometres."
+  },
+  {
+    "id" : "km-50.5",
+    "text" : "Fifty and a half kilometres."
+  },
+  {
+    "id" : "km-51",
+    "text" : "Fifty-one kilometres."
+  },
+  {
+    "id" : "km-51.5",
+    "text" : "Fifty-one and a half kilometres."
+  },
+  {
+    "id" : "km-52",
+    "text" : "Fifty-two kilometres."
+  },
+  {
+    "id" : "km-52.5",
+    "text" : "Fifty-two and a half kilometres."
+  },
+  {
+    "id" : "km-53",
+    "text" : "Fifty-three kilometres."
+  },
+  {
+    "id" : "km-53.5",
+    "text" : "Fifty-three and a half kilometres."
+  },
+  {
+    "id" : "km-54",
+    "text" : "Fifty-four kilometres."
+  },
+  {
+    "id" : "km-54.5",
+    "text" : "Fifty-four and a half kilometres."
+  },
+  {
+    "id" : "km-55",
+    "text" : "Fifty-five kilometres."
+  },
+  {
+    "id" : "km-55.5",
+    "text" : "Fifty-five and a half kilometres."
+  },
+  {
+    "id" : "km-56",
+    "text" : "Fifty-six kilometres."
+  },
+  {
+    "id" : "km-56.5",
+    "text" : "Fifty-six and a half kilometres."
+  },
+  {
+    "id" : "km-57",
+    "text" : "Fifty-seven kilometres."
+  },
+  {
+    "id" : "km-57.5",
+    "text" : "Fifty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-58",
+    "text" : "Fifty-eight kilometres."
+  },
+  {
+    "id" : "km-58.5",
+    "text" : "Fifty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-59",
+    "text" : "Fifty-nine kilometres."
+  },
+  {
+    "id" : "km-59.5",
+    "text" : "Fifty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-60",
+    "text" : "Sixty kilometres."
+  },
+  {
+    "id" : "km-60.5",
+    "text" : "Sixty and a half kilometres."
+  },
+  {
+    "id" : "km-61",
+    "text" : "Sixty-one kilometres."
+  },
+  {
+    "id" : "km-61.5",
+    "text" : "Sixty-one and a half kilometres."
+  },
+  {
+    "id" : "km-62",
+    "text" : "Sixty-two kilometres."
+  },
+  {
+    "id" : "km-62.5",
+    "text" : "Sixty-two and a half kilometres."
+  },
+  {
+    "id" : "km-63",
+    "text" : "Sixty-three kilometres."
+  },
+  {
+    "id" : "km-63.5",
+    "text" : "Sixty-three and a half kilometres."
+  },
+  {
+    "id" : "km-64",
+    "text" : "Sixty-four kilometres."
+  },
+  {
+    "id" : "km-64.5",
+    "text" : "Sixty-four and a half kilometres."
+  },
+  {
+    "id" : "km-65",
+    "text" : "Sixty-five kilometres."
+  },
+  {
+    "id" : "km-65.5",
+    "text" : "Sixty-five and a half kilometres."
+  },
+  {
+    "id" : "km-66",
+    "text" : "Sixty-six kilometres."
+  },
+  {
+    "id" : "km-66.5",
+    "text" : "Sixty-six and a half kilometres."
+  },
+  {
+    "id" : "km-67",
+    "text" : "Sixty-seven kilometres."
+  },
+  {
+    "id" : "km-67.5",
+    "text" : "Sixty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-68",
+    "text" : "Sixty-eight kilometres."
+  },
+  {
+    "id" : "km-68.5",
+    "text" : "Sixty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-69",
+    "text" : "Sixty-nine kilometres."
+  },
+  {
+    "id" : "km-69.5",
+    "text" : "Sixty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-70",
+    "text" : "Seventy kilometres."
+  },
+  {
+    "id" : "km-70.5",
+    "text" : "Seventy and a half kilometres."
+  },
+  {
+    "id" : "km-71",
+    "text" : "Seventy-one kilometres."
+  },
+  {
+    "id" : "km-71.5",
+    "text" : "Seventy-one and a half kilometres."
+  },
+  {
+    "id" : "km-72",
+    "text" : "Seventy-two kilometres."
+  },
+  {
+    "id" : "km-72.5",
+    "text" : "Seventy-two and a half kilometres."
+  },
+  {
+    "id" : "km-73",
+    "text" : "Seventy-three kilometres."
+  },
+  {
+    "id" : "km-73.5",
+    "text" : "Seventy-three and a half kilometres."
+  },
+  {
+    "id" : "km-74",
+    "text" : "Seventy-four kilometres."
+  },
+  {
+    "id" : "km-74.5",
+    "text" : "Seventy-four and a half kilometres."
+  },
+  {
+    "id" : "km-75",
+    "text" : "Seventy-five kilometres."
+  },
+  {
+    "id" : "km-75.5",
+    "text" : "Seventy-five and a half kilometres."
+  },
+  {
+    "id" : "km-76",
+    "text" : "Seventy-six kilometres."
+  },
+  {
+    "id" : "km-76.5",
+    "text" : "Seventy-six and a half kilometres."
+  },
+  {
+    "id" : "km-77",
+    "text" : "Seventy-seven kilometres."
+  },
+  {
+    "id" : "km-77.5",
+    "text" : "Seventy-seven and a half kilometres."
+  },
+  {
+    "id" : "km-78",
+    "text" : "Seventy-eight kilometres."
+  },
+  {
+    "id" : "km-78.5",
+    "text" : "Seventy-eight and a half kilometres."
+  },
+  {
+    "id" : "km-79",
+    "text" : "Seventy-nine kilometres."
+  },
+  {
+    "id" : "km-79.5",
+    "text" : "Seventy-nine and a half kilometres."
+  },
+  {
+    "id" : "km-80",
+    "text" : "Eighty kilometres."
+  },
+  {
+    "id" : "km-80.5",
+    "text" : "Eighty and a half kilometres."
+  },
+  {
+    "id" : "km-81",
+    "text" : "Eighty-one kilometres."
+  },
+  {
+    "id" : "km-81.5",
+    "text" : "Eighty-one and a half kilometres."
+  },
+  {
+    "id" : "km-82",
+    "text" : "Eighty-two kilometres."
+  },
+  {
+    "id" : "km-82.5",
+    "text" : "Eighty-two and a half kilometres."
+  },
+  {
+    "id" : "km-83",
+    "text" : "Eighty-three kilometres."
+  },
+  {
+    "id" : "km-83.5",
+    "text" : "Eighty-three and a half kilometres."
+  },
+  {
+    "id" : "km-84",
+    "text" : "Eighty-four kilometres."
+  },
+  {
+    "id" : "km-84.5",
+    "text" : "Eighty-four and a half kilometres."
+  },
+  {
+    "id" : "km-85",
+    "text" : "Eighty-five kilometres."
+  },
+  {
+    "id" : "km-85.5",
+    "text" : "Eighty-five and a half kilometres."
+  },
+  {
+    "id" : "km-86",
+    "text" : "Eighty-six kilometres."
+  },
+  {
+    "id" : "km-86.5",
+    "text" : "Eighty-six and a half kilometres."
+  },
+  {
+    "id" : "km-87",
+    "text" : "Eighty-seven kilometres."
+  },
+  {
+    "id" : "km-87.5",
+    "text" : "Eighty-seven and a half kilometres."
+  },
+  {
+    "id" : "km-88",
+    "text" : "Eighty-eight kilometres."
+  },
+  {
+    "id" : "km-88.5",
+    "text" : "Eighty-eight and a half kilometres."
+  },
+  {
+    "id" : "km-89",
+    "text" : "Eighty-nine kilometres."
+  },
+  {
+    "id" : "km-89.5",
+    "text" : "Eighty-nine and a half kilometres."
+  },
+  {
+    "id" : "km-90",
+    "text" : "Ninety kilometres."
+  },
+  {
+    "id" : "km-90.5",
+    "text" : "Ninety and a half kilometres."
+  },
+  {
+    "id" : "km-91",
+    "text" : "Ninety-one kilometres."
+  },
+  {
+    "id" : "km-91.5",
+    "text" : "Ninety-one and a half kilometres."
+  },
+  {
+    "id" : "km-92",
+    "text" : "Ninety-two kilometres."
+  },
+  {
+    "id" : "km-92.5",
+    "text" : "Ninety-two and a half kilometres."
+  },
+  {
+    "id" : "km-93",
+    "text" : "Ninety-three kilometres."
+  },
+  {
+    "id" : "km-93.5",
+    "text" : "Ninety-three and a half kilometres."
+  },
+  {
+    "id" : "km-94",
+    "text" : "Ninety-four kilometres."
+  },
+  {
+    "id" : "km-94.5",
+    "text" : "Ninety-four and a half kilometres."
+  },
+  {
+    "id" : "km-95",
+    "text" : "Ninety-five kilometres."
+  },
+  {
+    "id" : "km-95.5",
+    "text" : "Ninety-five and a half kilometres."
+  },
+  {
+    "id" : "km-96",
+    "text" : "Ninety-six kilometres."
+  },
+  {
+    "id" : "km-96.5",
+    "text" : "Ninety-six and a half kilometres."
+  },
+  {
+    "id" : "km-97",
+    "text" : "Ninety-seven kilometres."
+  },
+  {
+    "id" : "km-97.5",
+    "text" : "Ninety-seven and a half kilometres."
+  },
+  {
+    "id" : "km-98",
+    "text" : "Ninety-eight kilometres."
+  },
+  {
+    "id" : "km-98.5",
+    "text" : "Ninety-eight and a half kilometres."
+  },
+  {
+    "id" : "km-99",
+    "text" : "Ninety-nine kilometres."
+  },
+  {
+    "id" : "km-99.5",
+    "text" : "Ninety-nine and a half kilometres."
+  },
+  {
+    "id" : "km-100",
+    "text" : "100 kilometres."
+  },
+  {
+    "id" : "mi-0.5",
+    "text" : "Half a mile."
+  },
+  {
+    "id" : "mi-1",
+    "text" : "One mile."
+  },
+  {
+    "id" : "mi-1.5",
+    "text" : "One and a half miles."
+  },
+  {
+    "id" : "mi-2",
+    "text" : "Two miles."
+  },
+  {
+    "id" : "mi-2.5",
+    "text" : "Two and a half miles."
+  },
+  {
+    "id" : "mi-3",
+    "text" : "Three miles."
+  },
+  {
+    "id" : "mi-3.5",
+    "text" : "Three and a half miles."
+  },
+  {
+    "id" : "mi-4",
+    "text" : "Four miles."
+  },
+  {
+    "id" : "mi-4.5",
+    "text" : "Four and a half miles."
+  },
+  {
+    "id" : "mi-5",
+    "text" : "Five miles."
+  },
+  {
+    "id" : "mi-5.5",
+    "text" : "Five and a half miles."
+  },
+  {
+    "id" : "mi-6",
+    "text" : "Six miles."
+  },
+  {
+    "id" : "mi-6.5",
+    "text" : "Six and a half miles."
+  },
+  {
+    "id" : "mi-7",
+    "text" : "Seven miles."
+  },
+  {
+    "id" : "mi-7.5",
+    "text" : "Seven and a half miles."
+  },
+  {
+    "id" : "mi-8",
+    "text" : "Eight miles."
+  },
+  {
+    "id" : "mi-8.5",
+    "text" : "Eight and a half miles."
+  },
+  {
+    "id" : "mi-9",
+    "text" : "Nine miles."
+  },
+  {
+    "id" : "mi-9.5",
+    "text" : "Nine and a half miles."
+  },
+  {
+    "id" : "mi-10",
+    "text" : "Ten miles."
+  },
+  {
+    "id" : "mi-10.5",
+    "text" : "Ten and a half miles."
+  },
+  {
+    "id" : "mi-11",
+    "text" : "Eleven miles."
+  },
+  {
+    "id" : "mi-11.5",
+    "text" : "Eleven and a half miles."
+  },
+  {
+    "id" : "mi-12",
+    "text" : "Twelve miles."
+  },
+  {
+    "id" : "mi-12.5",
+    "text" : "Twelve and a half miles."
+  },
+  {
+    "id" : "mi-13",
+    "text" : "Thirteen miles."
+  },
+  {
+    "id" : "mi-13.5",
+    "text" : "Thirteen and a half miles."
+  },
+  {
+    "id" : "mi-14",
+    "text" : "Fourteen miles."
+  },
+  {
+    "id" : "mi-14.5",
+    "text" : "Fourteen and a half miles."
+  },
+  {
+    "id" : "mi-15",
+    "text" : "Fifteen miles."
+  },
+  {
+    "id" : "mi-15.5",
+    "text" : "Fifteen and a half miles."
+  },
+  {
+    "id" : "mi-16",
+    "text" : "Sixteen miles."
+  },
+  {
+    "id" : "mi-16.5",
+    "text" : "Sixteen and a half miles."
+  },
+  {
+    "id" : "mi-17",
+    "text" : "Seventeen miles."
+  },
+  {
+    "id" : "mi-17.5",
+    "text" : "Seventeen and a half miles."
+  },
+  {
+    "id" : "mi-18",
+    "text" : "Eighteen miles."
+  },
+  {
+    "id" : "mi-18.5",
+    "text" : "Eighteen and a half miles."
+  },
+  {
+    "id" : "mi-19",
+    "text" : "Nineteen miles."
+  },
+  {
+    "id" : "mi-19.5",
+    "text" : "Nineteen and a half miles."
+  },
+  {
+    "id" : "mi-20",
+    "text" : "Twenty miles."
+  },
+  {
+    "id" : "mi-20.5",
+    "text" : "Twenty and a half miles."
+  },
+  {
+    "id" : "mi-21",
+    "text" : "Twenty-one miles."
+  },
+  {
+    "id" : "mi-21.5",
+    "text" : "Twenty-one and a half miles."
+  },
+  {
+    "id" : "mi-22",
+    "text" : "Twenty-two miles."
+  },
+  {
+    "id" : "mi-22.5",
+    "text" : "Twenty-two and a half miles."
+  },
+  {
+    "id" : "mi-23",
+    "text" : "Twenty-three miles."
+  },
+  {
+    "id" : "mi-23.5",
+    "text" : "Twenty-three and a half miles."
+  },
+  {
+    "id" : "mi-24",
+    "text" : "Twenty-four miles."
+  },
+  {
+    "id" : "mi-24.5",
+    "text" : "Twenty-four and a half miles."
+  },
+  {
+    "id" : "mi-25",
+    "text" : "Twenty-five miles."
+  },
+  {
+    "id" : "mi-25.5",
+    "text" : "Twenty-five and a half miles."
+  },
+  {
+    "id" : "mi-26",
+    "text" : "Twenty-six miles."
+  },
+  {
+    "id" : "mi-26.5",
+    "text" : "Twenty-six and a half miles."
+  },
+  {
+    "id" : "mi-27",
+    "text" : "Twenty-seven miles."
+  },
+  {
+    "id" : "mi-27.5",
+    "text" : "Twenty-seven and a half miles."
+  },
+  {
+    "id" : "mi-28",
+    "text" : "Twenty-eight miles."
+  },
+  {
+    "id" : "mi-28.5",
+    "text" : "Twenty-eight and a half miles."
+  },
+  {
+    "id" : "mi-29",
+    "text" : "Twenty-nine miles."
+  },
+  {
+    "id" : "mi-29.5",
+    "text" : "Twenty-nine and a half miles."
+  },
+  {
+    "id" : "mi-30",
+    "text" : "Thirty miles."
+  },
+  {
+    "id" : "mi-30.5",
+    "text" : "Thirty and a half miles."
+  },
+  {
+    "id" : "mi-31",
+    "text" : "Thirty-one miles."
+  },
+  {
+    "id" : "mi-31.5",
+    "text" : "Thirty-one and a half miles."
+  },
+  {
+    "id" : "mi-32",
+    "text" : "Thirty-two miles."
+  },
+  {
+    "id" : "mi-32.5",
+    "text" : "Thirty-two and a half miles."
+  },
+  {
+    "id" : "mi-33",
+    "text" : "Thirty-three miles."
+  },
+  {
+    "id" : "mi-33.5",
+    "text" : "Thirty-three and a half miles."
+  },
+  {
+    "id" : "mi-34",
+    "text" : "Thirty-four miles."
+  },
+  {
+    "id" : "mi-34.5",
+    "text" : "Thirty-four and a half miles."
+  },
+  {
+    "id" : "mi-35",
+    "text" : "Thirty-five miles."
+  },
+  {
+    "id" : "mi-35.5",
+    "text" : "Thirty-five and a half miles."
+  },
+  {
+    "id" : "mi-36",
+    "text" : "Thirty-six miles."
+  },
+  {
+    "id" : "mi-36.5",
+    "text" : "Thirty-six and a half miles."
+  },
+  {
+    "id" : "mi-37",
+    "text" : "Thirty-seven miles."
+  },
+  {
+    "id" : "mi-37.5",
+    "text" : "Thirty-seven and a half miles."
+  },
+  {
+    "id" : "mi-38",
+    "text" : "Thirty-eight miles."
+  },
+  {
+    "id" : "mi-38.5",
+    "text" : "Thirty-eight and a half miles."
+  },
+  {
+    "id" : "mi-39",
+    "text" : "Thirty-nine miles."
+  },
+  {
+    "id" : "mi-39.5",
+    "text" : "Thirty-nine and a half miles."
+  },
+  {
+    "id" : "mi-40",
+    "text" : "Forty miles."
+  },
+  {
+    "id" : "mi-40.5",
+    "text" : "Forty and a half miles."
+  },
+  {
+    "id" : "mi-41",
+    "text" : "Forty-one miles."
+  },
+  {
+    "id" : "mi-41.5",
+    "text" : "Forty-one and a half miles."
+  },
+  {
+    "id" : "mi-42",
+    "text" : "Forty-two miles."
+  },
+  {
+    "id" : "mi-42.5",
+    "text" : "Forty-two and a half miles."
+  },
+  {
+    "id" : "mi-43",
+    "text" : "Forty-three miles."
+  },
+  {
+    "id" : "mi-43.5",
+    "text" : "Forty-three and a half miles."
+  },
+  {
+    "id" : "mi-44",
+    "text" : "Forty-four miles."
+  },
+  {
+    "id" : "mi-44.5",
+    "text" : "Forty-four and a half miles."
+  },
+  {
+    "id" : "mi-45",
+    "text" : "Forty-five miles."
+  },
+  {
+    "id" : "mi-45.5",
+    "text" : "Forty-five and a half miles."
+  },
+  {
+    "id" : "mi-46",
+    "text" : "Forty-six miles."
+  },
+  {
+    "id" : "mi-46.5",
+    "text" : "Forty-six and a half miles."
+  },
+  {
+    "id" : "mi-47",
+    "text" : "Forty-seven miles."
+  },
+  {
+    "id" : "mi-47.5",
+    "text" : "Forty-seven and a half miles."
+  },
+  {
+    "id" : "mi-48",
+    "text" : "Forty-eight miles."
+  },
+  {
+    "id" : "mi-48.5",
+    "text" : "Forty-eight and a half miles."
+  },
+  {
+    "id" : "mi-49",
+    "text" : "Forty-nine miles."
+  },
+  {
+    "id" : "mi-49.5",
+    "text" : "Forty-nine and a half miles."
+  },
+  {
+    "id" : "mi-50",
+    "text" : "Fifty miles."
+  },
+  {
+    "id" : "mi-50.5",
+    "text" : "Fifty and a half miles."
+  },
+  {
+    "id" : "mi-51",
+    "text" : "Fifty-one miles."
+  },
+  {
+    "id" : "mi-51.5",
+    "text" : "Fifty-one and a half miles."
+  },
+  {
+    "id" : "mi-52",
+    "text" : "Fifty-two miles."
+  },
+  {
+    "id" : "mi-52.5",
+    "text" : "Fifty-two and a half miles."
+  },
+  {
+    "id" : "mi-53",
+    "text" : "Fifty-three miles."
+  },
+  {
+    "id" : "mi-53.5",
+    "text" : "Fifty-three and a half miles."
+  },
+  {
+    "id" : "mi-54",
+    "text" : "Fifty-four miles."
+  },
+  {
+    "id" : "mi-54.5",
+    "text" : "Fifty-four and a half miles."
+  },
+  {
+    "id" : "mi-55",
+    "text" : "Fifty-five miles."
+  },
+  {
+    "id" : "mi-55.5",
+    "text" : "Fifty-five and a half miles."
+  },
+  {
+    "id" : "mi-56",
+    "text" : "Fifty-six miles."
+  },
+  {
+    "id" : "mi-56.5",
+    "text" : "Fifty-six and a half miles."
+  },
+  {
+    "id" : "mi-57",
+    "text" : "Fifty-seven miles."
+  },
+  {
+    "id" : "mi-57.5",
+    "text" : "Fifty-seven and a half miles."
+  },
+  {
+    "id" : "mi-58",
+    "text" : "Fifty-eight miles."
+  },
+  {
+    "id" : "mi-58.5",
+    "text" : "Fifty-eight and a half miles."
+  },
+  {
+    "id" : "mi-59",
+    "text" : "Fifty-nine miles."
+  },
+  {
+    "id" : "mi-59.5",
+    "text" : "Fifty-nine and a half miles."
+  },
+  {
+    "id" : "mi-60",
+    "text" : "Sixty miles."
+  },
+  {
+    "id" : "n-1",
+    "text" : "one"
+  },
+  {
+    "id" : "ss-1",
+    "text" : "oh one"
+  },
+  {
+    "id" : "min-1",
+    "text" : "one minute"
+  },
+  {
+    "id" : "sec-1",
+    "text" : "one second"
+  },
+  {
+    "id" : "n-2",
+    "text" : "two"
+  },
+  {
+    "id" : "ss-2",
+    "text" : "oh two"
+  },
+  {
+    "id" : "min-2",
+    "text" : "two minutes"
+  },
+  {
+    "id" : "sec-2",
+    "text" : "two seconds"
+  },
+  {
+    "id" : "n-3",
+    "text" : "three"
+  },
+  {
+    "id" : "ss-3",
+    "text" : "oh three"
+  },
+  {
+    "id" : "min-3",
+    "text" : "three minutes"
+  },
+  {
+    "id" : "sec-3",
+    "text" : "three seconds"
+  },
+  {
+    "id" : "n-4",
+    "text" : "four"
+  },
+  {
+    "id" : "ss-4",
+    "text" : "oh four"
+  },
+  {
+    "id" : "min-4",
+    "text" : "four minutes"
+  },
+  {
+    "id" : "sec-4",
+    "text" : "four seconds"
+  },
+  {
+    "id" : "n-5",
+    "text" : "five"
+  },
+  {
+    "id" : "ss-5",
+    "text" : "oh five"
+  },
+  {
+    "id" : "min-5",
+    "text" : "five minutes"
+  },
+  {
+    "id" : "sec-5",
+    "text" : "five seconds"
+  },
+  {
+    "id" : "n-6",
+    "text" : "six"
+  },
+  {
+    "id" : "ss-6",
+    "text" : "oh six"
+  },
+  {
+    "id" : "min-6",
+    "text" : "six minutes"
+  },
+  {
+    "id" : "sec-6",
+    "text" : "six seconds"
+  },
+  {
+    "id" : "n-7",
+    "text" : "seven"
+  },
+  {
+    "id" : "ss-7",
+    "text" : "oh seven"
+  },
+  {
+    "id" : "min-7",
+    "text" : "seven minutes"
+  },
+  {
+    "id" : "sec-7",
+    "text" : "seven seconds"
+  },
+  {
+    "id" : "n-8",
+    "text" : "eight"
+  },
+  {
+    "id" : "ss-8",
+    "text" : "oh eight"
+  },
+  {
+    "id" : "min-8",
+    "text" : "eight minutes"
+  },
+  {
+    "id" : "sec-8",
+    "text" : "eight seconds"
+  },
+  {
+    "id" : "n-9",
+    "text" : "nine"
+  },
+  {
+    "id" : "ss-9",
+    "text" : "oh nine"
+  },
+  {
+    "id" : "min-9",
+    "text" : "nine minutes"
+  },
+  {
+    "id" : "sec-9",
+    "text" : "nine seconds"
+  },
+  {
+    "id" : "n-10",
+    "text" : "ten"
+  },
+  {
+    "id" : "ss-10",
+    "text" : "ten"
+  },
+  {
+    "id" : "min-10",
+    "text" : "ten minutes"
+  },
+  {
+    "id" : "sec-10",
+    "text" : "ten seconds"
+  },
+  {
+    "id" : "n-11",
+    "text" : "eleven"
+  },
+  {
+    "id" : "ss-11",
+    "text" : "eleven"
+  },
+  {
+    "id" : "min-11",
+    "text" : "eleven minutes"
+  },
+  {
+    "id" : "sec-11",
+    "text" : "eleven seconds"
+  },
+  {
+    "id" : "n-12",
+    "text" : "twelve"
+  },
+  {
+    "id" : "ss-12",
+    "text" : "twelve"
+  },
+  {
+    "id" : "min-12",
+    "text" : "twelve minutes"
+  },
+  {
+    "id" : "sec-12",
+    "text" : "twelve seconds"
+  },
+  {
+    "id" : "n-13",
+    "text" : "thirteen"
+  },
+  {
+    "id" : "ss-13",
+    "text" : "thirteen"
+  },
+  {
+    "id" : "min-13",
+    "text" : "thirteen minutes"
+  },
+  {
+    "id" : "sec-13",
+    "text" : "thirteen seconds"
+  },
+  {
+    "id" : "n-14",
+    "text" : "fourteen"
+  },
+  {
+    "id" : "ss-14",
+    "text" : "fourteen"
+  },
+  {
+    "id" : "min-14",
+    "text" : "fourteen minutes"
+  },
+  {
+    "id" : "sec-14",
+    "text" : "fourteen seconds"
+  },
+  {
+    "id" : "n-15",
+    "text" : "fifteen"
+  },
+  {
+    "id" : "ss-15",
+    "text" : "fifteen"
+  },
+  {
+    "id" : "min-15",
+    "text" : "fifteen minutes"
+  },
+  {
+    "id" : "sec-15",
+    "text" : "fifteen seconds"
+  },
+  {
+    "id" : "n-16",
+    "text" : "sixteen"
+  },
+  {
+    "id" : "ss-16",
+    "text" : "sixteen"
+  },
+  {
+    "id" : "min-16",
+    "text" : "sixteen minutes"
+  },
+  {
+    "id" : "sec-16",
+    "text" : "sixteen seconds"
+  },
+  {
+    "id" : "n-17",
+    "text" : "seventeen"
+  },
+  {
+    "id" : "ss-17",
+    "text" : "seventeen"
+  },
+  {
+    "id" : "min-17",
+    "text" : "seventeen minutes"
+  },
+  {
+    "id" : "sec-17",
+    "text" : "seventeen seconds"
+  },
+  {
+    "id" : "n-18",
+    "text" : "eighteen"
+  },
+  {
+    "id" : "ss-18",
+    "text" : "eighteen"
+  },
+  {
+    "id" : "min-18",
+    "text" : "eighteen minutes"
+  },
+  {
+    "id" : "sec-18",
+    "text" : "eighteen seconds"
+  },
+  {
+    "id" : "n-19",
+    "text" : "nineteen"
+  },
+  {
+    "id" : "ss-19",
+    "text" : "nineteen"
+  },
+  {
+    "id" : "min-19",
+    "text" : "nineteen minutes"
+  },
+  {
+    "id" : "sec-19",
+    "text" : "nineteen seconds"
+  },
+  {
+    "id" : "n-20",
+    "text" : "twenty"
+  },
+  {
+    "id" : "ss-20",
+    "text" : "twenty"
+  },
+  {
+    "id" : "min-20",
+    "text" : "twenty minutes"
+  },
+  {
+    "id" : "sec-20",
+    "text" : "twenty seconds"
+  },
+  {
+    "id" : "n-21",
+    "text" : "twenty-one"
+  },
+  {
+    "id" : "ss-21",
+    "text" : "twenty-one"
+  },
+  {
+    "id" : "min-21",
+    "text" : "twenty-one minutes"
+  },
+  {
+    "id" : "sec-21",
+    "text" : "twenty-one seconds"
+  },
+  {
+    "id" : "n-22",
+    "text" : "twenty-two"
+  },
+  {
+    "id" : "ss-22",
+    "text" : "twenty-two"
+  },
+  {
+    "id" : "min-22",
+    "text" : "twenty-two minutes"
+  },
+  {
+    "id" : "sec-22",
+    "text" : "twenty-two seconds"
+  },
+  {
+    "id" : "n-23",
+    "text" : "twenty-three"
+  },
+  {
+    "id" : "ss-23",
+    "text" : "twenty-three"
+  },
+  {
+    "id" : "min-23",
+    "text" : "twenty-three minutes"
+  },
+  {
+    "id" : "sec-23",
+    "text" : "twenty-three seconds"
+  },
+  {
+    "id" : "n-24",
+    "text" : "twenty-four"
+  },
+  {
+    "id" : "ss-24",
+    "text" : "twenty-four"
+  },
+  {
+    "id" : "min-24",
+    "text" : "twenty-four minutes"
+  },
+  {
+    "id" : "sec-24",
+    "text" : "twenty-four seconds"
+  },
+  {
+    "id" : "n-25",
+    "text" : "twenty-five"
+  },
+  {
+    "id" : "ss-25",
+    "text" : "twenty-five"
+  },
+  {
+    "id" : "min-25",
+    "text" : "twenty-five minutes"
+  },
+  {
+    "id" : "sec-25",
+    "text" : "twenty-five seconds"
+  },
+  {
+    "id" : "n-26",
+    "text" : "twenty-six"
+  },
+  {
+    "id" : "ss-26",
+    "text" : "twenty-six"
+  },
+  {
+    "id" : "min-26",
+    "text" : "twenty-six minutes"
+  },
+  {
+    "id" : "sec-26",
+    "text" : "twenty-six seconds"
+  },
+  {
+    "id" : "n-27",
+    "text" : "twenty-seven"
+  },
+  {
+    "id" : "ss-27",
+    "text" : "twenty-seven"
+  },
+  {
+    "id" : "min-27",
+    "text" : "twenty-seven minutes"
+  },
+  {
+    "id" : "sec-27",
+    "text" : "twenty-seven seconds"
+  },
+  {
+    "id" : "n-28",
+    "text" : "twenty-eight"
+  },
+  {
+    "id" : "ss-28",
+    "text" : "twenty-eight"
+  },
+  {
+    "id" : "min-28",
+    "text" : "twenty-eight minutes"
+  },
+  {
+    "id" : "sec-28",
+    "text" : "twenty-eight seconds"
+  },
+  {
+    "id" : "n-29",
+    "text" : "twenty-nine"
+  },
+  {
+    "id" : "ss-29",
+    "text" : "twenty-nine"
+  },
+  {
+    "id" : "min-29",
+    "text" : "twenty-nine minutes"
+  },
+  {
+    "id" : "sec-29",
+    "text" : "twenty-nine seconds"
+  },
+  {
+    "id" : "n-30",
+    "text" : "thirty"
+  },
+  {
+    "id" : "ss-30",
+    "text" : "thirty"
+  },
+  {
+    "id" : "min-30",
+    "text" : "thirty minutes"
+  },
+  {
+    "id" : "sec-30",
+    "text" : "thirty seconds"
+  },
+  {
+    "id" : "n-31",
+    "text" : "thirty-one"
+  },
+  {
+    "id" : "ss-31",
+    "text" : "thirty-one"
+  },
+  {
+    "id" : "min-31",
+    "text" : "thirty-one minutes"
+  },
+  {
+    "id" : "sec-31",
+    "text" : "thirty-one seconds"
+  },
+  {
+    "id" : "n-32",
+    "text" : "thirty-two"
+  },
+  {
+    "id" : "ss-32",
+    "text" : "thirty-two"
+  },
+  {
+    "id" : "min-32",
+    "text" : "thirty-two minutes"
+  },
+  {
+    "id" : "sec-32",
+    "text" : "thirty-two seconds"
+  },
+  {
+    "id" : "n-33",
+    "text" : "thirty-three"
+  },
+  {
+    "id" : "ss-33",
+    "text" : "thirty-three"
+  },
+  {
+    "id" : "min-33",
+    "text" : "thirty-three minutes"
+  },
+  {
+    "id" : "sec-33",
+    "text" : "thirty-three seconds"
+  },
+  {
+    "id" : "n-34",
+    "text" : "thirty-four"
+  },
+  {
+    "id" : "ss-34",
+    "text" : "thirty-four"
+  },
+  {
+    "id" : "min-34",
+    "text" : "thirty-four minutes"
+  },
+  {
+    "id" : "sec-34",
+    "text" : "thirty-four seconds"
+  },
+  {
+    "id" : "n-35",
+    "text" : "thirty-five"
+  },
+  {
+    "id" : "ss-35",
+    "text" : "thirty-five"
+  },
+  {
+    "id" : "min-35",
+    "text" : "thirty-five minutes"
+  },
+  {
+    "id" : "sec-35",
+    "text" : "thirty-five seconds"
+  },
+  {
+    "id" : "n-36",
+    "text" : "thirty-six"
+  },
+  {
+    "id" : "ss-36",
+    "text" : "thirty-six"
+  },
+  {
+    "id" : "min-36",
+    "text" : "thirty-six minutes"
+  },
+  {
+    "id" : "sec-36",
+    "text" : "thirty-six seconds"
+  },
+  {
+    "id" : "n-37",
+    "text" : "thirty-seven"
+  },
+  {
+    "id" : "ss-37",
+    "text" : "thirty-seven"
+  },
+  {
+    "id" : "min-37",
+    "text" : "thirty-seven minutes"
+  },
+  {
+    "id" : "sec-37",
+    "text" : "thirty-seven seconds"
+  },
+  {
+    "id" : "n-38",
+    "text" : "thirty-eight"
+  },
+  {
+    "id" : "ss-38",
+    "text" : "thirty-eight"
+  },
+  {
+    "id" : "min-38",
+    "text" : "thirty-eight minutes"
+  },
+  {
+    "id" : "sec-38",
+    "text" : "thirty-eight seconds"
+  },
+  {
+    "id" : "n-39",
+    "text" : "thirty-nine"
+  },
+  {
+    "id" : "ss-39",
+    "text" : "thirty-nine"
+  },
+  {
+    "id" : "min-39",
+    "text" : "thirty-nine minutes"
+  },
+  {
+    "id" : "sec-39",
+    "text" : "thirty-nine seconds"
+  },
+  {
+    "id" : "n-40",
+    "text" : "forty"
+  },
+  {
+    "id" : "ss-40",
+    "text" : "forty"
+  },
+  {
+    "id" : "min-40",
+    "text" : "forty minutes"
+  },
+  {
+    "id" : "sec-40",
+    "text" : "forty seconds"
+  },
+  {
+    "id" : "n-41",
+    "text" : "forty-one"
+  },
+  {
+    "id" : "ss-41",
+    "text" : "forty-one"
+  },
+  {
+    "id" : "min-41",
+    "text" : "forty-one minutes"
+  },
+  {
+    "id" : "sec-41",
+    "text" : "forty-one seconds"
+  },
+  {
+    "id" : "n-42",
+    "text" : "forty-two"
+  },
+  {
+    "id" : "ss-42",
+    "text" : "forty-two"
+  },
+  {
+    "id" : "min-42",
+    "text" : "forty-two minutes"
+  },
+  {
+    "id" : "sec-42",
+    "text" : "forty-two seconds"
+  },
+  {
+    "id" : "n-43",
+    "text" : "forty-three"
+  },
+  {
+    "id" : "ss-43",
+    "text" : "forty-three"
+  },
+  {
+    "id" : "min-43",
+    "text" : "forty-three minutes"
+  },
+  {
+    "id" : "sec-43",
+    "text" : "forty-three seconds"
+  },
+  {
+    "id" : "n-44",
+    "text" : "forty-four"
+  },
+  {
+    "id" : "ss-44",
+    "text" : "forty-four"
+  },
+  {
+    "id" : "min-44",
+    "text" : "forty-four minutes"
+  },
+  {
+    "id" : "sec-44",
+    "text" : "forty-four seconds"
+  },
+  {
+    "id" : "n-45",
+    "text" : "forty-five"
+  },
+  {
+    "id" : "ss-45",
+    "text" : "forty-five"
+  },
+  {
+    "id" : "min-45",
+    "text" : "forty-five minutes"
+  },
+  {
+    "id" : "sec-45",
+    "text" : "forty-five seconds"
+  },
+  {
+    "id" : "n-46",
+    "text" : "forty-six"
+  },
+  {
+    "id" : "ss-46",
+    "text" : "forty-six"
+  },
+  {
+    "id" : "min-46",
+    "text" : "forty-six minutes"
+  },
+  {
+    "id" : "sec-46",
+    "text" : "forty-six seconds"
+  },
+  {
+    "id" : "n-47",
+    "text" : "forty-seven"
+  },
+  {
+    "id" : "ss-47",
+    "text" : "forty-seven"
+  },
+  {
+    "id" : "min-47",
+    "text" : "forty-seven minutes"
+  },
+  {
+    "id" : "sec-47",
+    "text" : "forty-seven seconds"
+  },
+  {
+    "id" : "n-48",
+    "text" : "forty-eight"
+  },
+  {
+    "id" : "ss-48",
+    "text" : "forty-eight"
+  },
+  {
+    "id" : "min-48",
+    "text" : "forty-eight minutes"
+  },
+  {
+    "id" : "sec-48",
+    "text" : "forty-eight seconds"
+  },
+  {
+    "id" : "n-49",
+    "text" : "forty-nine"
+  },
+  {
+    "id" : "ss-49",
+    "text" : "forty-nine"
+  },
+  {
+    "id" : "min-49",
+    "text" : "forty-nine minutes"
+  },
+  {
+    "id" : "sec-49",
+    "text" : "forty-nine seconds"
+  },
+  {
+    "id" : "n-50",
+    "text" : "fifty"
+  },
+  {
+    "id" : "ss-50",
+    "text" : "fifty"
+  },
+  {
+    "id" : "min-50",
+    "text" : "fifty minutes"
+  },
+  {
+    "id" : "sec-50",
+    "text" : "fifty seconds"
+  },
+  {
+    "id" : "n-51",
+    "text" : "fifty-one"
+  },
+  {
+    "id" : "ss-51",
+    "text" : "fifty-one"
+  },
+  {
+    "id" : "min-51",
+    "text" : "fifty-one minutes"
+  },
+  {
+    "id" : "sec-51",
+    "text" : "fifty-one seconds"
+  },
+  {
+    "id" : "n-52",
+    "text" : "fifty-two"
+  },
+  {
+    "id" : "ss-52",
+    "text" : "fifty-two"
+  },
+  {
+    "id" : "min-52",
+    "text" : "fifty-two minutes"
+  },
+  {
+    "id" : "sec-52",
+    "text" : "fifty-two seconds"
+  },
+  {
+    "id" : "n-53",
+    "text" : "fifty-three"
+  },
+  {
+    "id" : "ss-53",
+    "text" : "fifty-three"
+  },
+  {
+    "id" : "min-53",
+    "text" : "fifty-three minutes"
+  },
+  {
+    "id" : "sec-53",
+    "text" : "fifty-three seconds"
+  },
+  {
+    "id" : "n-54",
+    "text" : "fifty-four"
+  },
+  {
+    "id" : "ss-54",
+    "text" : "fifty-four"
+  },
+  {
+    "id" : "min-54",
+    "text" : "fifty-four minutes"
+  },
+  {
+    "id" : "sec-54",
+    "text" : "fifty-four seconds"
+  },
+  {
+    "id" : "n-55",
+    "text" : "fifty-five"
+  },
+  {
+    "id" : "ss-55",
+    "text" : "fifty-five"
+  },
+  {
+    "id" : "min-55",
+    "text" : "fifty-five minutes"
+  },
+  {
+    "id" : "sec-55",
+    "text" : "fifty-five seconds"
+  },
+  {
+    "id" : "n-56",
+    "text" : "fifty-six"
+  },
+  {
+    "id" : "ss-56",
+    "text" : "fifty-six"
+  },
+  {
+    "id" : "min-56",
+    "text" : "fifty-six minutes"
+  },
+  {
+    "id" : "sec-56",
+    "text" : "fifty-six seconds"
+  },
+  {
+    "id" : "n-57",
+    "text" : "fifty-seven"
+  },
+  {
+    "id" : "ss-57",
+    "text" : "fifty-seven"
+  },
+  {
+    "id" : "min-57",
+    "text" : "fifty-seven minutes"
+  },
+  {
+    "id" : "sec-57",
+    "text" : "fifty-seven seconds"
+  },
+  {
+    "id" : "n-58",
+    "text" : "fifty-eight"
+  },
+  {
+    "id" : "ss-58",
+    "text" : "fifty-eight"
+  },
+  {
+    "id" : "min-58",
+    "text" : "fifty-eight minutes"
+  },
+  {
+    "id" : "sec-58",
+    "text" : "fifty-eight seconds"
+  },
+  {
+    "id" : "n-59",
+    "text" : "fifty-nine"
+  },
+  {
+    "id" : "ss-59",
+    "text" : "fifty-nine"
+  },
+  {
+    "id" : "min-59",
+    "text" : "fifty-nine minutes"
+  },
+  {
+    "id" : "sec-59",
+    "text" : "fifty-nine seconds"
+  },
+  {
+    "id" : "h-1",
+    "text" : "one hour"
+  },
+  {
+    "id" : "h-2",
+    "text" : "two hours"
+  },
+  {
+    "id" : "h-3",
+    "text" : "three hours"
+  },
+  {
+    "id" : "h-4",
+    "text" : "four hours"
+  },
+  {
+    "id" : "h-5",
+    "text" : "five hours"
+  },
+  {
+    "id" : "h-6",
+    "text" : "six hours"
+  },
+  {
+    "id" : "h-7",
+    "text" : "seven hours"
+  },
+  {
+    "id" : "h-8",
+    "text" : "eight hours"
+  },
+  {
+    "id" : "h-9",
+    "text" : "nine hours"
+  },
+  {
+    "id" : "hr-30",
+    "text" : "thirty."
+  },
+  {
+    "id" : "hr-31",
+    "text" : "thirty-one."
+  },
+  {
+    "id" : "hr-32",
+    "text" : "thirty-two."
+  },
+  {
+    "id" : "hr-33",
+    "text" : "thirty-three."
+  },
+  {
+    "id" : "hr-34",
+    "text" : "thirty-four."
+  },
+  {
+    "id" : "hr-35",
+    "text" : "thirty-five."
+  },
+  {
+    "id" : "hr-36",
+    "text" : "thirty-six."
+  },
+  {
+    "id" : "hr-37",
+    "text" : "thirty-seven."
+  },
+  {
+    "id" : "hr-38",
+    "text" : "thirty-eight."
+  },
+  {
+    "id" : "hr-39",
+    "text" : "thirty-nine."
+  },
+  {
+    "id" : "hr-40",
+    "text" : "forty."
+  },
+  {
+    "id" : "hr-41",
+    "text" : "forty-one."
+  },
+  {
+    "id" : "hr-42",
+    "text" : "forty-two."
+  },
+  {
+    "id" : "hr-43",
+    "text" : "forty-three."
+  },
+  {
+    "id" : "hr-44",
+    "text" : "forty-four."
+  },
+  {
+    "id" : "hr-45",
+    "text" : "forty-five."
+  },
+  {
+    "id" : "hr-46",
+    "text" : "forty-six."
+  },
+  {
+    "id" : "hr-47",
+    "text" : "forty-seven."
+  },
+  {
+    "id" : "hr-48",
+    "text" : "forty-eight."
+  },
+  {
+    "id" : "hr-49",
+    "text" : "forty-nine."
+  },
+  {
+    "id" : "hr-50",
+    "text" : "fifty."
+  },
+  {
+    "id" : "hr-51",
+    "text" : "fifty-one."
+  },
+  {
+    "id" : "hr-52",
+    "text" : "fifty-two."
+  },
+  {
+    "id" : "hr-53",
+    "text" : "fifty-three."
+  },
+  {
+    "id" : "hr-54",
+    "text" : "fifty-four."
+  },
+  {
+    "id" : "hr-55",
+    "text" : "fifty-five."
+  },
+  {
+    "id" : "hr-56",
+    "text" : "fifty-six."
+  },
+  {
+    "id" : "hr-57",
+    "text" : "fifty-seven."
+  },
+  {
+    "id" : "hr-58",
+    "text" : "fifty-eight."
+  },
+  {
+    "id" : "hr-59",
+    "text" : "fifty-nine."
+  },
+  {
+    "id" : "hr-60",
+    "text" : "sixty."
+  },
+  {
+    "id" : "hr-61",
+    "text" : "sixty-one."
+  },
+  {
+    "id" : "hr-62",
+    "text" : "sixty-two."
+  },
+  {
+    "id" : "hr-63",
+    "text" : "sixty-three."
+  },
+  {
+    "id" : "hr-64",
+    "text" : "sixty-four."
+  },
+  {
+    "id" : "hr-65",
+    "text" : "sixty-five."
+  },
+  {
+    "id" : "hr-66",
+    "text" : "sixty-six."
+  },
+  {
+    "id" : "hr-67",
+    "text" : "sixty-seven."
+  },
+  {
+    "id" : "hr-68",
+    "text" : "sixty-eight."
+  },
+  {
+    "id" : "hr-69",
+    "text" : "sixty-nine."
+  },
+  {
+    "id" : "hr-70",
+    "text" : "seventy."
+  },
+  {
+    "id" : "hr-71",
+    "text" : "seventy-one."
+  },
+  {
+    "id" : "hr-72",
+    "text" : "seventy-two."
+  },
+  {
+    "id" : "hr-73",
+    "text" : "seventy-three."
+  },
+  {
+    "id" : "hr-74",
+    "text" : "seventy-four."
+  },
+  {
+    "id" : "hr-75",
+    "text" : "seventy-five."
+  },
+  {
+    "id" : "hr-76",
+    "text" : "seventy-six."
+  },
+  {
+    "id" : "hr-77",
+    "text" : "seventy-seven."
+  },
+  {
+    "id" : "hr-78",
+    "text" : "seventy-eight."
+  },
+  {
+    "id" : "hr-79",
+    "text" : "seventy-nine."
+  },
+  {
+    "id" : "hr-80",
+    "text" : "eighty."
+  },
+  {
+    "id" : "hr-81",
+    "text" : "eighty-one."
+  },
+  {
+    "id" : "hr-82",
+    "text" : "eighty-two."
+  },
+  {
+    "id" : "hr-83",
+    "text" : "eighty-three."
+  },
+  {
+    "id" : "hr-84",
+    "text" : "eighty-four."
+  },
+  {
+    "id" : "hr-85",
+    "text" : "eighty-five."
+  },
+  {
+    "id" : "hr-86",
+    "text" : "eighty-six."
+  },
+  {
+    "id" : "hr-87",
+    "text" : "eighty-seven."
+  },
+  {
+    "id" : "hr-88",
+    "text" : "eighty-eight."
+  },
+  {
+    "id" : "hr-89",
+    "text" : "eighty-nine."
+  },
+  {
+    "id" : "hr-90",
+    "text" : "ninety."
+  },
+  {
+    "id" : "hr-91",
+    "text" : "ninety-one."
+  },
+  {
+    "id" : "hr-92",
+    "text" : "ninety-two."
+  },
+  {
+    "id" : "hr-93",
+    "text" : "ninety-three."
+  },
+  {
+    "id" : "hr-94",
+    "text" : "ninety-four."
+  },
+  {
+    "id" : "hr-95",
+    "text" : "ninety-five."
+  },
+  {
+    "id" : "hr-96",
+    "text" : "ninety-six."
+  },
+  {
+    "id" : "hr-97",
+    "text" : "ninety-seven."
+  },
+  {
+    "id" : "hr-98",
+    "text" : "ninety-eight."
+  },
+  {
+    "id" : "hr-99",
+    "text" : "ninety-nine."
+  },
+  {
+    "id" : "hr-100",
+    "text" : "one hundred."
+  },
+  {
+    "id" : "hr-101",
+    "text" : "one oh one."
+  },
+  {
+    "id" : "hr-102",
+    "text" : "one oh two."
+  },
+  {
+    "id" : "hr-103",
+    "text" : "one oh three."
+  },
+  {
+    "id" : "hr-104",
+    "text" : "one oh four."
+  },
+  {
+    "id" : "hr-105",
+    "text" : "one oh five."
+  },
+  {
+    "id" : "hr-106",
+    "text" : "one oh six."
+  },
+  {
+    "id" : "hr-107",
+    "text" : "one oh seven."
+  },
+  {
+    "id" : "hr-108",
+    "text" : "one oh eight."
+  },
+  {
+    "id" : "hr-109",
+    "text" : "one oh nine."
+  },
+  {
+    "id" : "hr-110",
+    "text" : "one ten."
+  },
+  {
+    "id" : "hr-111",
+    "text" : "one eleven."
+  },
+  {
+    "id" : "hr-112",
+    "text" : "one twelve."
+  },
+  {
+    "id" : "hr-113",
+    "text" : "one thirteen."
+  },
+  {
+    "id" : "hr-114",
+    "text" : "one fourteen."
+  },
+  {
+    "id" : "hr-115",
+    "text" : "one fifteen."
+  },
+  {
+    "id" : "hr-116",
+    "text" : "one sixteen."
+  },
+  {
+    "id" : "hr-117",
+    "text" : "one seventeen."
+  },
+  {
+    "id" : "hr-118",
+    "text" : "one eighteen."
+  },
+  {
+    "id" : "hr-119",
+    "text" : "one nineteen."
+  },
+  {
+    "id" : "hr-120",
+    "text" : "one twenty."
+  },
+  {
+    "id" : "hr-121",
+    "text" : "one twenty-one."
+  },
+  {
+    "id" : "hr-122",
+    "text" : "one twenty-two."
+  },
+  {
+    "id" : "hr-123",
+    "text" : "one twenty-three."
+  },
+  {
+    "id" : "hr-124",
+    "text" : "one twenty-four."
+  },
+  {
+    "id" : "hr-125",
+    "text" : "one twenty-five."
+  },
+  {
+    "id" : "hr-126",
+    "text" : "one twenty-six."
+  },
+  {
+    "id" : "hr-127",
+    "text" : "one twenty-seven."
+  },
+  {
+    "id" : "hr-128",
+    "text" : "one twenty-eight."
+  },
+  {
+    "id" : "hr-129",
+    "text" : "one twenty-nine."
+  },
+  {
+    "id" : "hr-130",
+    "text" : "one thirty."
+  },
+  {
+    "id" : "hr-131",
+    "text" : "one thirty-one."
+  },
+  {
+    "id" : "hr-132",
+    "text" : "one thirty-two."
+  },
+  {
+    "id" : "hr-133",
+    "text" : "one thirty-three."
+  },
+  {
+    "id" : "hr-134",
+    "text" : "one thirty-four."
+  },
+  {
+    "id" : "hr-135",
+    "text" : "one thirty-five."
+  },
+  {
+    "id" : "hr-136",
+    "text" : "one thirty-six."
+  },
+  {
+    "id" : "hr-137",
+    "text" : "one thirty-seven."
+  },
+  {
+    "id" : "hr-138",
+    "text" : "one thirty-eight."
+  },
+  {
+    "id" : "hr-139",
+    "text" : "one thirty-nine."
+  },
+  {
+    "id" : "hr-140",
+    "text" : "one forty."
+  },
+  {
+    "id" : "hr-141",
+    "text" : "one forty-one."
+  },
+  {
+    "id" : "hr-142",
+    "text" : "one forty-two."
+  },
+  {
+    "id" : "hr-143",
+    "text" : "one forty-three."
+  },
+  {
+    "id" : "hr-144",
+    "text" : "one forty-four."
+  },
+  {
+    "id" : "hr-145",
+    "text" : "one forty-five."
+  },
+  {
+    "id" : "hr-146",
+    "text" : "one forty-six."
+  },
+  {
+    "id" : "hr-147",
+    "text" : "one forty-seven."
+  },
+  {
+    "id" : "hr-148",
+    "text" : "one forty-eight."
+  },
+  {
+    "id" : "hr-149",
+    "text" : "one forty-nine."
+  },
+  {
+    "id" : "hr-150",
+    "text" : "one fifty."
+  },
+  {
+    "id" : "hr-151",
+    "text" : "one fifty-one."
+  },
+  {
+    "id" : "hr-152",
+    "text" : "one fifty-two."
+  },
+  {
+    "id" : "hr-153",
+    "text" : "one fifty-three."
+  },
+  {
+    "id" : "hr-154",
+    "text" : "one fifty-four."
+  },
+  {
+    "id" : "hr-155",
+    "text" : "one fifty-five."
+  },
+  {
+    "id" : "hr-156",
+    "text" : "one fifty-six."
+  },
+  {
+    "id" : "hr-157",
+    "text" : "one fifty-seven."
+  },
+  {
+    "id" : "hr-158",
+    "text" : "one fifty-eight."
+  },
+  {
+    "id" : "hr-159",
+    "text" : "one fifty-nine."
+  },
+  {
+    "id" : "hr-160",
+    "text" : "one sixty."
+  },
+  {
+    "id" : "hr-161",
+    "text" : "one sixty-one."
+  },
+  {
+    "id" : "hr-162",
+    "text" : "one sixty-two."
+  },
+  {
+    "id" : "hr-163",
+    "text" : "one sixty-three."
+  },
+  {
+    "id" : "hr-164",
+    "text" : "one sixty-four."
+  },
+  {
+    "id" : "hr-165",
+    "text" : "one sixty-five."
+  },
+  {
+    "id" : "hr-166",
+    "text" : "one sixty-six."
+  },
+  {
+    "id" : "hr-167",
+    "text" : "one sixty-seven."
+  },
+  {
+    "id" : "hr-168",
+    "text" : "one sixty-eight."
+  },
+  {
+    "id" : "hr-169",
+    "text" : "one sixty-nine."
+  },
+  {
+    "id" : "hr-170",
+    "text" : "one seventy."
+  },
+  {
+    "id" : "hr-171",
+    "text" : "one seventy-one."
+  },
+  {
+    "id" : "hr-172",
+    "text" : "one seventy-two."
+  },
+  {
+    "id" : "hr-173",
+    "text" : "one seventy-three."
+  },
+  {
+    "id" : "hr-174",
+    "text" : "one seventy-four."
+  },
+  {
+    "id" : "hr-175",
+    "text" : "one seventy-five."
+  },
+  {
+    "id" : "hr-176",
+    "text" : "one seventy-six."
+  },
+  {
+    "id" : "hr-177",
+    "text" : "one seventy-seven."
+  },
+  {
+    "id" : "hr-178",
+    "text" : "one seventy-eight."
+  },
+  {
+    "id" : "hr-179",
+    "text" : "one seventy-nine."
+  },
+  {
+    "id" : "hr-180",
+    "text" : "one eighty."
+  },
+  {
+    "id" : "hr-181",
+    "text" : "one eighty-one."
+  },
+  {
+    "id" : "hr-182",
+    "text" : "one eighty-two."
+  },
+  {
+    "id" : "hr-183",
+    "text" : "one eighty-three."
+  },
+  {
+    "id" : "hr-184",
+    "text" : "one eighty-four."
+  },
+  {
+    "id" : "hr-185",
+    "text" : "one eighty-five."
+  },
+  {
+    "id" : "hr-186",
+    "text" : "one eighty-six."
+  },
+  {
+    "id" : "hr-187",
+    "text" : "one eighty-seven."
+  },
+  {
+    "id" : "hr-188",
+    "text" : "one eighty-eight."
+  },
+  {
+    "id" : "hr-189",
+    "text" : "one eighty-nine."
+  },
+  {
+    "id" : "hr-190",
+    "text" : "one ninety."
+  },
+  {
+    "id" : "hr-191",
+    "text" : "one ninety-one."
+  },
+  {
+    "id" : "hr-192",
+    "text" : "one ninety-two."
+  },
+  {
+    "id" : "hr-193",
+    "text" : "one ninety-three."
+  },
+  {
+    "id" : "hr-194",
+    "text" : "one ninety-four."
+  },
+  {
+    "id" : "hr-195",
+    "text" : "one ninety-five."
+  },
+  {
+    "id" : "hr-196",
+    "text" : "one ninety-six."
+  },
+  {
+    "id" : "hr-197",
+    "text" : "one ninety-seven."
+  },
+  {
+    "id" : "hr-198",
+    "text" : "one ninety-eight."
+  },
+  {
+    "id" : "hr-199",
+    "text" : "one ninety-nine."
+  },
+  {
+    "id" : "hr-200",
+    "text" : "two hundred."
+  },
+  {
+    "id" : "hr-201",
+    "text" : "two oh one."
+  },
+  {
+    "id" : "hr-202",
+    "text" : "two oh two."
+  },
+  {
+    "id" : "hr-203",
+    "text" : "two oh three."
+  },
+  {
+    "id" : "hr-204",
+    "text" : "two oh four."
+  },
+  {
+    "id" : "hr-205",
+    "text" : "two oh five."
+  },
+  {
+    "id" : "hr-206",
+    "text" : "two oh six."
+  },
+  {
+    "id" : "hr-207",
+    "text" : "two oh seven."
+  },
+  {
+    "id" : "hr-208",
+    "text" : "two oh eight."
+  },
+  {
+    "id" : "hr-209",
+    "text" : "two oh nine."
+  },
+  {
+    "id" : "hr-210",
+    "text" : "two ten."
+  },
+  {
+    "id" : "hr-211",
+    "text" : "two eleven."
+  },
+  {
+    "id" : "hr-212",
+    "text" : "two twelve."
+  },
+  {
+    "id" : "hr-213",
+    "text" : "two thirteen."
+  },
+  {
+    "id" : "hr-214",
+    "text" : "two fourteen."
+  },
+  {
+    "id" : "hr-215",
+    "text" : "two fifteen."
+  },
+  {
+    "id" : "hr-216",
+    "text" : "two sixteen."
+  },
+  {
+    "id" : "hr-217",
+    "text" : "two seventeen."
+  },
+  {
+    "id" : "hr-218",
+    "text" : "two eighteen."
+  },
+  {
+    "id" : "hr-219",
+    "text" : "two nineteen."
+  },
+  {
+    "id" : "hr-220",
+    "text" : "two twenty."
+  },
+  {
+    "id" : "hr-221",
+    "text" : "two twenty-one."
+  },
+  {
+    "id" : "hr-222",
+    "text" : "two twenty-two."
+  },
+  {
+    "id" : "hr-223",
+    "text" : "two twenty-three."
+  },
+  {
+    "id" : "hr-224",
+    "text" : "two twenty-four."
+  },
+  {
+    "id" : "hr-225",
+    "text" : "two twenty-five."
+  },
+  {
+    "id" : "hr-226",
+    "text" : "two twenty-six."
+  },
+  {
+    "id" : "hr-227",
+    "text" : "two twenty-seven."
+  },
+  {
+    "id" : "hr-228",
+    "text" : "two twenty-eight."
+  },
+  {
+    "id" : "hr-229",
+    "text" : "two twenty-nine."
+  },
+  {
+    "id" : "hr-230",
+    "text" : "two thirty."
+  },
+  {
+    "id" : "w-time",
+    "text" : "Time,"
+  },
+  {
+    "id" : "w-pace",
+    "text" : "Pace,"
+  },
+  {
+    "id" : "w-per-km",
+    "text" : "per kilometre."
+  },
+  {
+    "id" : "w-per-mile",
+    "text" : "per mile."
+  },
+  {
+    "id" : "w-hr",
+    "text" : "Heart rate,"
+  },
+  {
+    "id" : "w-paused",
+    "text" : "Paused."
+  },
+  {
+    "id" : "w-resuming",
+    "text" : "Resuming."
+  },
+  {
+    "id" : "w-off-route",
+    "text" : "You're off the route."
+  },
+  {
+    "id" : "w-back-on-route",
+    "text" : "Back on route."
+  },
+  {
+    "id" : "w-new-way-offer",
+    "text" : "Want a new way to the finish? Tap New way."
+  },
+  {
+    "id" : "w-new-way",
+    "text" : "New way to the finish."
+  }
+]

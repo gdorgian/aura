@@ -1,0 +1,55 @@
+# Never-ending animations inside Aura pages, per file (see PageLoopCensusTests).
+# count path  reason for a count raised after 2 Dec 2026
+1 StrandiOS/NoopUI/Acts/NoopAct6Ages.swift
+1 StrandiOS/NoopUI/Acts/NoopAuraOrb.swift
+1 StrandiOS/NoopUI/Acts/NoopDailyRhythmScreen.swift
+1 StrandiOS/NoopUI/Acts/NoopEcgReadings.swift
+2 StrandiOS/NoopUI/Acts/NoopHeroFamilies.swift
+6 StrandiOS/NoopUI/Acts/NoopHeroes.swift
+1 StrandiOS/NoopUI/Acts/NoopRestDetailSlots.swift
+6 StrandiOS/NoopUI/Acts/NoopRestSlots.swift
+4 StrandiOS/NoopUI/Acts/NoopRings.swift
+2 StrandiOS/NoopUI/Acts/NoopScorePages.swift
+4 StrandiOS/NoopUI/Acts/NoopTodaySlots.swift
+1 StrandiOS/NoopUI/Acts/NoopTodayTileSheets.swift the breathing sheet's preview; was a timed loop, now capped at 60 a second (25 Dec 2026)
+4 StrandiOS/NoopUI/Breathe/BreatheScreens.swift
+1 StrandiOS/NoopUI/Companion/NoopBiscuit.swift Biscuit's breath asleep; was a timed loop, now capped at 60 a second (25 Dec 2026)
+1 StrandiOS/NoopUI/Companion/NoopBiscuitMotion.swift Biscuit's moves about the bar, 30 a second; the clock stands only for the second or two a move takes (25 Dec 2026)
+1 StrandiOS/NoopUI/Data/DataScreen.swift
+1 StrandiOS/NoopUI/Fitness/NoopFitnessCardioLive.swift
+1 StrandiOS/NoopUI/Fitness/NoopHevyScreen.swift
+2 StrandiOS/NoopUI/Fitness/NoopMeasureNow.swift
+3 StrandiOS/NoopUI/Glow/NoopGlowHeaders.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+2 StrandiOS/NoopUI/Glow/NoopGlowPages.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+1 StrandiOS/NoopUI/Goals/NoopGoalsParts.swift the flame's breath, for 10.8 s; was a timed loop, now capped at 60 a second (25 Dec 2026)
+1 StrandiOS/NoopUI/Goals/NoopTierFlame.swift
+1 StrandiOS/NoopUI/Labs/LabsHome.swift
+1 StrandiOS/NoopUI/Labs/LabsReview.swift
+1 StrandiOS/NoopUI/Lift/LiftBar.swift
+1 StrandiOS/NoopUI/Logging/NoopTallyStrip.swift
+1 StrandiOS/NoopUI/Neon/NoopNeonHeaders.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+1 StrandiOS/NoopUI/Neon/NoopNeonTrends.swift the heart sheet's beating figure, hosted in NoopOwnGraph (25 Dec 2026)
+2 StrandiOS/NoopUI/NoopDesign.swift
+1 StrandiOS/NoopUI/NoopEndless.swift the clock behind `noopEndless`, counted where it is used
+1 StrandiOS/NoopUI/NoopHelixHero.swift
+1 StrandiOS/NoopUI/NoopOnboarding.swift
+5 StrandiOS/NoopUI/NoopOnboardingScenes.swift
+1 StrandiOS/NoopUI/NoopPageLayout.swift
+1 StrandiOS/NoopUI/NoopPageTemplate.swift
+1 StrandiOS/NoopUI/NoopPermissionPrimer.swift
+1 StrandiOS/NoopUI/NoopSystem.swift
+3 StrandiOS/NoopUI/Nutrition/NoopNutritionHeader.swift
+1 StrandiOS/NoopUI/Nutrition/NoopNutritionMockups.swift
+3 StrandiOS/NoopUI/Nutrition/NoopWaterCup.swift
+2 StrandiOS/NoopUI/Nutrition/NoopWaterPage.swift
+1 StrandiOS/NoopUI/Outline/NoopOutlineParts.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+1 StrandiOS/NoopUI/Settings/SettingsPairing.swift
+1 StrandiOS/NoopUI/Sober/NoopSoberUrge.swift the breathing circle: the only motion of a full screen the wearer opens, 30 fps, gone when it closes
+2 StrandiOS/NoopUI/Support/NoopSupportPrompt.swift
+2 StrandiOS/NoopUI/Svea/SveaCoach.swift
+1 StrandiOS/NoopUI/Svea/SveaComponents.swift
+1 StrandiOS/NoopUI/ThemeKit/NoopKitParts.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+1 StrandiOS/NoopUI/ThemeKit/NoopKitVessel.swift only its draw-in: the clock stops for good after 1.5 s (`continuous: false`)
+1 StrandiOS/NoopUI/Today/NoopSkyClouds.swift hosted in NoopOwnGraph by NoopWeatherSky (5 Dec 2026)
+1 StrandiOS/NoopUI/Today/TodayCards.swift
+1 StrandiOS/NoopUI/Today/TodayOrb.swift

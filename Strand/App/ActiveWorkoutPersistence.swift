@@ -1,0 +1,189 @@
+import Foundation
+import StrandAnalytics
+import WhoopProtocol
+import WhoopStore
+
+/// Durable persistence for an in-flight, manually-started workout (#529).
+///
+/// A manual workout used to live ONLY in `AppModel.activeWorkout` (in memory), so if iOS killed the app
+/// mid-session — a backgrounded phone under memory pressure — the whole session was lost and could never
+/// be ended + saved. (That parenthetical used to say Apple has no GPS-route session like Android's
+/// `GpsSession`, which stopped being true when `GpsWorkoutRecorder` arrived: a distance workout here
+/// records a route too, and its fixes are banked by `ActiveRouteStore` rather than by this snapshot,
+/// which stays the cheap write it was built as.) This is the Apple analogue of Android's
+/// `ActiveWorkoutStore`/`ActiveWorkoutPersistence`: a tiny `Codable` snapshot (start time, sport, the
+/// accumulated HR samples + running stats) is written to `UserDefaults` on start, pause, resume, goal and
+/// background, and at most every `sampleSaveInterval` while samples arrive, and read back on launch so an
+/// interrupted session can still be ended and saved.
+///
+/// On-device only; mirrors the existing `moments` / `sleepMarks` `UserDefaults` persistence in `AppModel`.
+/// The encode/decode is pure (no `UserDefaults` dependency on the codec itself) so the persist/rehydrate
+/// round-trip is unit-testable — `store(into:)` / `load(from:)` just thread a `UserDefaults` through it.
+enum ActiveWorkoutPersistence {
+
+    /// The durable shape of an in-flight manual workout. A small, self-contained `Codable` value — the
+    /// minimum needed to rebuild `AppModel.ActiveWorkout` on relaunch and still End + save it.
+    struct Snapshot: Codable, Equatable {
+        /// Workout start, as unix seconds (stable across encodings; `AppModel` maps to/from `Date`).
+        var startSec: Int
+        var sport: String
+        var samples: [HRSample]
+        var avgHr: Int
+        var peakHr: Int
+        var liveStrain: Double
+        /// The chosen coaching zone belongs to this session, not the most recent picker state.
+        /// Optional so snapshots written before this field existed still decode.
+        var targetZone: Int? = nil
+        var pausedAtSec: Int? = nil
+        var pausedDurationSec: Int? = nil
+        /// What the session is aiming for, when the wearer set a goal. Optional, so older snapshots decode.
+        var goal: CardioGoal? = nil
+        var goalReached: Bool? = nil
+        /// The band the session is guarded with. Optional, so older snapshots decode.
+        var recoveryBand: RecoveryBand? = nil
+    }
+
+    /// The single `UserDefaults` key (JSON-encoded `Snapshot`). Namespaced like `moments`/`sleepMarks`.
+    static let defaultsKey = "noop.activeWorkout"
+
+    /// Its own store: the snapshot grows to ~100 KB in an hour, and a write to `UserDefaults.standard` redraws
+    /// every view holding `@AppStorage` (9 Dec 2026). A snapshot saved by an older build moves over on first use.
+    static let snapshotStore = UserDefaults.bookkeeping(moving: [defaultsKey])
+
+    /// Longest stretch of live samples a kill may lose. Rewriting the whole snapshot every second was 3,600
+    /// writes of a growing blob an hour (9 Dec 2026); start, pause, resume, goal and background still save at once.
+    static let sampleSaveInterval = 30
+
+    /// Whether a new sample should rewrite the snapshot: none saved yet, 30 s since the last save, or a clock
+    /// that went back (otherwise saves would stop until it caught up).
+    static func isSampleSaveDue(lastSavedSec: Int?, nowSec: Int) -> Bool {
+        guard let lastSavedSec else { return true }
+        return nowSec - lastSavedSec >= sampleSaveInterval || nowSec < lastSavedSec
+    }
+
+    /// Encode a snapshot to JSON `Data`. Returns nil only if encoding somehow fails (never expected for
+    /// this all-value shape) so the caller can no-op rather than write garbage.
+    static func encode(_ snapshot: Snapshot) -> Data? {
+        try? JSONEncoder().encode(snapshot)
+    }
+
+    /// Decode a snapshot from JSON `Data`, bound-checking the untrusted persisted values. Returns nil for
+    /// nil/garbage/empty input or an implausible start time, so a corrupt write is treated as "no
+    /// in-flight session" rather than reviving a broken card.
+    static func decode(_ data: Data?) -> Snapshot? {
+        guard let data, !data.isEmpty,
+              let raw = try? JSONDecoder().decode(Snapshot.self, from: data) else { return nil }
+        guard raw.startSec > 0 else { return nil }
+        // Drop any out-of-range persisted HR samples (a real bpm + a positive ts only) — never trust the
+        // blob to be clean. Parity with the Android decoder's 1...300 bpm / ts > 0 gate.
+        let samples = raw.samples.filter { $0.ts > 0 && (1...300).contains($0.bpm) }
+        return Snapshot(
+            startSec: raw.startSec,
+            sport: raw.sport,
+            samples: samples,
+            avgHr: max(0, raw.avgHr),
+            peakHr: max(0, raw.peakHr),
+            liveStrain: raw.liveStrain.isFinite ? max(0, raw.liveStrain) : 0,
+            targetZone: raw.targetZone.flatMap { (1...5).contains($0) ? $0 : nil },
+            pausedAtSec: raw.pausedAtSec.flatMap { $0 > 0 ? $0 : nil },
+            pausedDurationSec: raw.pausedDurationSec.map { max(0, $0) },
+            goal: raw.goal.flatMap { $0.isValid ? $0 : nil },
+            goalReached: raw.goalReached,
+            recoveryBand: raw.recoveryBand.flatMap { $0.isValid ? $0 : nil }
+        )
+    }
+
+    /// Persist (overwrite) the snapshot.
+    static func store(_ snapshot: Snapshot, into defaults: UserDefaults = ActiveWorkoutPersistence.snapshotStore) {
+        guard let data = encode(snapshot) else { return }
+        defaults.set(data, forKey: defaultsKey)
+    }
+
+    /// Read back the persisted snapshot, or nil if none is stored (or it was corrupt).
+    static func load(from defaults: UserDefaults = ActiveWorkoutPersistence.snapshotStore) -> Snapshot? {
+        decode(defaults.data(forKey: defaultsKey))
+    }
+
+    /// Clear the snapshot — called the instant a session ends (saved or discarded).
+    static func clear(from defaults: UserDefaults = ActiveWorkoutPersistence.snapshotStore) {
+        defaults.removeObject(forKey: defaultsKey)
+    }
+}
+
+/// Last per-session target selection. `nil` is deliberately the fresh-install default, so adding the
+/// coach never makes an existing workout start buzzing without an explicit choice.
+enum ZoneTrainingPrefs {
+    static let lastTargetZoneKey = "zoneTraining.lastTargetZone"
+
+    static func lastTargetZone(_ defaults: UserDefaults = .standard) -> Int? {
+        guard let value = defaults.object(forKey: lastTargetZoneKey) as? Int,
+              (1...5).contains(value) else { return nil }
+        return value
+    }
+
+    static func setLastTargetZone(_ zone: Int?, _ defaults: UserDefaults = .standard) {
+        if let zone, (1...5).contains(zone) {
+            defaults.set(zone, forKey: lastTargetZoneKey)
+        } else {
+            defaults.removeObject(forKey: lastTargetZoneKey)
+        }
+    }
+}
+
+/// Finished sessions whose database write has not been confirmed yet.
+///
+/// `endWorkout` clears the in-flight snapshot the moment a session ends (a relaunch must not revive a
+/// finished session as running, #529), then writes the row asynchronously. That write was `try?` with
+/// nothing behind it, so a failed write lost the session outright. The row now waits here until the
+/// store confirms it, and anything still waiting is written again on the next launch.
+enum PendingWorkoutSaves {
+    static let defaultsKey = "noop.pendingWorkoutSaves"
+
+    static func all(in defaults: UserDefaults = .standard) -> [WorkoutRow] {
+        guard let data = defaults.data(forKey: defaultsKey),
+              let rows = try? JSONDecoder().decode([WorkoutRow].self, from: data) else { return [] }
+        return rows
+    }
+
+    static func add(_ row: WorkoutRow, to defaults: UserDefaults = .standard) {
+        var rows = all(in: defaults).filter { !same($0, row) }
+        rows.append(row)
+        write(rows, to: defaults)
+    }
+
+    static func remove(_ row: WorkoutRow, from defaults: UserDefaults = .standard) {
+        write(all(in: defaults).filter { !same($0, row) }, to: defaults)
+    }
+
+    /// A session is identified by when it started and what it was; the upsert keys it the same way.
+    private static func same(_ a: WorkoutRow, _ b: WorkoutRow) -> Bool {
+        a.startTs == b.startTs && a.sport == b.sport
+    }
+
+    private static func write(_ rows: [WorkoutRow], to defaults: UserDefaults) {
+        if rows.isEmpty { defaults.removeObject(forKey: defaultsKey); return }
+        if let data = try? JSONEncoder().encode(rows) { defaults.set(data, forKey: defaultsKey) }
+    }
+}
+
+/// A cardio session's goal: a length of time or a distance. A heart-rate zone is a separate choice
+/// (`targetZone`), because it is a way of training rather than a finish line, and the two combine.
+enum CardioGoal: Codable, Equatable, Hashable {
+    case time(seconds: Int)
+    case distance(meters: Double)
+
+    var isValid: Bool {
+        switch self {
+        case .time(let s): (60...86_400).contains(s)
+        case .distance(let m): m.isFinite && (100...500_000).contains(m)
+        }
+    }
+
+    /// 0…1 of the way there.
+    func progress(elapsedSeconds: Double, meters: Double) -> Double {
+        switch self {
+        case .time(let s): min(1, max(0, elapsedSeconds / Double(s)))
+        case .distance(let m): min(1, max(0, meters / m))
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "tissues.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

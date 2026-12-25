@@ -1,0 +1,58 @@
+{
+  "configurations" : [
+    {
+      "id" : "88553356-50FC-40A4-A9C1-64120D7FE2D9",
+      "name" : "English",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "AURA_L10N_LANGUAGE",
+            "value" : "en"
+          },
+          {
+            "key" : "AURA_L10N_REGION",
+            "value" : "US"
+          }
+        ],
+        "language" : "en",
+        "region" : "US"
+      }
+    },
+    {
+      "id" : "589B52A1-E809-4EEF-B6B4-25029C4D4998",
+      "name" : "Russian",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "AURA_L10N_LANGUAGE",
+            "value" : "ru"
+          },
+          {
+            "key" : "AURA_L10N_REGION",
+            "value" : "RU"
+          }
+        ],
+        "language" : "ru",
+        "region" : "RU"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "areLocalizationScreenshotsEnabled" : true,
+    "codeCoverage" : false,
+    "preferredScreenCaptureFormat" : "screenshots"
+  },
+  "testTargets" : [
+    {
+      "selectedTests" : [
+        "LocalizationWalkTests\/testWalk()"
+      ],
+      "target" : {
+        "containerPath" : "container:Strand.xcodeproj",
+        "identifier" : "46B6590E603CF46C935D58FB",
+        "name" : "NOOPiOSUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

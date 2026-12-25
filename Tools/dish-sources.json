@@ -1,0 +1,95 @@
+{
+ "about": "Greek dishes for Aura's food search, each with a published nutrient value for that dish: USDA FNDDS 2021-2023 (public domain), UK CoFID 2021 (Open Government Licence v3.0) or ANSES-CIQUAL 2020 (CC BY 4.0, Zenodo 10.5281/zenodo.4770202). A dish without a published value is not listed. Tools/extract-dish-values.py reads the source files into Tools/dish-values.json.",
+ "dishes": [
+  {
+   "cuisine": "Greek",
+   "en": "Moussaka",
+   "el": "Μουσακάς",
+   "source": "cofid",
+   "id": "19-507"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Spanakopita (spinach pie)",
+   "el": "Σπανακόπιτα",
+   "source": "fndds",
+   "id": "Spanakopita"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Souvlaki (grilled pork kebab)",
+   "el": "Σουβλάκι",
+   "source": "cofid",
+   "id": "18-541"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Gyro sandwich (beef and lamb, US style)",
+   "source": "fndds",
+   "id": "Gyro sandwich"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Greek salad (horiatiki)",
+   "el": "Χωριάτικη σαλάτα",
+   "source": "cofid",
+   "id": "15-871"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Tzatziki",
+   "el": "Τζατζίκι",
+   "source": "fndds",
+   "id": "Tzatziki dip"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Gemista (tomatoes stuffed with rice)",
+   "el": "Γεμιστές ντομάτες",
+   "source": "cofid",
+   "id": "15-321"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Gemista (peppers stuffed with rice)",
+   "el": "Γεμιστές πιπεριές",
+   "source": "fndds",
+   "id": "Stuffed pepper, with rice, meatless"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Dolmades (vine leaves stuffed with rice), homemade",
+   "el": "Ντολμαδάκια",
+   "source": "cofid",
+   "id": "15-823"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Dolmades, prepacked, drained",
+   "el": "Ντολμαδάκια συσκευασμένα",
+   "source": "ciqual",
+   "id": "25217"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Bamies (okra with tomato)",
+   "el": "Μπάμιες",
+   "source": "cofid",
+   "id": "15-824"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Taramosalata",
+   "el": "Ταραμοσαλάτα",
+   "source": "cofid",
+   "id": "16-449"
+  },
+  {
+   "cuisine": "Greek",
+   "en": "Baklava",
+   "el": "Μπακλαβάς",
+   "source": "fndds",
+   "id": "Baklava"
+  }
+ ]
+}

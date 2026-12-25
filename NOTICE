@@ -1,4 +1,9 @@
-Aura — notices
+NOOP — third-party notices
+===========================
+
+NOOP's own source code and documentation are licensed under the PolyForm
+Noncommercial License 1.0.0 (see LICENSE). That license covers NOOP's original
+work only. The components and prior work below keep their own terms.
 
 Required Notice: Copyright 2026 NoopApp
 Required Notice: Copyright 2026 DX23876 (NOOP Forge) – https://github.com/DX23876/noop
@@ -10,11 +15,165 @@ second covers what DX23876 added in NOOP Forge, and the third covers what gdorgi
 added in Aura. Whoever passes on any part of this software must include all three
 lines together with the license terms.
 
-Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+Bundled dependencies
+--------------------
 
-Bundled components, under their own licenses:
-- GRDB.swift (MIT) — https://github.com/groue/GRDB.swift
-- ZIPFoundation (MIT) — https://github.com/weichsel/ZIPFoundation
-- llama.cpp (MIT) — https://github.com/ggml-org/llama.cpp
-- OpenStrap Edge (MIT), Copyright (c) 2026 OpenStrap — https://github.com/OpenStrap/edge
-- nomic-embed-text-v2-moe (Apache-2.0) — https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe
+GRDB.swift — https://github.com/groue/GRDB.swift
+  License: MIT
+  Used for: SQLite persistence (the on-device store).
+
+ZIPFoundation — https://github.com/weichsel/ZIPFoundation
+  License: MIT
+  Used for: reading WHOOP / Apple Health export archives during import.
+
+llama.cpp — https://github.com/ggml-org/llama.cpp
+  License: MIT
+  Used for: running the optional on-device log reader.
+  Pinned release: b9623 (XCFramework).
+
+OpenStrap Edge — https://github.com/OpenStrap/edge
+  License: MIT
+  Used for: the WHOOP MG ECG reading state machine, result table and recording sequence
+  (EcgReadingSession.swift, EcgRecorder.swift), ported from release v0.10.0 (71b7761b).
+
+  MIT License
+
+  Copyright (c) 2026 OpenStrap
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+OpenHoop — https://github.com/DarioDML/OpenHoop
+  License: Apache License 2.0 (packages/*), https://www.apache.org/licenses/LICENSE-2.0
+  Copyright 2026 DarioD.
+  Used for: the beat-timing noise check (BeatTimingGate.swift, from packages/analytics/src/beatTiming.ts
+  and rr.ts) and the SpO2 window rule (AnalyticsEngine.nightlySpo2WindowMean, from
+  packages/analytics/src/spo2.ts), ported from commit 9986363 (v0.5.2). Changed by Aura: rewritten in
+  Swift, tiles taken from Aura's own 5-minute HRV windows, and both kept as instrumentation.
+  Also the idea, not the code, of the Lab Shadow checks comparison (its method-choice preview,
+  packages/core/src/previewSummary.ts), and of the restore preview that lists what a backup's
+  settings would change (its settings-file import, apps/mobile/src/data/settingsFile).
+  OpenHoop's analytics are in part ported from wearable5.0 by LeonardSEO (MIT License,
+  Copyright (c) 2026 LeonardSEO; same MIT terms as reproduced above).
+
+Rive runtime — https://github.com/rive-app/rive-runtime
+  License: MIT, Copyright (c) 2020 Rive (same MIT terms as reproduced above).
+  Used for: the drawing rules of Biscuit's renderer (Packages/Biscuit/THIRD_PARTY_NOTICES.md).
+
+fitbit-air — https://github.com/ThoreKoritzius/fitbit-air
+  License: MIT, Copyright (c) 2026 Thore Koritzius (same MIT terms as reproduced above).
+  Used for: the settings and status messages of the Fitbit link (FitbitAirLink.swift,
+  FitbitGoldenGate.swift).
+
+Golden Gate — https://github.com/Fitbit/golden-gate
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+  Used for: the Gattlink layer of the Fitbit link (FitbitGoldenGate.swift), rewritten in Swift.
+
+FunctionGemma — https://huggingface.co/google/functiongemma-270m-it
+  License: Gemma Terms of Use, https://ai.google.dev/gemma/terms
+  Used for: the optional on-device log reader, a retrained and modified version. The app downloads it when
+  the wearer asks for it; it is not in this repository. See Vendor/Nomic/Resources/Gemma-NOTICE.txt.
+
+The MIT and Apache 2.0 licenses are permissive: these components may be used, modified, and
+redistributed (including commercially) on their own terms. When they are used as
+part of NOOP's combined work, the combined work as a whole is governed by NOOP's
+PolyForm Noncommercial license.
+
+Contributions to Aura
+---------------------
+
+  Dominocrasher119 — https://github.com/Dominocrasher119
+    Native iPad support: the layout, the tab bar and the widgets there.
+
+Prior reverse-engineering research
+----------------------------------
+
+NOOP builds on two community reverse-engineering efforts. Neither states a
+license; NOOP does not redistribute their code. NOOP uses only the uncopyrightable
+factual protocol information they document (BLE service/characteristic identifiers,
+frame layouts, CRC parameters, command/event/packet numbers, byte offsets) and
+re-implements those facts as original code — it does not copy their source.
+
+  johnmiddleton12/my-whoop — https://github.com/johnmiddleton12/my-whoop
+    WHOOP 4.0 BLE protocol facts.
+
+  b-nnett/goose — https://github.com/b-nnett/goose
+    WHOOP 5.0 / MG ("puffin") BLE protocol facts.
+
+Fonts
+-----
+
+  Instrument Sans, Instrument Serif and Outfit — SIL Open Font License 1.1. Their licences are beside
+    them in Packages/StrandDesign/Sources/StrandDesign/Resources/Fonts.
+
+Pictures, animations and voices
+-------------------------------
+
+  Brand marks of apps and devices data comes from — in part from Simple Icons (CC0). The marks belong to
+    their owners and only name the source of an import.
+  Voice cues — recorded with Kokoro-82M (Apache License 2.0), https://huggingface.co/hexgrad/Kokoro-82M
+
+Smart scales
+------------
+
+  oliexdev/openScale — https://github.com/oliexdev/openScale
+    How many smart scales talk over Bluetooth was learned with the help of openScale's
+    public work. The code in Packages/ScaleProtocol was written anew for Aura from
+    descriptions of that behaviour. No openScale code is included.
+
+Exercise data
+-------------
+
+  ExerciseDB v1 by way of https://github.com/hasaneyldrm/exercises-dataset
+    License: MIT, Copyright (c) 2026 Hasan Emir Yıldırım (same MIT terms as reproduced above).
+    Names, muscles and instructions only.
+  openGym — https://github.com/DuarteSantos8/openGym
+    Exercise texts, used with the author's written permission.
+  Exercise pictures and clips are not in this repository and not covered by its license.
+
+Food data
+---------
+
+  USDA FoodData Central (SR Legacy, Foundation Foods) — public domain.
+    https://fdc.nal.usda.gov
+
+  Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0, Deutsche
+    Nährstoffdatenbank. Karlsruhe. DOI 10.25826/Data20251217-134202-0. Licensed under CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/); https://blsdb.de. Converted to Aura's
+    nutrient units and an English-name table by Tools/build-bls-foods.py; carbohydrate is stored
+    as available carbohydrate plus fibre.
+
+  USDA Food and Nutrient Database for Dietary Studies 2021-2023 (FNDDS) — public domain.
+    Values of some Greek dishes.
+
+  Contains public sector information licensed under the Open Government Licence v3.0:
+    McCance and Widdowson's The Composition of Foods Integrated Dataset 2021 (CoFID), Public Health
+    England. Values of some Greek dishes.
+    https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+  ANSES (2020). Ciqual French food composition table. doi:10.5281/zenodo.4770202. Licensed under
+    CC BY 4.0. Values of some Greek dishes.
+
+  Dish values are converted to Aura's units: carbohydrate as available carbohydrate plus fibre, vitamin A
+  as retinol activity equivalents (retinol + beta-carotene / 12).
+
+  Open Food Facts — product data looked up on request, ODbL 1.0 / DbCL 1.0.
+    https://world.openfoodfacts.org
+
+See ATTRIBUTION.md for fuller credit and DISCLAIMER.md for the interoperability and
+fair-use rationale.

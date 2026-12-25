@@ -1,0 +1,681 @@
+import Foundation
+import WhoopStore
+import StrandTraining
+
+// The session state machine: the heart of the Lift Log.
+//
+// A GYM IS NOT A QUEUE. The first version walked the plan strictly in order, one set at a time, and
+// the first real session killed that: when a machine is occupied you move on and come back. So the
+// plan is a SHEET of slots — every set of every exercise, all visible — and any pending slot can be
+// started at any time. Order is a suggestion the session follows by default, not a rail.
+//
+// PURE (no timers, no store, no SwiftUI): it is the piece most likely to be wrong in a way that
+// costs someone a logged set, and the only part testable with no strap, no database, no simulator.
+//
+// TIME ENTERS ONLY AS A PARAMETER, so a test can drive a whole session through a known timeline.
+// Rest is an ABSOLUTE end instant, never a decrementing counter — a phone that sleeps through a rest
+// must wake up telling the truth.
+//
+// THERE IS NO COOL-DOWN STAGE. Warm-up is the time before the first set and cool-down the time after
+// the last; both fall out of the timestamps, so neither needs a stage of its own. The session ends
+// when the user says it does.
+
+/// One set of one exercise — a position on the sheet. `setIndex` is 1-based within its exercise.
+struct LiftSlot: Hashable {
+    var exerciseIndex: Int
+    var setIndex: Int
+}
+
+/// One planned exercise line, flattened from a program for the session to run.
+struct LiftPlanItem: Equatable {
+    var exercise: String
+    var primaryMuscle: LiftMuscle?
+    var secondaryMuscles: [LiftMuscle]
+    /// Planned working sets. Always >= 1 — a line scheduling zero sets could not be tapped through.
+    var targetSets: Int
+    /// Intended rest after each set, in seconds.
+    var restSec: Int
+    var targetRepsLow: Int?
+    var targetRepsHigh: Int?
+    var targetRpe: Double?
+    /// The weight the program plans, in kilograms.
+    var targetWeightKg: Double?
+    var note: String?
+    /// The `liftProgramItem.id` this line was flattened from, so a set count changed during the session
+    /// can be offered back to the program when it is finished. Nil for a line with no program behind
+    /// it, which is then never offered. A line added during the session carries the id its program
+    /// line will have if finishing adds it (`addedInSession`).
+    var programItemId: String?
+    /// Added while the session ran (`LiftSessionEngine.addExercise`), so the program has no line for it
+    /// yet; finishing offers to add one.
+    var addedInSession: Bool
+    var routinePlan: RoutineExercise?
+    /// A superset made during the session on a line with no routine behind it. A routine line keeps
+    /// its group in `routinePlan`; read `supersetGroup`, which is whichever of the two applies.
+    var supersetId: UUID?
+
+    /// The superset this line belongs to, or nil when it stands alone.
+    var supersetGroup: UUID? { routinePlan?.supersetId ?? supersetId }
+
+    /// Rest used when a program line does not specify one. Two minutes sits in the middle of the
+    /// range the hypertrophy literature uses for compound work, and is only a starting value: what
+    /// is actually rested is measured from the taps.
+    static var defaultRestSec: Int {
+        let stored = UserDefaults.standard.integer(forKey: defaultRestKey)
+        return stored > 0 ? stored : 120
+    }
+    /// The lifter's own default rest (Fitness settings); unset reads as two minutes.
+    static let defaultRestKey = "lift.defaultRestSec"
+
+    init(exercise: String,
+         primaryMuscle: LiftMuscle? = nil,
+         secondaryMuscles: [LiftMuscle] = [],
+         targetSets: Int? = nil,
+         restSec: Int? = nil,
+         targetRepsLow: Int? = nil,
+         targetRepsHigh: Int? = nil,
+         targetRpe: Double? = nil,
+         targetWeightKg: Double? = nil,
+         note: String? = nil,
+         programItemId: String? = nil,
+         addedInSession: Bool = false,
+         routinePlan: RoutineExercise? = nil,
+         supersetId: UUID? = nil) {
+        self.exercise = exercise
+        self.primaryMuscle = primaryMuscle
+        self.secondaryMuscles = secondaryMuscles
+        self.targetSets = max(1, targetSets ?? 1)
+        self.restSec = max(0, restSec ?? LiftPlanItem.defaultRestSec)
+        self.targetRepsLow = targetRepsLow
+        self.targetRepsHigh = targetRepsHigh
+        self.targetRpe = targetRpe
+        self.targetWeightKg = targetWeightKg
+        self.note = note
+        self.programItemId = programItemId
+        self.addedInSession = addedInSession
+        self.routinePlan = routinePlan
+        self.supersetId = supersetId
+    }
+}
+
+/// One set as actually performed.
+struct LiftRecordedSet: Equatable {
+    var exerciseIndex: Int
+    var setIndex: Int
+    var weightKg: Double?
+    var reps: Int?
+    var rpe: Double?
+    var isWarmup: Bool
+    var startTs: Int
+    var endTs: Int
+    /// Rest actually taken after this set. Nil while the rest is still running, or when the user
+    /// moved on without resting.
+    var restSec: Int?
+
+    var slot: LiftSlot { LiftSlot(exerciseIndex: exerciseIndex, setIndex: setIndex) }
+}
+
+/// The numbers a set shows in grey: what it would save if completed without anything typed.
+///
+/// Only weight and reps. RPE is deliberately absent — see `carry(for:lastSession:)`.
+struct LiftSetCarry: Equatable {
+    var weightKg: Double?
+    var reps: Int?
+
+    static let none = LiftSetCarry(weightKg: nil, reps: nil)
+
+    /// The last session's working sets of one exercise, by set number. An exercise that was in that session
+    /// twice has each number twice (sets are numbered per plan line): the first run is kept. Building this with
+    /// unique keys crashed the next live session of such a routine (found 9 Dec 2026).
+    static func bySetNumber(_ rows: [LiftSetRow]) -> [Int: LiftSetCarry] {
+        Dictionary(rows.filter { !$0.isWarmup }.map { ($0.setIndex, LiftSetCarry(weightKg: $0.weightKg, reps: $0.reps)) },
+                   uniquingKeysWith: { first, _ in first })
+    }
+}
+
+struct LiftSessionEngine: Equatable {
+
+    enum Stage: Equatable {
+        /// Before the first set — the warm-up.
+        case warmup
+        /// Performing a set.
+        case working(LiftSlot)
+        /// Resting after a set. `endsAt` is an absolute unix second.
+        case resting(LiftSlot, endsAt: Int)
+        /// Ended; ready to save.
+        case finished
+    }
+
+    /// The lines being worked. MUTABLE in two ways only, both because a gym decides them as it goes:
+    /// how many sets a line holds — a fifth set on a line that planned four, or dropping the last one
+    /// when the tank is empty — and a line added at the end for an exercise the program does not have.
+    /// Nothing about a line already there changes mid-session, so the plan stays the snapshot it was at
+    /// start, plus whatever was added.
+    private(set) var plan: [LiftPlanItem]
+    /// When the session began (unix seconds).
+    let startTs: Int
+    private(set) var stage: Stage
+    /// Completed sets in COMPLETION order — which is the order they happened, not the plan's order,
+    /// and is what `ord` is written from.
+    private(set) var sets: [LiftRecordedSet]
+    /// When the current stage began, so a set's duration is measurable.
+    private(set) var stageStartedAt: Int
+
+    /// Undo stack: whole-state snapshots rather than inverse operations. A gym is a bad place to be
+    /// one tap ahead of yourself, and restoring a snapshot cannot get the arithmetic wrong the way a
+    /// hand-written inverse can.
+    private var history: [Snapshot] = []
+
+    /// The plan travels in the snapshot with the stage and the sets, and is restored with them.
+    ///
+    /// It has to. Once the set count can move, a stage saved under one count is only meaningful
+    /// under that count: undoing back past a removed set would otherwise leave the session working
+    /// a slot the sheet no longer draws — and completing it would write a set nobody could see.
+    private struct Snapshot: Equatable {
+        var plan: [LiftPlanItem]
+        var stage: Stage
+        var sets: [LiftRecordedSet]
+        var stageStartedAt: Int
+    }
+
+    init(plan: [LiftPlanItem], startTs: Int) {
+        self.plan = plan
+        self.startTs = startTs
+        self.stage = .warmup
+        self.sets = []
+        self.stageStartedAt = startTs
+    }
+
+    /// Rebuild an interrupted session — see `LiftSessionPersistence`.
+    ///
+    /// The undo history is deliberately NOT restored: it is a within-sitting convenience, and a
+    /// stack that survives a relaunch invites reaching back past a save boundary.
+    init(restoring plan: [LiftPlanItem], startTs: Int, stage: Stage,
+         sets: [LiftRecordedSet], stageStartedAt: Int) {
+        self.plan = plan
+        self.startTs = startTs
+        self.stage = stage
+        self.sets = sets
+        self.stageStartedAt = stageStartedAt
+    }
+
+    // MARK: - The sheet
+
+    /// Every slot of one exercise, in order — the rows the sheet draws.
+    func slots(forExercise index: Int) -> [LiftSlot] {
+        guard plan.indices.contains(index) else { return [] }
+        return (1...plan[index].targetSets).map { LiftSlot(exerciseIndex: index, setIndex: $0) }
+    }
+
+    /// Every slot in the whole session, in plan order.
+    var allSlots: [LiftSlot] { plan.indices.flatMap { slots(forExercise: $0) } }
+
+    func recordedSet(for slot: LiftSlot) -> LiftRecordedSet? {
+        sets.first { $0.slot == slot }
+    }
+
+    func isCompleted(_ slot: LiftSlot) -> Bool { recordedSet(for: slot) != nil }
+
+    /// The slot being worked or rested from.
+    var currentSlot: LiftSlot? {
+        switch stage {
+        case .working(let s): return s
+        case .resting(let s, _): return s
+        case .warmup, .finished: return nil
+        }
+    }
+
+    /// The next slot the plan would suggest — the first uncompleted one in plan order. Nil when the
+    /// whole sheet is done.
+    ///
+    /// This is the SHEET's answer, used to open a session and to know when everything is done. It is
+    /// deliberately NOT what `advance` follows after a set — see `slotAfter(_:)`.
+    var nextPendingSlot: LiftSlot? {
+        allSlots.first { !isCompleted($0) }
+    }
+
+    /// Where the session goes after finishing `slot`: the next uncompleted set of the SAME exercise,
+    /// and only once that exercise is finished, the first uncompleted slot in plan order.
+    ///
+    /// Plan order alone is wrong, and wrong in a way that costs sets. A gym is not a queue — the
+    /// whole point of being able to start any pending set is that machines get occupied — so a user
+    /// who skips exercise 1 and starts exercise 3 has an EARLIER slot still uncompleted. Following
+    /// plan order then throws them back to the machine they just walked away from, mid-exercise,
+    /// after every single set. Reported from a real session: "when I double-tap for the next set, it
+    /// reverts to the first set of the exercise I couldn't do earlier."
+    ///
+    /// Staying on the current exercise until it is finished is also simply what lifting is: you do
+    /// your sets on the machine you are standing at. The skipped exercise is not forgotten — it is
+    /// still pending, and it is what you get once the current one is done.
+    func slotAfter(_ slot: LiftSlot) -> LiftSlot? {
+        nextSlot(after: slot, excludingCurrent: false)
+    }
+
+    private func nextSlot(after slot: LiftSlot, excludingCurrent: Bool) -> LiftSlot? {
+        let group = planItem(for: slot)?.supersetGroup
+        let candidates: [LiftSlot]
+        if let group {
+            candidates = plan.indices.filter { plan[$0].supersetGroup == group }
+                .flatMap { slots(forExercise: $0) }
+                .sorted { ($0.setIndex, $0.exerciseIndex) < ($1.setIndex, $1.exerciseIndex) }
+        } else {
+            candidates = slots(forExercise: slot.exerciseIndex)
+        }
+        return (candidates + allSlots).first { !isCompleted($0) && (!excludingCurrent || $0 != slot) }
+    }
+
+    /// The set the session is heading to after the current one — what the minimised bar and the Lock
+    /// Screen name as "next". During the warm-up it is the set `advance` starts; while a set is worked
+    /// or rested from, it is where `advance` goes once that set is done: `slotAfter(_:)`, with the
+    /// current set counted as done. Never a rest, which sits between sets rather than being one of
+    /// them. Nil when nothing is left to do after the current set.
+    var upcomingSlot: LiftSlot? {
+        switch stage {
+        case .warmup:
+            return nextPendingSlot
+        case .working(let slot), .resting(let slot, _):
+            return nextSlot(after: slot, excludingCurrent: true)
+        case .finished:
+            return nil
+        }
+    }
+
+    var allCompleted: Bool { nextPendingSlot == nil }
+    var isFinished: Bool { stage == .finished }
+    var canUndo: Bool { !history.isEmpty }
+
+    var plannedWorkingSets: Int { plan.reduce(0) { $0 + $1.targetSets } }
+    var completedWorkingSets: Int { sets.filter { !$0.isWarmup }.count }
+
+    func planItem(for slot: LiftSlot) -> LiftPlanItem? {
+        guard plan.indices.contains(slot.exerciseIndex) else { return nil }
+        var item = plan[slot.exerciseIndex]
+        if let sets = item.routinePlan?.sets, sets.indices.contains(slot.setIndex - 1) {
+            let set = sets[slot.setIndex - 1]
+            item.targetWeightKg = set.targetWeightKg
+            item.targetRepsLow = set.repsMin
+            item.targetRepsHigh = set.repsMax
+            item.restSec = set.restSeconds ?? item.routinePlan?.restSeconds ?? item.restSec
+        }
+        return item
+    }
+
+    /// Seconds left in the current rest, floored at zero. Nil when not resting.
+    ///
+    /// Floored rather than negative so an overrun rest reads "0:00" and waits, which is what it
+    /// actually means: the user has not moved on yet.
+    func restRemaining(now: Int) -> Int? {
+        guard case .resting(_, let endsAt) = stage else { return nil }
+        return max(0, endsAt - now)
+    }
+
+    /// The nearest earlier set of this exercise already performed in THIS session. Nil for the first
+    /// set, or when nothing before it has been done yet.
+    func previousSetInSession(for slot: LiftSlot) -> LiftRecordedSet? {
+        (1..<max(1, slot.setIndex)).reversed()
+            .compactMap { recordedSet(for: LiftSlot(exerciseIndex: slot.exerciseIndex, setIndex: $0)) }
+            .first
+    }
+
+    /// The numbers a slot shows in grey, in order of preference: this exercise earlier in THIS
+    /// session, then the same set number LAST session, then the program's target.
+    ///
+    /// "Earlier in this session" means what that set COUNTS AS (`values(of:lastSession:)`), so set 2
+    /// follows set 1 whether or not anything was typed there, and moves again if set 1 is corrected.
+    ///
+    /// GREY STAYS GREY. Finishing a set records its timing and nothing else; a number becomes the
+    /// set's own only when it is typed. What a set without typed numbers is worth is decided once,
+    /// when the session is finished: the user completes all of them with these numbers or discards
+    /// them (`LiftSessionController.setsToSave`). Both earlier rules lost something. Recording nothing
+    /// let 19 sets from a real session save with no numbers at all, and writing the grey numbers in at
+    /// "set done" turned a suggestion into an entry the user then had to type over.
+    ///
+    /// RPE is NOT carried. Weight and reps are a plan, knowable in advance; RPE is how hard a set
+    /// FELT, knowable only afterwards, and carrying one forward would invent the one figure nobody
+    /// can guess for you. It would also silently corrupt the coverage the RPE card reports — every
+    /// set would read as rated, and "14 of 19 sets unrated" could never be shown again.
+    ///
+    /// `lastSession` is this exercise's previous session by set number — the one layer the engine
+    /// cannot know. The caller supplies it; a set number it lacks falls through to the target.
+    func carry(for slot: LiftSlot, lastSession: [Int: LiftSetCarry]) -> LiftSetCarry {
+        let previous = previousSetInSession(for: slot).map { values(of: $0.slot, lastSession: lastSession) }
+        let last = lastSession[slot.setIndex]
+        let item = planItem(for: slot)
+        if let item, let routine = item.routinePlan {
+            // A working set never takes its weight from the warm-up before it (an empty bar is no working weight).
+            let planned = routine.sets.indices.contains(slot.setIndex - 1) ? routine.sets[slot.setIndex - 1].phase : .work
+            let previous = planned == .work && previousSetInSession(for: slot)?.isWarmup == true ? nil : previous
+            return LiftSetCarry(weightKg: item.targetWeightKg ?? previous?.weightKg ?? last?.weightKg,
+                                reps: item.targetRepsLow ?? previous?.reps ?? last?.reps)
+        }
+        return LiftSetCarry(
+            weightKg: previous?.weightKg ?? last?.weightKg ?? item?.targetWeightKg,
+            reps: previous?.reps ?? last?.reps ?? item?.targetRepsLow)
+    }
+
+    /// What a slot counts as: each number typed into it, else its grey number.
+    func values(of slot: LiftSlot, lastSession: [Int: LiftSetCarry]) -> LiftSetCarry {
+        let grey = carry(for: slot, lastSession: lastSession)
+        guard let set = recordedSet(for: slot) else { return grey }
+        return LiftSetCarry(weightKg: set.weightKg ?? grey.weightKg, reps: set.reps ?? grey.reps)
+    }
+
+    /// Slots never performed. Finishing the session asks once what happens to all of them; a set that
+    /// was performed is complete whether or not anything was typed into it (Utku, 21 Sep 2026).
+    var unperformedSlots: [LiftSlot] {
+        allSlots.filter { !isCompleted($0) }
+    }
+
+    // MARK: - Actions
+
+    /// Begin a specific set. Works from any stage, which is the whole point: a machine being busy
+    /// must not block the session.
+    ///
+    /// Starting a set while ANOTHER set is in progress abandons that one — nothing is recorded,
+    /// because nothing was finished. Starting an already-completed slot re-opens it for a redo,
+    /// dropping its previous record so the set is not counted twice.
+    mutating func start(_ slot: LiftSlot, now: Int) {
+        guard planItem(for: slot) != nil else { return }
+        pushHistory()
+        // Starting a set from its own row ends the rest that was running: keep what was rested.
+        closeRunningRest(now: now)
+        sets.removeAll { $0.slot == slot }
+        stage = .working(slot)
+        stageStartedAt = now
+    }
+
+    /// The big button. Context decides what it means.
+    mutating func advance(now: Int) {
+        switch stage {
+        case .warmup:
+            guard let next = nextPendingSlot else { return }
+            start(next, now: now)
+
+        case .working(let slot):
+            pushHistory()
+            // Timing only: the numbers stay grey until typed (see `carry(for:lastSession:)`).
+            sets.append(LiftRecordedSet(
+                exerciseIndex: slot.exerciseIndex, setIndex: slot.setIndex,
+                weightKg: nil, reps: nil, rpe: nil, isWarmup: false,
+                startTs: stageStartedAt, endTs: now, restSec: nil))
+            let rest = planItem(for: slot)?.restSec ?? LiftPlanItem.defaultRestSec
+            stage = .resting(slot, endsAt: now + rest)
+            stageStartedAt = now
+
+        case .resting(let slot, _):
+            pushHistory()
+            // Record what was ACTUALLY rested — the figure each set row shows, and the one thing
+            // only the taps can know.
+            if let i = sets.firstIndex(where: { $0.slot == slot }) {
+                sets[i].restSec = max(0, now - stageStartedAt)
+            }
+            if let next = slotAfter(slot) {
+                stage = .working(next)
+                stageStartedAt = now
+            } else {
+                // Sheet complete: stay put rather than inventing a stage. The user finishes when
+                // they are ready, and the time until then is the cool-down.
+                stage = .resting(slot, endsAt: now)
+                stageStartedAt = now
+            }
+
+        case .finished:
+            break
+        }
+    }
+
+    /// Fill in (or correct) what a set actually was. Editing, never appending — the set already
+    /// exists, so typing can never create a phantom. No-op for a slot that has not been completed.
+    mutating func updateSet(_ slot: LiftSlot,
+                            weightKg: Double?, reps: Int?, rpe: Double?, isWarmup: Bool) {
+        guard let i = sets.firstIndex(where: { $0.slot == slot }) else { return }
+        sets[i].weightKg = weightKg
+        sets[i].reps = reps
+        sets[i].rpe = rpe
+        sets[i].isWarmup = isWarmup
+    }
+
+    // MARK: - Changing how many sets a line holds
+    //
+    // A program is what you INTENDED, and a gym argues with it. Five sets when the program says four
+    // is ordinary; so is stopping at three because the tank is empty. Until this existed the fifth
+    // set simply could not be recorded — the sheet drew exactly `1...targetSets` and there was no
+    // way past it — so the set was done and then lost, which is the failure this feature exists to
+    // prevent.
+
+    /// The most sets one line may hold. A bound against a stuck finger, not a recommendation: every
+    /// added set is a row on the sheet and a slot in the crash snapshot.
+    static let maxSetsPerExercise = 20
+
+    /// Append one set to an exercise's line. Returns false when the line is already at the bound, so
+    /// a caller can tell "did nothing" from "done" without re-deriving the rule.
+    @discardableResult
+    mutating func addSet(toExercise index: Int) -> Bool {
+        guard plan.indices.contains(index),
+              plan[index].targetSets < LiftSessionEngine.maxSetsPerExercise else { return false }
+        pushHistory()
+        plan[index].targetSets += 1
+        return true
+    }
+
+    /// Whether the last set of a line can be dropped.
+    ///
+    /// Only the LAST one, and only while it is still pending. Set numbers are positions — the sheet
+    /// draws `1...targetSets` — so removing from the middle would renumber every set after it and
+    /// silently re-label what was already recorded. And a completed set is DATA: dropping it here
+    /// would delete a set the user actually performed, from a button whose job is to edit a plan.
+    /// The set being worked or rested from is excluded for the same reason it cannot be renumbered:
+    /// the session is standing on it.
+    func canRemoveSet(fromExercise index: Int) -> Bool {
+        guard plan.indices.contains(index), plan[index].targetSets > 1 else { return false }
+        let last = LiftSlot(exerciseIndex: index, setIndex: plan[index].targetSets)
+        return !isCompleted(last) && currentSlot != last
+    }
+
+    /// Drop the last (pending) set of an exercise's line. Returns false when the rule above says no.
+    @discardableResult
+    mutating func removeSet(fromExercise index: Int) -> Bool {
+        guard canRemoveSet(fromExercise: index) else { return false }
+        pushHistory()
+        plan[index].targetSets -= 1
+        return true
+    }
+
+    /// Run a lighter version of the same plan, accepted at the start before any set is done (the start
+    /// offer). The same lines in the same order; only their numbers and a set fewer may change. The undo
+    /// history goes with it, so an undo cannot bring the heavier plan back.
+    @discardableResult
+    mutating func ease(to lines: [LiftPlanItem]) -> Bool {
+        guard sets.isEmpty, lines.count == plan.count,
+              zip(lines, plan).allSatisfy({ $0.exercise == $1.exercise && (1...$1.targetSets).contains($0.targetSets) })
+        else { return false }
+        plan = lines
+        history = []
+        return true
+    }
+
+    // MARK: - Warm-up sets placed before the working ones
+
+    /// Whether warm-up sets can still go in front of an exercise's working sets: nothing of it done
+    /// yet, and room on the line. Once a set is done its number is history — sliding sets in ahead of
+    /// it would renumber what was already recorded.
+    func canInsertLeadingSets(_ count: Int, intoExercise index: Int) -> Bool {
+        guard count > 0, plan.indices.contains(index),
+              plan[index].targetSets + count <= LiftSessionEngine.maxSetsPerExercise else { return false }
+        return !slots(forExercise: index).contains { isCompleted($0) }
+    }
+
+    /// Put `sets` in front of an exercise's working sets, renumbering the working ones after them.
+    ///
+    /// The line becomes routine-backed if it was not: every set gets its own planned numbers, the new
+    /// ones from `sets` and the working ones from `workingTargets` — what each working set was showing
+    /// before, so nothing on screen moves except the rows that slid down. A line without per-set
+    /// targets would otherwise carry the warm-up's light weight onto the first working set.
+    ///
+    /// Not undoable, and it empties the undo stack: an earlier snapshot names slots by number, and every
+    /// working set of this line just changed number. Returns false when `canInsertLeadingSets` says no.
+    @discardableResult
+    mutating func insertLeadingSets(_ sets: [RoutineSetPlan], workingTargets: [RoutineSetPlan],
+                                    intoExercise index: Int) -> Bool {
+        guard canInsertLeadingSets(sets.count, intoExercise: index) else { return false }
+        history.removeAll()
+        var line = plan[index]
+        var routine = line.routinePlan ?? RoutineExercise(exerciseId: line.exercise, sets: workingTargets,
+                                                          restSeconds: line.restSec, supersetId: line.supersetId,
+                                                          note: line.note)
+        if line.routinePlan == nil { line.supersetId = nil }
+        routine.sets.insert(contentsOf: sets, at: 0)
+        line.routinePlan = routine
+        line.targetSets += sets.count
+        plan[index] = line
+        if case .working(let current) = stage, current.exerciseIndex == index {
+            stage = .working(LiftSlot(exerciseIndex: index, setIndex: current.setIndex + sets.count))
+        }
+        return true
+    }
+
+    // MARK: - Supersets made during the session
+
+    /// Put two neighbouring lines in one superset, joining the group either already belongs to. The
+    /// session then alternates between them set by set (`slotAfter`). Undoable.
+    @discardableResult
+    mutating func linkSuperset(_ index: Int) -> Bool {
+        guard plan.indices.contains(index), plan.indices.contains(index + 1) else { return false }
+        pushHistory()
+        let group = plan[index].supersetGroup ?? plan[index + 1].supersetGroup ?? UUID()
+        let joining = Set([plan[index].supersetGroup, plan[index + 1].supersetGroup].compactMap { $0 })
+        for i in plan.indices where i == index || i == index + 1 || plan[i].supersetGroup.map(joining.contains) == true {
+            setGroup(group, at: i)
+        }
+        return true
+    }
+
+    /// Take a line out of its superset. A group left with one line dissolves. Undoable.
+    @discardableResult
+    mutating func unlinkSuperset(_ index: Int) -> Bool {
+        guard plan.indices.contains(index), let group = plan[index].supersetGroup else { return false }
+        pushHistory()
+        setGroup(nil, at: index)
+        let rest = plan.indices.filter { plan[$0].supersetGroup == group }
+        if rest.count == 1 { setGroup(nil, at: rest[0]) }
+        return true
+    }
+
+    private mutating func setGroup(_ group: UUID?, at index: Int) {
+        if plan[index].routinePlan != nil { plan[index].routinePlan?.supersetId = group; plan[index].supersetId = nil }
+        else { plan[index].supersetId = group }
+    }
+
+    // MARK: - Adding an exercise
+
+    /// The most lines one session may hold: the importer's cap on one program, so a session grown during
+    /// the workout stays inside the bound its crash snapshot (written on every change) was sized for.
+    static let maxExercises = 200
+
+    /// Append whole planned lines at the end of the sheet. Undoable.
+    mutating func append(_ lines: [LiftPlanItem]) -> Bool {
+        guard stage != .finished, !lines.isEmpty, plan.count + lines.count <= LiftSessionEngine.maxExercises else { return false }
+        pushHistory()
+        plan += lines
+        return true
+    }
+
+    /// Append an exercise the program does not have, as ONE set at the end of the sheet (Utku, 21 Sep
+    /// 2026). Any set count the caller gives is ignored: a line starts with one set, and ⊕/⊖ change it
+    /// like any other. Undoable, like adding a set. Returns false when nothing was added — the session
+    /// is finished, or already at `maxExercises`.
+    @discardableResult
+    mutating func addExercise(_ item: LiftPlanItem) -> Bool {
+        guard stage != .finished, plan.count < LiftSessionEngine.maxExercises else { return false }
+        pushHistory()
+        var line = item
+        line.targetSets = 1
+        plan.append(line)
+        return true
+    }
+
+    // MARK: - Backup exercise
+
+    /// The planned backup for a line, while it can still be swapped in: none of its sets is done yet.
+    func backup(forExercise index: Int) -> String? {
+        guard stage != .finished, plan.indices.contains(index),
+              let backup = plan[index].routinePlan?.backupExercise, !backup.isEmpty,
+              !slots(forExercise: index).contains(where: isCompleted) else { return nil }
+        return backup
+    }
+
+    /// Do the line's backup instead (the machine is taken), keeping its sets, reps and rest. Planned
+    /// weights belong to the other exercise, so they are cleared and this one's last session fills in.
+    /// The line keeps the exercise it replaced as its own backup, so swapping again goes back. Undoable.
+    @discardableResult
+    mutating func swapToBackup(exerciseIndex index: Int, primaryMuscle: LiftMuscle?, secondaryMuscles: [LiftMuscle]) -> Bool {
+        guard let backup = backup(forExercise: index), var routine = plan[index].routinePlan else { return false }
+        pushHistory()
+        routine.backupExercise = plan[index].exercise
+        for set in routine.sets.indices { routine.sets[set].targetWeightKg = nil }
+        plan[index].routinePlan = routine
+        plan[index].exercise = backup
+        plan[index].primaryMuscle = primaryMuscle
+        plan[index].secondaryMuscles = secondaryMuscles.filter { $0 != primaryMuscle }
+        plan[index].targetWeightKg = nil
+        return true
+    }
+
+    /// Record the rest running now against the set it follows, once. The stage is left as it is.
+    mutating func closeRunningRest(now: Int) {
+        if case .resting(let slot, _) = stage,
+           let i = sets.firstIndex(where: { $0.slot == slot }), sets[i].restSec == nil {
+            sets[i].restSec = max(0, now - stageStartedAt)
+        }
+    }
+
+    /// End the session. The rest that was running is closed out first, so its measured duration is
+    /// not silently lost.
+    mutating func finish(now: Int) {
+        guard stage != .finished else { return }
+        pushHistory()
+        closeRunningRest(now: now)
+        stage = .finished
+        stageStartedAt = now
+    }
+
+    mutating func undo() {
+        guard let previous = history.popLast() else { return }
+        plan = previous.plan
+        stage = previous.stage
+        sets = previous.sets
+        stageStartedAt = previous.stageStartedAt
+    }
+
+    /// Move the live stage's time anchors forward after a pause.
+    ///
+    /// A pause is not elapsed set or rest time. The controller holds the wall-clock instant at
+    /// which the pause began; when work resumes it advances both anchors by the paused duration.
+    /// That keeps the working clock and the rest countdown frozen without changing any completed
+    /// set or pretending the session started later than it did.
+    mutating func shiftLiveStage(by seconds: Int) {
+        guard seconds > 0, stage != .finished else { return }
+        stageStartedAt += seconds
+        if case .resting(let slot, let endsAt) = stage {
+            stage = .resting(slot, endsAt: endsAt + seconds)
+        }
+    }
+
+    /// Lengthen or shorten the running rest. A rest never ends before `now`: cutting it past now ends it
+    /// now, which leaves the next set ready rather than starting it — starting a set stays the lifter's tap.
+    mutating func adjustRest(by seconds: Int, now: Int) {
+        guard case .resting(let slot, let endsAt) = stage, endsAt > now || seconds > 0 else { return }
+        stage = .resting(slot, endsAt: max(now, max(endsAt, now) + seconds))
+    }
+
+    /// End the running rest now; the next set waits for the lifter's tap.
+    mutating func skipRest(now: Int) {
+        guard case .resting(let slot, let endsAt) = stage, endsAt > now else { return }
+        stage = .resting(slot, endsAt: now)
+    }
+
+    private mutating func pushHistory() {
+        history.append(Snapshot(plan: plan, stage: stage,
+                                sets: sets, stageStartedAt: stageStartedAt))
+    }
+}

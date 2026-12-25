@@ -1,0 +1,228 @@
+import Foundation
+import GRDB
+
+// MARK: - v9 cache: generic long-format metric store
+// The substrate for a metric explorer. Where MetricsCache / JournalWorkoutAppleCache use a
+// WIDE column-per-metric layout (one table per source, typed nullable columns), this is the
+// TALL/EAV counterpart: one row per (deviceId, day, key) with a single REAL `value`. Any scalar
+// metric — whatever its origin — can be projected into this one table and read back uniformly by
+// key, so the explorer can list/compare metrics without knowing each source's schema.
+// Mirrors the established pattern exactly: Codable struct, idempotent ON CONFLICT upsert keyed by
+// natural key, range-read accessors, all GRDB work via the actor's syncWrite/syncRead helpers.
+
+/// One point in the long-format metric store. Natural key (deviceId, day, key).
+public struct MetricPoint: Equatable, Codable, Sendable {
+    public let day: String           // YYYY-MM-DD
+    public let key: String           // metric identifier, e.g. "restingHr", "steps", "recovery"
+    public let value: Double
+    public init(day: String, key: String, value: Double) {
+        self.day = day; self.key = key; self.value = value
+    }
+}
+
+/// Local metadata for one `(source, metric)` series. It deliberately contains no readings: callers can
+/// discover what is available before asking for a bounded aggregate, without turning discovery itself
+/// into a data export.
+public struct MetricCatalogEntry: Equatable, Codable, Sendable {
+    public let source: String
+    public let key: String
+    public let pointCount: Int
+    public let earliestDay: String
+    public let latestDay: String
+
+    public init(source: String, key: String, pointCount: Int, earliestDay: String, latestDay: String) {
+        self.source = source
+        self.key = key
+        self.pointCount = pointCount
+        self.earliestDay = earliestDay
+        self.latestDay = latestDay
+    }
+}
+
+extension WhoopStore {
+
+    // MARK: - Upsert (idempotent by natural key; latest value wins on conflict)
+
+    /// Upsert metric points. Natural key (deviceId, day, key). Returns rows changed.
+    /// Idempotent: re-upserting the same (deviceId, day, key) updates `value` in place rather than
+    /// creating a duplicate.
+    @discardableResult
+    public func upsertMetricSeries(_ rows: [MetricPoint], deviceId: String) async throws -> Int {
+        try syncWrite { db in
+            try Self.upsertMetricSeries(rows, deviceId: deviceId, in: db)
+        }
+    }
+
+    /// Transaction-sharing primitive used by computed-score persistence.
+    static func upsertMetricSeries(_ rows: [MetricPoint], deviceId: String, in db: Database) throws -> Int {
+        var n = 0
+        for r in rows {
+            try db.execute(sql: """
+                INSERT INTO metricSeries
+                    (deviceId, day, key, value)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(deviceId, day, key) DO UPDATE SET
+                    value = excluded.value
+                """, arguments: [deviceId, r.day, r.key, r.value])
+            n += db.changesCount
+        }
+        return n
+    }
+
+    /// Add `amount` to one day's point (a missing point starts at 0) in a single statement, and return the
+    /// new value. No separate read comes first, so a read that fails can never stand in for the stored
+    /// value and replace it.
+    @discardableResult
+    public func addToMetricSeries(_ amount: Double, day: String, key: String, deviceId: String) async throws -> Double {
+        try syncWrite { db in
+            try db.execute(sql: """
+                INSERT INTO metricSeries (deviceId, day, key, value)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(deviceId, day, key) DO UPDATE SET
+                    value = value + excluded.value
+                """, arguments: [deviceId, day, key, amount])
+            return try Double.fetchOne(db, sql: """
+                SELECT value FROM metricSeries WHERE deviceId = ? AND day = ? AND key = ?
+                """, arguments: [deviceId, day, key]) ?? amount
+        }
+    }
+
+    /// Atomically replace a bounded set of metric points for one day.
+    ///
+    /// Weekly computed snapshots use this when the set of factors can shrink between passes. A plain
+    /// upsert would leave a factor from the previous pass behind when that input becomes unavailable;
+    /// deleting and inserting in separate actor calls would expose a transient half-snapshot. Keeping
+    /// both operations in one database write means readers see either the old complete snapshot or the
+    /// new complete snapshot, never a mixture.
+    @discardableResult
+    public func replaceMetricSeriesPoints(
+        _ rows: [MetricPoint],
+        deviceId: String,
+        day: String,
+        replacingKeys keys: [String]
+    ) async throws -> Int {
+        try syncWrite { db in
+            var changed = 0
+            for key in Set(keys) {
+                try db.execute(sql: """
+                    DELETE FROM metricSeries
+                    WHERE deviceId = ? AND day = ? AND key = ?
+                    """, arguments: [deviceId, day, key])
+                changed += db.changesCount
+            }
+            let allowed = Set(keys)
+            let replacement = rows.filter { $0.day == day && allowed.contains($0.key) }
+            changed += try Self.upsertMetricSeries(replacement, deviceId: deviceId, in: db)
+            return changed
+        }
+    }
+
+    // MARK: - Reads
+
+    /// Points for a single `key` on days in [from, to] (lexicographic YYYY-MM-DD compare),
+    /// oldest day first. Served index-only by idx_metricSeries_device_key_day.
+    public nonisolated func metricSeries(deviceId: String, key: String, from: String, to: String) async throws -> [MetricPoint] {
+        try await asyncRead { db in
+            try Row.fetchAll(db, sql: """
+                SELECT day, key, value FROM metricSeries
+                WHERE deviceId = ? AND key = ? AND day >= ? AND day <= ?
+                ORDER BY day ASC
+                """, arguments: [deviceId, key, from, to])
+                .map { MetricPoint(day: $0["day"], key: $0["key"], value: $0["value"]) }
+        }
+    }
+
+    /// Points for every pair of `deviceIds` × `keys` on days in [from, to], in one read, grouped as
+    /// `[deviceId][key]`. Each list holds exactly the rows `metricSeries(deviceId:key:from:to:)` returns for
+    /// that pair, oldest day first; a pair with no rows is absent.
+    public nonisolated func metricSeries(deviceIds: [String], keys: [String], from: String,
+                             to: String) async throws -> [String: [String: [MetricPoint]]] {
+        guard !deviceIds.isEmpty, !keys.isEmpty else { return [:] }
+        return try await asyncRead { db in
+            let rows = try Row.fetchCursor(db, sql: """
+                SELECT deviceId, day, key, value FROM metricSeries
+                WHERE deviceId IN (\(databaseQuestionMarks(count: deviceIds.count)))
+                  AND key IN (\(databaseQuestionMarks(count: keys.count)))
+                  AND day >= ? AND day <= ?
+                ORDER BY deviceId ASC, key ASC, day ASC
+                """, arguments: StatementArguments(deviceIds) + StatementArguments(keys) + [from, to])
+            var out: [String: [String: [MetricPoint]]] = [:]
+            while let row = try rows.next() {
+                let point = MetricPoint(day: row["day"], key: row["key"], value: row["value"])
+                out[row["deviceId"], default: [:]][point.key, default: []].append(point)
+            }
+            return out
+        }
+    }
+
+    /// Distinct metric keys present for a device, sorted ascending.
+    public func metricKeys(deviceId: String) async throws -> [String] {
+        try syncRead { db in
+            try String.fetchAll(db, sql: """
+                SELECT DISTINCT key FROM metricSeries
+                WHERE deviceId = ?
+                ORDER BY key ASC
+                """, arguments: [deviceId])
+        }
+    }
+
+    /// Distinct source ids that hold at least one point for `key`, sorted ascending. This lets a local
+    /// consumer discover imported sources without maintaining a brittle allow-list of every device or
+    /// file importer. It is metadata only: callers still read the selected source through the normal
+    /// bounded `metricSeries(deviceId:key:from:to:)` path.
+    public func metricSources(key: String) async throws -> [String] {
+        try syncRead { db in
+            try String.fetchAll(db, sql: """
+                SELECT DISTINCT deviceId FROM metricSeries
+                WHERE key = ?
+                ORDER BY deviceId ASC
+                """, arguments: [key])
+        }
+    }
+
+    /// Metadata for every populated metric series, ordered deterministically. The query groups inside
+    /// SQLite, so it remains small even when the underlying history spans years of daily readings.
+    public func metricCatalog() async throws -> [MetricCatalogEntry] {
+        try syncRead { db in
+            try Row.fetchAll(db, sql: """
+                SELECT deviceId, key, COUNT(*) AS pointCount,
+                       MIN(day) AS earliestDay, MAX(day) AS latestDay
+                FROM metricSeries
+                GROUP BY deviceId, key
+                ORDER BY key ASC, deviceId ASC
+                """).map {
+                    MetricCatalogEntry(source: $0["deviceId"], key: $0["key"],
+                                       pointCount: $0["pointCount"], earliestDay: $0["earliestDay"],
+                                       latestDay: $0["latestDay"])
+                }
+        }
+    }
+
+    /// Earliest and latest day for a given metric `key`, or nil if the key has no points.
+    public func metricDays(deviceId: String, key: String) async throws -> (earliest: String, latest: String)? {
+        try syncRead { db in
+            guard let row = try Row.fetchOne(db, sql: """
+                SELECT MIN(day) AS earliest, MAX(day) AS latest FROM metricSeries
+                WHERE deviceId = ? AND key = ?
+                """, arguments: [deviceId, key]),
+                let earliest: String = row["earliest"],
+                let latest: String = row["latest"]
+            else { return nil }
+            return (earliest, latest)
+        }
+    }
+
+    /// Delete one point identified by the metric-series natural key. User-entered local series use this
+    /// to provide a real delete (rather than leaving a sentinel value behind). Returns the number of rows
+    /// removed; deleting an absent point is an idempotent zero-row change.
+    @discardableResult
+    public func deleteMetricSeriesPoint(deviceId: String, day: String, key: String) async throws -> Int {
+        try syncWrite { db in
+            try db.execute(sql: """
+                DELETE FROM metricSeries
+                WHERE deviceId = ? AND day = ? AND key = ?
+                """, arguments: [deviceId, day, key])
+            return db.changesCount
+        }
+    }
+}
