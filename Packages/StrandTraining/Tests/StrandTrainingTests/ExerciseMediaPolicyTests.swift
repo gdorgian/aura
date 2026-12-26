@@ -67,7 +67,10 @@ final class ExerciseMediaPolicyTests: XCTestCase {
     /// exercise with no catalogue number (every number has a still), so the list must hold exactly those.
     func testTheReleasePacksEveryHDStillTheAppCanAskFor() throws {
         let root = URL(fileURLWithPath: #filePath).pathComponents.dropLast(5).joined(separator: "/")
-        let listed = try String(contentsOfFile: "\(root)/Tools/exercise-hqstills.txt", encoding: .utf8)
+        let list = "\(root)/Tools/exercise-hqstills.txt"
+        // The public source has no exercise pictures and no list of them.
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: list), "No exercise pictures in this copy")
+        let listed = try String(contentsOfFile: list, encoding: .utf8)
             .split(separator: "\n").map(String.init)
         let all = TrainingExerciseLibrary.all
         let asked = Set(all.filter { ExerciseMediaPolicy.bundledId(for: $0) == nil }.compactMap(ExerciseMediaPolicy.hqClipName))
